@@ -300,3 +300,57 @@ export function memberResearch(): ResearchItem[] {
 export function hidePlaceholders(text: string): string {
   return text.replace(/\s*\[[^\]]*\]/g, '').trim();
 }
+
+// ---------------------------------------------------------------------------
+// Arizona econ calendar (/calendar): every econ event in the state, not just ESA's.
+// Two inputs, merged here:
+//   1. src/data/az-events.auto.json — written each morning by scripts/fetch-az-events.mjs
+//      (GitHub Action) from the Eller and ASU calendars. Never edit by hand.
+//   2. Hand-added events — the "az_events" tab of the ESA Website Content sheet
+//      (sources.json → azEvents), falling back to src/data/az-calendar.json.
+import azAuto from '../data/az-events.auto.json';
+import azCalendar from '../data/az-calendar.json';
+
+export type AzCity = 'Tucson' | 'Phoenix–Tempe' | 'Flagstaff' | 'Prescott' | 'Online';
+export const azCities: AzCity[] = ['Tucson', 'Phoenix–Tempe', 'Flagstaff', 'Prescott', 'Online'];
+export const azTypes = ['Forecast & outlook', 'Research seminar', 'Policy & trade', 'Conference', 'Student competition', 'Networking'] as const;
+
+export interface AzEvent {
+  title: string;
+  org: string;
+  date: string; // YYYY-MM-DD
+  start?: string; // "15:30", Arizona time
+  end?: string;
+  city: AzCity;
+  venue: string;
+  type: (typeof azTypes)[number];
+  cost?: string; // "Free" | "Paid" | ""
+  students?: boolean;
+  url: string;
+  note?: string;
+  deadline?: string; // registration deadline, YYYY-MM-DD
+  ongoing?: boolean; // on demand (podcast, recording): listed under "Available now"
+  source?: string; // feed id; a hand-added event with a source replaces that feed's event on the same date
+  draft?: boolean;
+}
+export interface AzAnnual { m: number; title: string; org: string; where: string; last: string; url: string; student?: boolean }
+
+const azManualRows = await loadCollection('az-calendar', (sources as Record<string, string>).azEvents, azCalendar.events as unknown[], {
+  expectedColumns: ['date', 'start', 'end', 'title', 'org', 'city', 'venue', 'type', 'cost', 'students', 'url', 'note', 'deadline', 'ongoing', 'source', 'draft'],
+});
+
+/** Upcoming and on-demand events, hand-added ones first on a clash. Past events are also hidden in the browser. */
+export function azUpcoming(): AzEvent[] {
+  const today = todayInArizona();
+  const manual = visible(azManualRows as AzEvent[]).filter((e) => e.title && e.date);
+  const replaced = new Set(manual.filter((e) => e.source).map((e) => `${e.source}|${e.date}`));
+  const auto = (azAuto.events as AzEvent[]).filter((e) => !replaced.has(`${e.source}|${e.date}`));
+  return [...manual, ...auto]
+    .filter((e) => e.ongoing || e.date >= today)
+    .sort((a, b) => Number(!!b.ongoing) - Number(!!a.ongoing) || a.date.localeCompare(b.date) || (a.start ?? '').localeCompare(b.start ?? ''));
+}
+export const azAnnual = azCalendar.annual as AzAnnual[];
+export const azWeekly = azCalendar.weekly as { title: string; when: string; where: string; url: string }[];
+export const azSources = azCalendar.sources as { name: string; what: string; url: string }[];
+/** Feed health from the last fetch, for the "last updated" line. */
+export const azFeedStatus = azAuto as unknown as { updated: string; sources: { id: string; name: string; ok: boolean; lastSuccess: string | null }[] };

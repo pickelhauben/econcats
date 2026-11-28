@@ -197,3 +197,40 @@ These need a small code change (ask whoever maintains the site):
 - The loader is `src/lib/sheet.ts`. If a URL is empty or a fetch fails, it logs a `[sheet]` warning and falls back to `src/data/<tab>.json`. The build never fails because of the sheet.
 - The JSON files double as examples of each tab's column format.
 - There is no scheduled rebuild. The daily GitHub Action was removed in November 2026 after every run failed; production deploys from `main`, and sheet-only changes need a manual redeploy on Vercel.
+
+---
+
+## Arizona econ calendar (`/calendar`)
+
+This page lists every econ event in Arizona, not just ours. Most of it updates itself:
+
+- **Every morning** a GitHub Action (`.github/workflows/az-events.yml`) reads the UA economics seminars, the Eller Economic Outlook events and the ASU economics seminars, and saves them to `src/data/az-events.auto.json`. When something changed, it commits that file and Vercel redeploys the site. You don't need to do anything for these.
+- **Everything else** (chamber luncheons, CFA events, conferences, the ASU podcast) is added by hand in the **`az_events`** tab of the sheet. Until that tab is published, the site uses `src/data/az-calendar.json`.
+
+### `az_events` columns
+
+| Column | What to put | Example |
+|---|---|---|
+| `date` | `YYYY-MM-DD` | `2027-02-10` |
+| `start`, `end` | 24-hour Arizona time, optional | `12:00`, `13:30` |
+| `title` | Event name | `Tucson Industrial Development Authority` |
+| `org` | Host | `Financial Executives and Affiliates of Tucson (FEAT)` |
+| `city` | One of: `Tucson`, `Phoenix–Tempe`, `Flagstaff`, `Prescott`, `Online` | `Tucson` |
+| `venue` | Where | `Westin La Paloma, Grand Canyon Ballroom` |
+| `type` | One of: `Forecast & outlook`, `Research seminar`, `Policy & trade`, `Conference`, `Student competition`, `Networking` | `Networking` |
+| `cost` | `Free` or `Paid`, optional | `Paid` |
+| `students` | `TRUE` if students are welcome or it's free for them | `FALSE` |
+| `url` | The host's event page | |
+| `note` | One sentence, optional | |
+| `deadline` | Registration deadline, optional, `YYYY-MM-DD` | `2026-11-30` |
+| `ongoing` | `TRUE` for something on demand (a podcast or recording) | `FALSE` |
+| `source` | Leave blank. To replace an automatic event with a better hand-written one, put its feed id (`eller-seminars`, `eller-outlook` or `asu-seminars`) and the same date | |
+| `draft` | `TRUE` hides it from the live site | `FALSE` |
+
+Past events disappear from the page on their own.
+
+### When a source breaks
+
+If a host redesigns its site, the morning run fails and GitHub emails the repo owner. The events already on the page stay up. To fix it, ask Claude (or whoever maintains the site) to update `scripts/fetch-az-events.mjs`; you can test it with `node scripts/fetch-az-events.mjs`. To run it right away, open the repo's **Actions** tab → **Arizona econ calendar** → **Run workflow**.
+
+The year-at-a-glance grid, weekly series and source list live in `src/data/az-calendar.json`.

@@ -1,0 +1,262 @@
+{
+  "_readme": "Hand-added Arizona econ events for /calendar. Events from the Eller and ASU feeds are added automatically (src/data/az-events.auto.json); add here, or in the az_events tab of the ESA Website Content sheet, only what no feed covers. An entry with \"source\" set to a feed id (e.g. eller-outlook) replaces that feed's event on the same date.",
+  "events": [
+    {
+      "title": "44th Eller Economic Outlook Luncheon",
+      "org": "Eller Economic and Business Research Center · presented by PNC Bank",
+      "date": "2026-12-04",
+      "start": "12:00",
+      "end": "13:30",
+      "city": "Tucson",
+      "venue": "Westin La Paloma, Grand Canyon Ballroom",
+      "type": "Forecast & outlook",
+      "cost": "Paid",
+      "students": false,
+      "deadline": "2026-11-30",
+      "url": "https://www.azeconomy.org/2026/10/economy/economic-outlook-luncheon-2026/",
+      "note": "Jennifer Pullen (EBRC) and Gus Faucher (PNC chief economist) on the U.S., Arizona and Tucson outlook. Check-in from 11:30.",
+      "source": "eller-outlook",
+      "draft": false
+    },
+    {
+      "title": "Tucson Industrial Development Authority",
+      "org": "Financial Executives and Affiliates of Tucson (FEAT)",
+      "date": "2027-02-10",
+      "city": "Tucson",
+      "venue": "Venue to be announced",
+      "type": "Networking",
+      "cost": "Paid",
+      "students": false,
+      "url": "https://feataz.starchapter.com/meetinginfo.php",
+      "note": "Monthly finance-executive program; this one covers how the IDA finances local development.",
+      "draft": false
+    },
+    {
+      "title": "ASU Economic Forecast podcast (in place of the 2026 luncheon)",
+      "org": "ASU W. P. Carey Department of Economics",
+      "date": "2026-11-01",
+      "ongoing": true,
+      "city": "Online",
+      "venue": "Podcast",
+      "type": "Forecast & outlook",
+      "cost": "Free",
+      "students": true,
+      "url": "https://wpcarey.asu.edu/efl",
+      "note": "The long-running ASU/PNC forecast luncheon is a complimentary podcast this year instead of an in-person event.",
+      "draft": false
+    }
+  ],
+  "annual": [
+    {
+      "m": 1,
+      "title": "Governor's State Report",
+      "org": "Southern Arizona Hispanic Chamber",
+      "where": "Tucson Convention Center",
+      "last": "Jan 21, 2026",
+      "url": "https://www.tucsonhispanicchamber.org/"
+    },
+    {
+      "m": 1,
+      "title": "CFA Society Phoenix Market Forecast Dinner",
+      "org": "CFA Society Phoenix",
+      "where": "Phoenix",
+      "last": "2026 edition",
+      "url": "https://community.cfainstitute.org/phoenix/events/upcoming-events"
+    },
+    {
+      "m": 2,
+      "title": "Fathauer seminar (spring keynote)",
+      "org": "UA Economics",
+      "where": "Tucson",
+      "last": "Feb 26, 2025",
+      "url": "https://eller.arizona.edu/departments-research/schools-departments/economics/news-events"
+    },
+    {
+      "m": 3,
+      "title": "CFA Institute Research Challenge, local final",
+      "org": "CFA Society Phoenix · UA, ASU, NAU teams",
+      "where": "Phoenix",
+      "last": "Early March",
+      "url": "https://community.cfainstitute.org/phoenix/events/research-challenge",
+      "student": true
+    },
+    {
+      "m": 3,
+      "title": "ASU Macroeconomics Annual Conference",
+      "org": "ASU Economics",
+      "where": "Tempe",
+      "last": "Mar 20–21, 2026",
+      "url": "https://wpcarey.asu.edu/economics-degrees/conferences"
+    },
+    {
+      "m": 4,
+      "title": "Empirical Microeconomics Conference",
+      "org": "ASU Economics",
+      "where": "Tempe",
+      "last": "Apr 4, 2025",
+      "url": "https://wpcarey.asu.edu/economics-degrees/conferences"
+    },
+    {
+      "m": 4,
+      "title": "Third Year Paper Conference",
+      "org": "UA Economics PhD program",
+      "where": "Tucson",
+      "last": "Mid-April",
+      "url": "https://eller.arizona.edu/event-categories/economics-seminars",
+      "student": true
+    },
+    {
+      "m": 6,
+      "title": "Breakfast with the Economists",
+      "org": "Eller EBRC + Chamber of Southern Arizona",
+      "where": "Tucson",
+      "last": "Jun 4, 2026",
+      "url": "https://eller.arizona.edu/events/2026-breakfast-economists"
+    },
+    {
+      "m": 6,
+      "title": "Arizona-Mexico Commission Summit",
+      "org": "Arizona-Mexico Commission",
+      "where": "Varies",
+      "last": "Late June",
+      "url": "https://www.azmc.org/"
+    },
+    {
+      "m": 8,
+      "title": "Arizona Tax Conference",
+      "org": "AZ Dept. of Revenue + Assessing Officers",
+      "where": "Prescott",
+      "last": "Aug 11–14, 2026",
+      "url": "https://azcounties.org/arizona-tax-conference/"
+    },
+    {
+      "m": 9,
+      "title": "DATOS: The State of Arizona's Hispanic Market",
+      "org": "Arizona Hispanic Chamber",
+      "where": "Phoenix",
+      "last": "Late September",
+      "url": "https://azbigmedia.com/business/datos-at-30-the-stores-voices-and-data-that-shapes-arizonas-future/"
+    },
+    {
+      "m": 9,
+      "title": "Job Market Candidates Mini-Conference",
+      "org": "UA Economics",
+      "where": "Tucson",
+      "last": "Sep 30, 2026",
+      "url": "https://eller.arizona.edu/event-categories/economics-seminars",
+      "student": true
+    },
+    {
+      "m": 10,
+      "title": "Economic Outlook (next-year edition)",
+      "org": "Greater Phoenix Chamber",
+      "where": "Scottsdale",
+      "last": "Oct 1, 2026",
+      "url": "https://business.phoenixchamber.com/events/details/greater-phoenix-chamber-s-economic-outlook-2027-8494"
+    },
+    {
+      "m": 10,
+      "title": "Annual Luncheon",
+      "org": "Chamber of Southern Arizona",
+      "where": "Tucson",
+      "last": "Oct 9, 2026",
+      "url": "https://business.tucsonchamber.org/events"
+    },
+    {
+      "m": 10,
+      "title": "Economic Outlook Breakfast",
+      "org": "FEAT · Bank of America",
+      "where": "Tucson",
+      "last": "Oct 28, 2026",
+      "url": "https://feataz.starchapter.com/meetinginfo.php"
+    },
+    {
+      "m": 11,
+      "title": "ASU/PNC Economic Forecast Luncheon",
+      "org": "ASU W. P. Carey",
+      "where": "Phoenix",
+      "last": "Podcast in 2026",
+      "url": "https://wpcarey.asu.edu/efl"
+    },
+    {
+      "m": 12,
+      "title": "Eller Economic Outlook Luncheon",
+      "org": "Eller EBRC · PNC Bank",
+      "where": "Tucson",
+      "last": "Dec 4, 2026",
+      "url": "https://www.azeconomy.org/"
+    }
+  ],
+  "weekly": [
+    {
+      "title": "UA economics seminars",
+      "when": "Most Tue/Wed during semesters, 3:30–5 pm",
+      "where": "Eller College, Tucson",
+      "url": "https://eller.arizona.edu/event-categories/economics-seminars"
+    },
+    {
+      "title": "ASU economics seminars",
+      "when": "Weekdays during semesters, 12–1:15 pm",
+      "where": "CRTVC, ASU Tempe",
+      "url": "https://wpcarey.asu.edu/economics-degrees/seminars"
+    },
+    {
+      "title": "Economic Club of Phoenix",
+      "when": "Speaker series, roughly monthly Oct–May",
+      "where": "Online and Phoenix · often free",
+      "url": "https://wpcarey.asu.edu/economic-club"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Arizona's Economy (Eller EBRC)",
+      "what": "Tucson forecasts and EBRC events",
+      "url": "https://www.azeconomy.org/"
+    },
+    {
+      "name": "UA Economics seminars",
+      "what": "Weekly research talks, Tucson",
+      "url": "https://eller.arizona.edu/event-categories/economics-seminars"
+    },
+    {
+      "name": "ASU Economics seminars and conferences",
+      "what": "Weekly talks and annual conferences, Tempe",
+      "url": "https://wpcarey.asu.edu/economics-degrees/seminars"
+    },
+    {
+      "name": "Economic Club of Phoenix",
+      "what": "Executive speaker series",
+      "url": "https://wpcarey.asu.edu/economic-club"
+    },
+    {
+      "name": "NAU Economic Policy Institute",
+      "what": "Northern Arizona data, outlooks, workshops",
+      "url": "https://in.nau.edu/economic-policy-institute/"
+    },
+    {
+      "name": "CFA Society Phoenix",
+      "what": "Market forecasts, Research Challenge",
+      "url": "https://community.cfainstitute.org/phoenix/events/upcoming-events"
+    },
+    {
+      "name": "Chamber of Southern Arizona",
+      "what": "Good Morning Tucson, trade and policy events",
+      "url": "https://business.tucsonchamber.org/events"
+    },
+    {
+      "name": "Greater Phoenix Chamber",
+      "what": "Economic Outlook, policy forums",
+      "url": "https://business.phoenixchamber.com/events/details/greater-phoenix-chamber-s-economic-outlook-2027-8494"
+    },
+    {
+      "name": "Arizona-Mexico Commission",
+      "what": "Cross-border trade summit and committees",
+      "url": "https://www.azmc.org/"
+    },
+    {
+      "name": "FEAT Tucson",
+      "what": "Finance executives' monthly programs",
+      "url": "https://feataz.starchapter.com/meetinginfo.php"
+    }
+  ]
+}

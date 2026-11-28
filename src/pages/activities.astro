@@ -69,6 +69,7 @@ const shortDate = (date: string) =>
         {upcoming.length > 0
           ? <div class="events">{upcoming.map((e) => <EventCard event={e} />)}</div>
           : <p class="empty">Our next schedule is coming soon. Meetings are {meetingsLine}.</p>}
+        <p class="more-events"><a href="/calendar">Every econ event in Arizona, beyond ESA →</a></p>
       </div>
     </div>
   </section>
@@ -222,6 +223,8 @@ const shortDate = (date: string) =>
 </script>
 
 <style>
+  .more-events { margin-top: 24px; font-weight: 500; }
+  .more-events a { color: var(--esa-green); }
   .page-intro .lede { margin-top: 24px; }
   h2 { margin-top: 16px; }
   .intro { color: var(--muted); margin: 16px 0 0; }
