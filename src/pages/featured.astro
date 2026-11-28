@@ -1,0 +1,77 @@
+---
+// Get featured: every way a student, alum or friend of ESA can appear on the site, and what to send.
+import Layout from '../layouts/Layout.astro';
+import CopyEmail from '../components/CopyEmail.astro';
+import site from '../data/site.json';
+import { featureWays } from '../lib/content';
+---
+<Layout title="Get featured" description="How students, alumni and friends of the Economics Student Association get featured on EconCats: alumni spotlights, the member wall, member research and the supporters wall.">
+
+  <section class="page-intro wrap">
+    <p class="eyebrow">Get featured</p>
+    <h1>Put yourself on <em>the site.</em></h1>
+    <p class="lede">Alumni, members, researchers and supporters all have a place on EconCats. Pick yours, send us a short email, and we add you once you've said yes.</p>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <ol class="ways">
+        {featureWays.map((w, i) => (
+          <li class="way" id={w.id}>
+            <span class="num" aria-hidden="true">{i + 1}</span>
+            <h2>{w.title}</h2>
+            <p class="who">{w.who}</p>
+            <p class="label">Email us</p>
+            <ul>{w.send.map((s) => <li>{s}</li>)}</ul>
+            <p class="subject">Subject line: <span>"{w.subject}"</span></p>
+            {w.dues && site.duesPaymentUrl && (
+              <p class="extra"><a href={site.duesPaymentUrl} target="_blank" rel="noopener noreferrer">Pay dues<span class="sr-only"> (opens in a new tab)</span></a> first if you haven't this semester.</p>
+            )}
+            <a class="link" href={w.href}>{`See ${w.shows.toLowerCase().startsWith('the') ? w.shows.charAt(0).toLowerCase() + w.shows.slice(1) : `the ${w.shows.toLowerCase()}`}`}&nbsp;<span aria-hidden="true">→</span></a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="send-band">
+    <div class="wrap split">
+      <div>
+        <h2>Send it <em>here.</em></h2>
+        <p>One address for all four. We reply when it's live.</p>
+        <CopyEmail />
+      </div>
+      <ul class="rules">
+        <li>Nothing goes up without your permission, and you can ask us to take it down at any time.</li>
+        <li>Share only your own work and your own story.</li>
+        <li>Running an econ event in Arizona? Send it too and we'll add it to the <a href="/calendar">Arizona econ calendar</a>.</li>
+      </ul>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .ways { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+  .way { border: 1px solid var(--rule); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; }
+  .num { font-family: var(--serif); font-size: 32px; color: var(--esa-green); line-height: 1; }
+  .way h2 { font-size: 26px; margin: 12px 0 4px; }
+  .who { margin: 0; color: var(--muted); }
+  .label { margin: 18px 0 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .way ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; }
+  .subject { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+  .subject span { color: var(--ink); white-space: nowrap; }
+  .extra { margin: 8px 0 0; font-size: 14px; }
+  .extra a { color: var(--esa-green); }
+  .way .link { margin-top: auto; padding-top: 18px; color: var(--esa-green); font-weight: 500; }
+  .send-band { background: var(--deep); color: var(--white); padding: 56px 0; }
+  .send-band h2 em { color: var(--mint); }
+  .send-band p { color: rgba(255,255,255,.75); }
+  .send-band :global(.copy-email a) { color: var(--white); }
+  .send-band :global(.copy-btn) { color: var(--white); border-color: rgba(255,255,255,.4); }
+  .rules { margin: 0; padding-left: 20px; display: grid; gap: 10px; color: rgba(255,255,255,.85); }
+  .rules a { color: var(--mint); }
+  .split { display: grid; gap: 32px; }
+  @media (min-width: 700px) { .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; } .send-band { padding: 80px 0; } }
+</style>

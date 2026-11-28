@@ -354,3 +354,9 @@ export const azWeekly = azCalendar.weekly as { title: string; when: string; wher
 export const azSources = azCalendar.sources as { name: string; what: string; url: string }[];
 /** Feed health from the last fetch, for the "last updated" line. */
 export const azFeedStatus = azAuto as unknown as { updated: string; sources: { id: string; name: string; ok: boolean; lastSuccess: string | null }[] };
+
+// ---------------------------------------------------------------------------
+// Get featured (/featured): the ways people end up on the site. src/data/featured.json.
+import featuredJson from '../data/featured.json';
+export interface FeatureWay { id: string; title: string; who: string; subject: string; send: string[]; shows: string; href: string; dues?: boolean }
+export const featureWays = featuredJson as FeatureWay[];

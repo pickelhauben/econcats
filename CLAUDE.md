@@ -70,6 +70,7 @@ Heritage logos in `public/logos/`: `ees.png` (Eller Economics Society), `wec.jpg
 | Alumni | `/alumni` | Spotlights, ways to get involved, supporters wall, reconnect form link |
 | Join / Contact | `/join` | Meetings, dues, email, Instagram |
 | Arizona econ calendar | `/calendar` | Every econ event in Arizona. UA/ASU feeds pulled daily by `.github/workflows/az-events.yml` (`scripts/fetch-az-events.mjs` → `src/data/az-events.auto.json`, never edit by hand); hand-added events from the sheet's `az_events` tab, fallback `src/data/az-calendar.json`. In the main menu; linked from Home and Activities |
+| Get featured | `/featured` | The four ways onto the site (alumni spotlight, member wall, research showcase, supporters wall) and what to email for each. Data: `src/data/featured.json`. Linked from the footer and Alumni |
 | Links | `/links` | Link-in-bio for Instagram: pay dues (Square), weekly email, next event, socials. No header/footer (`Layout bare`) |
 
 ## Rules
