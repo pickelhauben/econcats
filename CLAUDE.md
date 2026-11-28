@@ -80,7 +80,7 @@ Heritage logos in `public/logos/`: `ees.png` (Eller Economics Society), `wec.jpg
   "ESA Website Content" Google Sheet at build time (CSV URLs in `src/data/sources.json`, loader `src/lib/sheet.ts`),
   falling back to `src/data/*.json`. Board-member guide: `docs/updating-the-site.md`.
   Exception: Home hero/pillars and About are mostly static and may be written into the page.
-- No University of Arizona logos or trademarks (no Wilbur/Wildcat marks, no block A).
+- No University of Arizona logos or trademarks (no Wilbur/Wildcat marks, no block A) in the site's own design. UA logos that happen to be in the background of a photo (e.g. an Eller step-and-repeat behind a headshot) are fine.
 - Never invent facts: names, dates, quotes, numbers, links. Unknown values go in `[SQUARE BRACKETS]`.
 - Only publish photos, names and quotes of people who have agreed, especially alumni and supporters.
 - Research: publish finished work only. Drafts and papers in revision stay in `research.json` with `"published": false` until their author says they are done.
