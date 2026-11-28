@@ -192,6 +192,7 @@ const pillars = pillarData.map((p) => ({ ...p, color: `var(--${p.color})` }));
         {events.length > 0
           ? <div class="events">{events.map((e) => <EventCard event={e} />)}</div>
           : <p class="empty">Our spring schedule is coming soon. Meetings are {meetingsLine}.</p>}
+        <a class="link cal-link" href="/calendar">Every econ event in Arizona <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -376,6 +377,7 @@ const pillars = pillarData.map((p) => ({ ...p, color: `var(--${p.color})` }));
   /* ---------- 6. Upcoming ---------- */
   .upcoming { display: grid; gap: 32px; }
   .upcoming h2 { margin-top: 16px; }
+  .cal-link { display: inline-block; margin-top: 24px; }
   .events { border-bottom: 1px solid var(--rule); }
   .empty { margin: 0; padding: 24px; border: 1px dashed var(--rule); border-radius: 6px; color: var(--muted); background: var(--white); }
   @media (min-width: 900px) { .upcoming { grid-template-columns: 1fr 2fr; gap: 80px; } }

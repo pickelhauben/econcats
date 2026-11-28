@@ -2,9 +2,10 @@
   { "label": "Home", "href": "/" },
   { "label": "About", "href": "/about" },
   { "label": "Activities", "href": "/activities" },
+  { "label": "Calendar", "href": "/calendar" },
   { "label": "Projects", "href": "/projects" },
   { "label": "Research", "href": "/research" },
   { "label": "Leadership", "href": "/leadership" },
   { "label": "Alumni", "href": "/alumni" },
-  { "label": "Join", "href": "/join", "cta": true }
+  { "label": "Join", "href": "/join", "cta": true}
 ]
