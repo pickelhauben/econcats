@@ -39,6 +39,9 @@ async function galleryFor(e: EventItem): Promise<GalleryPhoto[]> {
 const galleries = new Map<EventItem, GalleryPhoto[]>();
 for (const group of past) for (const e of group.events) galleries.set(e, await galleryFor(e));
 
+// Highlights: the first photo of the most recent past events that have photos (newest first, up to 6).
+const highlights = past.flatMap((g) => g.events).filter((e) => (galleries.get(e) ?? []).length > 0).slice(0, 6);
+
 const rhythm = [
   { week: 'Week 1', name: 'General meeting' },
   { week: 'Week 2', name: 'Speaker' },
@@ -111,6 +114,30 @@ const shortDate = (date: string) =>
       </ul>
     </div>
   </section>
+
+  {highlights.length > 0 && (
+  <section class="section" id="highlights">
+    <div class="wrap">
+      <p class="eyebrow">Highlights</p>
+      <h2>Moments from <em>our events</em></h2>
+      <ul class="highlights">
+        {highlights.map((e) => {
+          const gallery = galleries.get(e)!;
+          const data = JSON.stringify(gallery.map((g) => ({ src: g.large, alt: g.alt })));
+          return (
+            <li>
+              <button type="button" class="thumb hl" data-gallery={data} data-title={e.title} data-index="0"
+                aria-label={`Open ${gallery.length} ${gallery.length === 1 ? 'photo' : 'photos'} from ${e.title}`}>
+                <Image src={gallery[0].thumb} alt={gallery[0].alt} widths={[480, 800]} sizes="(min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw" format="webp" loading="lazy" />
+                <span class="hl-cap"><span class="hl-title">{e.title}</span><span class="hl-date">{shortDate(e.date)}{gallery.length > 1 && ` · ${gallery.length} photos`}</span></span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+  )}
 
   <section class="section" id="past">
     <div class="wrap">
@@ -273,6 +300,19 @@ const shortDate = (date: string) =>
   .past .recap { margin-top: 10px; color: var(--ink); }
   @media (min-width: 768px) { .past { grid-template-columns: 140px 1fr; gap: 32px; } .past time { padding-top: 4px; } }
 
+  .highlights { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: 1fr; }
+  .highlights li { min-width: 0; }
+  .thumb.hl { position: relative; width: 100%; border-radius: 10px; aspect-ratio: 4 / 3; }
+  .thumb.hl :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .hl-cap {
+    position: absolute; inset: auto 0 0 0; padding: 48px 14px 12px; text-align: left; color: var(--white);
+    background: linear-gradient(transparent, rgba(28, 52, 48, .92) 70%); display: grid; gap: 2px;
+  }
+  .hl-title { font-family: var(--serif); font-size: 19px; line-height: 1.2; }
+  .hl-date { font-size: 13px; opacity: .85; }
+  .thumb.hl:focus-visible { outline: 3px solid var(--esa-green); outline-offset: 3px; }
+  @media (min-width: 600px) { .highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .highlights { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
   .thumbs { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .thumb { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 4px; overflow: hidden; display: block; }
   .thumb :global(img) { width: 96px; height: 72px; object-fit: cover; transition: transform .3s; }

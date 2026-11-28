@@ -1,5 +1,81 @@
 [
   {
+    "date": "2025-09-11",
+    "time": "",
+    "title": "EES general meeting: meet the board",
+    "type": "General meeting",
+    "pillar": "Connect",
+    "location": "McClelland Hall",
+    "summary": "The Eller Economics Society opened the fall with a look at the year's meetings and an introduction to the board.",
+    "recap": "",
+    "photos": [
+      "fall-2025/general-meeting-room.jpg",
+      "fall-2025/general-meeting-presenter.jpg",
+      "fall-2025/general-meeting-board.jpg"
+    ],
+    "photo_alts": "A full lecture hall of students at an Eller Economics Society general meeting | A board member presenting the semester's meeting plan on the projector | The fall 2025 EES board in front of the Connect, Grow, Prosper slide"
+  },
+  {
+    "date": "2025-10-24",
+    "time": "",
+    "title": "Eller Make a Difference Day",
+    "type": "Service",
+    "pillar": "Connect",
+    "location": "",
+    "summary": "EES members spent the day volunteering with Live United as part of Eller's Make a Difference Day.",
+    "recap": "",
+    "photos": [
+      "fall-2025/make-a-difference-steps.jpg",
+      "fall-2025/make-a-difference-hands.jpg"
+    ],
+    "photo_alts": "Volunteers in Live United shirts waving from the chalk-decorated Bear Down steps | Paint-covered hands held over an EMADD 2025 volunteer shirt"
+  },
+  {
+    "date": "2026-03-12",
+    "time": "",
+    "title": "Arizona Fund Manager Association event",
+    "type": "Collaboration",
+    "pillar": "Access",
+    "location": "",
+    "summary": "EES members represented the club at an Arizona Fund Manager Association event.",
+    "recap": "",
+    "photos": [
+      "spring-2026/fund-managers-group.jpg",
+      "spring-2026/fund-managers-group-2.jpg"
+    ],
+    "photo_alts": "Members in business attire with name badges in front of the Arizona Fund Manager Association backdrop | Members with a host in front of the Arizona Fund Manager Association backdrop"
+  },
+  {
+    "date": "2026-04-30",
+    "time": "",
+    "title": "ODE Arizona Beta induction ceremony",
+    "type": "ODE",
+    "pillar": "Access",
+    "location": "McClelland Hall",
+    "summary": "Omicron Delta Epsilon's Arizona Beta chapter inducted its first members since the chapter was reactivated.",
+    "recap": "",
+    "photos": [
+      "spring-2026/ode-induction-mural.jpg",
+      "spring-2026/ode-induction-courtyard.jpg",
+      "spring-2026/ode-induction-certificate.jpg"
+    ],
+    "photo_alts": "New ODE inductees in business attire in front of the Greetings from Tucson mural | Inductees and their faculty advisor in the McClelland Hall courtyard | An inductee holding her Omicron Delta Epsilon certificate beside the chapter advisor"
+  },
+  {
+    "date": "2026-08-25",
+    "time": "",
+    "title": "Eller club fair",
+    "type": "Social",
+    "pillar": "Connect",
+    "location": "McClelland Hall",
+    "summary": "ESA and WEC met new students at the Eller club fair.",
+    "recap": "",
+    "photos": [
+      "fall-2026/club-fair-table.jpg"
+    ],
+    "photo_alts": "ESA and WEC members at the club fair table under the Connect, Grow, Prosper banner"
+  },
+  {
     "date": "2026-09-03",
     "time": "",
     "title": "First ESA general meeting",
@@ -67,8 +143,12 @@
     "pillar": "Connect",
     "location": "",
     "summary": "EconCats joined Eller’s Make a Difference Day to spend a Saturday on community service.",
-    "photos": [],
-    "photo_alts": "",
+    "photos": [
+      "fall-2026/make-a-difference-group.jpg",
+      "fall-2026/make-a-difference-playhouse.jpg",
+      "fall-2026/make-a-difference-tricycle.jpg"
+    ],
+    "photo_alts": "A group selfie of EconCats volunteers in Live United shirts | Volunteers posing inside a wooden playhouse they helped set up | A volunteer riding a small red tricycle at the playground",
     "recap": ""
   },
   {
