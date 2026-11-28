@@ -1,0 +1,302 @@
+---
+// Arizona econ calendar: every econ event in the state, from the Eller and ASU feeds
+// (updated each morning) plus hand-added events. Data: src/lib/content.ts → azUpcoming().
+import Layout from '../layouts/Layout.astro';
+import CopyEmail from '../components/CopyEmail.astro';
+import { azUpcoming, azAnnual, azWeekly, azSources, azFeedStatus, azCities, azTypes, todayInArizona, type AzEvent } from '../lib/content';
+
+const events = azUpcoming();
+const today = todayInArizona();
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const d = (s: string) => new Date(`${s}T12:00:00`);
+const t12 = (t: string) => {
+  const [h, m] = t.split(':').map(Number);
+  return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'AM' : 'PM'}`;
+};
+const monthKey = (e: AzEvent) => (e.ongoing ? 'Available now' : `${MONTHS[d(e.date).getMonth()]} ${d(e.date).getFullYear()}`);
+
+/** Google Calendar "add event" link, Arizona time. */
+function gcal(e: AzEvent) {
+  const day = e.date.replace(/-/g, '');
+  let dates: string;
+  if (e.start) dates = `${day}T${e.start.replace(':', '')}00/${day}T${(e.end || e.start).replace(':', '')}00`;
+  else {
+    const n = d(e.date); n.setDate(n.getDate() + 1);
+    dates = `${day}/${n.toISOString().slice(0, 10).replace(/-/g, '')}`;
+  }
+  const p = new URLSearchParams({ action: 'TEMPLATE', text: e.title, dates, ctz: 'America/Phoenix', details: `${e.org}\n${e.url}`, location: e.venue });
+  return `https://calendar.google.com/calendar/render?${p}`;
+}
+
+// Group by month, keeping order.
+const groups: { key: string; items: AzEvent[] }[] = [];
+for (const e of events) {
+  const k = monthKey(e);
+  if (groups.at(-1)?.key !== k) groups.push({ key: k, items: [] });
+  groups.at(-1)!.items.push(e);
+}
+const count = (c: string) => events.filter((e) => e.city === c).length;
+const types = azTypes.filter((t) => events.some((e) => e.type === t));
+
+// Map of Arizona: simplified state outline and city stops, projected from lon/lat.
+const AZ: [number, number][] = [[-109.05,37],[-109.05,31.33],[-111.07,31.33],[-114.81,32.5],[-114.72,32.72],[-114.53,33.03],[-114.7,33.41],[-114.43,34.08],[-114.13,34.27],[-114.63,34.87],[-114.57,35.5],[-114.74,36.01],[-114.05,36.19],[-114.05,37]];
+const P = ([x, y]: [number, number]) => [(x + 114.9) * 50 + 5, (37.1 - y) * 60 + 5];
+const stops = [
+  { city: 'Flagstaff', at: P([-111.65, 35.2]), side: 'r' },
+  { city: 'Prescott', at: P([-112.47, 34.54]), side: 'l' },
+  { city: 'Phoenix–Tempe', at: P([-111.95, 33.43]), side: 'r' },
+  { city: 'Tucson', at: P([-110.97, 32.22]), side: 'r' },
+  { city: 'Online', at: [20, 334], side: 'r' },
+];
+const updated = azFeedStatus.updated ? d(azFeedStatus.updated).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '';
+---
+<Layout title="Arizona econ calendar" description="Every economics event in Arizona in one place: forecast luncheons, research seminars, policy summits and student competitions from Tucson to Flagstaff.">
+
+  <section class="page-intro wrap">
+    <p class="eyebrow">Arizona econ calendar</p>
+    <h1>Every econ event in Arizona, <em>in one place.</em></h1>
+    <p class="lede">Forecast luncheons, research seminars, policy summits and student competitions from Tucson to Flagstaff. University calendars update every morning.</p>
+  </section>
+
+  <section class="section cal" id="upcoming">
+    <div class="wrap layout">
+      <aside class="filters" aria-label="Filter events">
+        <svg class="map" viewBox="0 0 300 352" role="group" aria-label="Map of Arizona. Choose a city to filter.">
+          <polygon class="state" points={AZ.map((p) => P(p).join(',')).join(' ')} />
+          {stops.map((s) => {
+            const n = count(s.city), r = 7 + Math.min(n, 8) * 1.2;
+            return (
+              <g class="stop" data-city={s.city} tabindex="0" role="button" aria-pressed="false" aria-label={`${s.city}, ${n} upcoming`}>
+                <circle cx={s.at[0]} cy={s.at[1]} r={s.city === 'Online' ? 8 : r} />
+                <text x={s.side === 'r' ? s.at[0] + r + 6 : s.at[0] - r - 6} y={s.at[1] + 4} text-anchor={s.side === 'r' ? 'start' : 'end'}>{s.city} · {n}</text>
+              </g>
+            );
+          })}
+        </svg>
+        <input id="q" type="search" placeholder="Search speakers, hosts, topics" aria-label="Search events" />
+        <p class="label">Where</p>
+        <div class="chips">
+          <button class="chip" type="button" data-city="" aria-pressed="true">All</button>
+          {azCities.map((c) => <button class="chip" type="button" data-city={c} aria-pressed="false">{c} <small>{count(c)}</small></button>)}
+        </div>
+        <p class="label">What</p>
+        <div class="chips">{types.map((t) => <button class="chip" type="button" data-type={t} aria-pressed="false">{t}</button>)}</div>
+        <p class="label">Only show</p>
+        <div class="chips">
+          <button class="chip" type="button" data-flag="free" aria-pressed="false">Free</button>
+          <button class="chip" type="button" data-flag="students" aria-pressed="false">Student-friendly</button>
+        </div>
+        <button class="reset" type="button" id="reset">Clear filters</button>
+      </aside>
+
+      <div aria-live="polite">
+        <p class="count" id="count">{events.length} upcoming</p>
+        {groups.map((g) => (
+          <div class="group">
+            <h2 class="month">{g.key}</h2>
+            {g.items.map((e) => {
+              const dt = d(e.date);
+              const dl = e.deadline && e.deadline >= today ? d(e.deadline) : null;
+              return (
+                <article class="ev" data-date={e.ongoing ? '' : e.date} data-city={e.city} data-type={e.type}
+                  data-free={String(e.cost === 'Free')} data-students={String(!!e.students)}
+                  data-text={`${e.title} ${e.org} ${e.venue} ${e.note ?? ''} ${e.type} ${e.city}`.toLowerCase()}>
+                  <time datetime={e.date}>
+                    {e.ongoing
+                      ? <><span class="d now">Now</span><span class="w">On demand</span></>
+                      : <><span class="d">{dt.getDate()}</span><span class="w">{dt.toLocaleDateString('en-US', { weekday: 'short' })}</span></>}
+                  </time>
+                  <div>
+                    <h3>{e.title}</h3>
+                    <p class="org">{e.org}</p>
+                    <p class="where">{e.start && <span class="nw">{t12(e.start)}–{t12(e.end || e.start)} · </span>}{e.venue} · {e.city}</p>
+                    <p class="tags">
+                      <span>{e.type}</span>
+                      {e.cost && <span>{e.cost}</span>}
+                      {e.students && <span>Student-friendly</span>}
+                      {dl && <span class="due">Register by {dl.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>}
+                    </p>
+                    {e.note && <p class="note">{e.note}</p>}
+                    <p class="acts">
+                      <a href={e.url} target="_blank" rel="noopener">Details and registration</a>
+                      {!e.ongoing && <a href={gcal(e)} target="_blank" rel="noopener">Add to Google Calendar</a>}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ))}
+        <p class="empty" id="empty" hidden>Nothing matches those filters. Try the year at a glance below, or clear a filter.</p>
+        {updated && <p class="fine">Feeds last changed {updated}. Hosts change details, so confirm on the linked page before you go.</p>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section year" id="year">
+    <div class="wrap">
+      <p class="eyebrow">Every year</p>
+      <h2>The year at a <em>glance</em></h2>
+      <p class="intro">Arizona's econ calendar repeats. These are the annual anchors; next year's dates go into the calendar above as soon as hosts post them.</p>
+      <div class="months">
+        {MONTHS.map((m, i) => {
+          const items = azAnnual.filter((a) => a.m === i + 1);
+          return (
+            <div class="mo">
+              <h3>{m}</h3>
+              {items.length
+                ? <ul>{items.map((a) => <li><a href={a.url} target="_blank" rel="noopener">{a.title}</a><small>{a.org} · {a.where} · last: {a.last}</small></li>)}</ul>
+                : <small>No annual anchors yet</small>}
+            </div>
+          );
+        })}
+      </div>
+      <div class="weekly">
+        {azWeekly.map((w) => (
+          <div class="mo"><h3>{w.title}</h3><p>{w.when}</p><small>{w.where}</small><a href={w.url} target="_blank" rel="noopener">Schedule</a></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split2">
+      <div>
+        <p class="eyebrow">Sources</p>
+        <h2>Where we <em>look</em></h2>
+        <ul class="src">{azSources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.name}</a><span>{s.what}</span></li>)}</ul>
+      </div>
+      <div class="missed">
+        <h2>Know an event we <em>missed?</em></h2>
+        <p>Send the name, host, date and a link, and we'll add it.</p>
+        <CopyEmail />
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .layout { display: grid; gap: 32px; }
+  .filters { display: grid; gap: 10px; align-content: start; }
+  .map { width: 100%; max-width: 200px; height: auto; margin: 0 auto 8px; display: block; }
+  .state { fill: var(--paper); stroke: var(--esa-green); stroke-width: 1.5; }
+  .stop { cursor: pointer; }
+  .stop circle { fill: var(--white); stroke: var(--esa-green); stroke-width: 2.5; }
+  .stop[aria-pressed='true'] circle { fill: var(--deep); stroke: var(--deep); }
+  .stop text { font: 500 12px var(--sans); fill: var(--ink); }
+  .stop:focus-visible circle { stroke: var(--cyan-ink); stroke-width: 4; }
+  #q { font: 16px var(--sans); padding: 12px 14px; border: 1px solid var(--rule); border-radius: 8px; min-height: 44px; width: 100%; color: var(--ink); }
+  .label { margin: 10px 0 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font: 500 14px var(--sans); color: var(--ink); background: var(--white);
+    border: 1px solid var(--rule); border-radius: 999px; padding: 8px 14px; min-height: 40px; cursor: pointer;
+  }
+  .chip small { color: var(--muted); font-weight: 400; }
+  .chip[aria-pressed='true'] { background: var(--deep); border-color: var(--deep); color: var(--white); }
+  .chip[aria-pressed='true'] small { color: var(--mint); }
+  .reset { justify-self: start; background: none; border: 0; padding: 10px 0; min-height: 44px; font: 14px var(--sans); color: var(--muted); text-decoration: underline; cursor: pointer; }
+  .count { margin: 0; color: var(--muted); font-size: 14px; }
+  .month { font-size: 22px; margin: 28px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+  .ev { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+  .ev[hidden], .group[hidden] { display: none; }
+  .ev time { display: flex; flex-direction: column; align-items: center; line-height: 1; padding-top: 2px; }
+  .ev .d { font-family: var(--serif); font-size: 36px; }
+  .ev .d.now { font-size: 22px; }
+  .ev .w { font-size: 12px; color: var(--muted); margin-top: 6px; text-align: center; }
+  .ev h3 { margin: 0; font-size: 19px; line-height: 1.3; }
+  .ev p { margin: 4px 0 0; font-size: 15px; }
+  .org, .note { color: var(--muted); }
+  .nw { white-space: nowrap; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px !important; }
+  .tags span { font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 999px; background: var(--paper); border: 1px solid var(--rule); }
+  .tags .due { background: #fff4dc; border-color: #f1d79c; color: #7a4f00; }
+  .acts { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px !important; font-weight: 500; }
+  .acts a { color: var(--esa-green); min-height: 32px; display: inline-flex; align-items: center; }
+  .empty, .fine { color: var(--muted); font-size: 14px; }
+  .empty { padding: 24px 0; }
+
+  .year { background: var(--deep); color: var(--white); }
+  .year .eyebrow { color: var(--mint); }
+  .year h2 em { color: var(--mint); }
+  .intro { color: rgba(255,255,255,.75); max-width: 36em; }
+  .months, .weekly { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
+  .mo { border: 1px solid rgba(255,255,255,.16); border-radius: 10px; padding: 16px; }
+  .mo h3 { margin: 0 0 8px; font-size: 18px; color: var(--mint); }
+  .mo ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .mo li { font-size: 15px; line-height: 1.35; }
+  .mo small { display: block; color: rgba(255,255,255,.65); font-size: 13px; margin-top: 2px; }
+  .mo p { margin: 0; font-size: 15px; }
+  .mo > a { display: inline-block; margin-top: 8px; font-size: 14px; color: var(--mint); }
+  .split2 { display: grid; gap: 40px; }
+  .src { list-style: none; padding: 0; margin: 20px 0 0; }
+  .src li { padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+  .src a { display: block; font-weight: 500; color: var(--esa-green); }
+  .src span { color: var(--muted); }
+  .missed { background: var(--paper); border-radius: 12px; padding: 24px; align-self: start; }
+  .missed h2 { font-size: 26px; margin: 0; }
+  .missed p { color: var(--muted); }
+
+  @media (min-width: 600px) {
+    .map { max-width: 260px; }
+    .months { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ev { grid-template-columns: 72px 1fr; gap: 20px; }
+    .ev .d { font-size: 40px; }
+  }
+  @media (min-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 48px; }
+    .filters { position: sticky; top: calc(var(--header-h) + 16px); }
+    .months { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .weekly { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .split2 { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 64px; }
+  }
+</style>
+
+<script>
+  // Client-side filters, plus hiding events that passed since the last build
+  // (the site is static and only rebuilds when content changes).
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Phoenix' }).format(new Date());
+  const st = { city: '', types: new Set<string>(), free: false, students: false, q: '' };
+  const evs = [...document.querySelectorAll<HTMLElement>('.ev')];
+  const live = evs.filter((e) => !e.dataset.date || e.dataset.date >= today);
+  evs.filter((e) => !live.includes(e)).forEach((e) => e.remove());
+
+  function apply() {
+    let shown = 0;
+    for (const e of live) {
+      const ok = (!st.city || e.dataset.city === st.city)
+        && (!st.types.size || st.types.has(e.dataset.type!))
+        && (!st.free || e.dataset.free === 'true')
+        && (!st.students || e.dataset.students === 'true')
+        && st.q.split(/\s+/).every((w) => e.dataset.text!.includes(w));
+      e.hidden = !ok;
+      if (ok) shown++;
+    }
+    document.querySelectorAll<HTMLElement>('.group').forEach((g) => { g.hidden = !g.querySelector('.ev:not([hidden])'); });
+    document.getElementById('count')!.textContent = shown === live.length ? `${live.length} upcoming` : `${shown} of ${live.length} upcoming`;
+    document.getElementById('empty')!.hidden = shown > 0;
+    document.querySelectorAll<HTMLElement>('.filters [data-city]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.city ?? '') === st.city)));
+    document.querySelectorAll<HTMLElement>('[data-type]').forEach((b) => b.setAttribute('aria-pressed', String(st.types.has(b.dataset.type!))));
+    document.querySelectorAll<HTMLElement>('[data-flag]').forEach((b) => b.setAttribute('aria-pressed', String(st[b.dataset.flag as 'free' | 'students'])));
+  }
+  const pickCity = (c: string) => { st.city = st.city === c ? '' : c; apply(); };
+
+  document.querySelector('.filters')!.addEventListener('click', (ev) => {
+    const b = (ev.target as Element).closest<HTMLElement>('[data-city],[data-type],[data-flag]');
+    if (!b) return;
+    if (b.dataset.city !== undefined) pickCity(b.dataset.city);
+    else if (b.dataset.type) { st.types.has(b.dataset.type) ? st.types.delete(b.dataset.type) : st.types.add(b.dataset.type); apply(); }
+    else { const f = b.dataset.flag as 'free' | 'students'; st[f] = !st[f]; apply(); }
+  });
+  document.querySelector('.map')!.addEventListener('keydown', (ev) => {
+    const g = (ev.target as Element).closest<HTMLElement>('[data-city]');
+    const k = (ev as KeyboardEvent).key;
+    if (g && (k === 'Enter' || k === ' ')) { ev.preventDefault(); pickCity(g.dataset.city!); }
+  });
+  document.getElementById('q')!.addEventListener('input', (ev) => { st.q = (ev.target as HTMLInputElement).value.trim().toLowerCase(); apply(); });
+  document.getElementById('reset')!.addEventListener('click', () => {
+    Object.assign(st, { city: '', free: false, students: false, q: '' }); st.types.clear();
+    (document.getElementById('q') as HTMLInputElement).value = ''; apply();
+  });
+  apply();
+</script>

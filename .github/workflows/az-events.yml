@@ -1,0 +1,46 @@
+# Keeps the Arizona econ calendar (/calendar) current.
+# Every morning it pulls the Eller and ASU calendars into src/data/az-events.auto.json.
+# If events changed, it commits the file to main and Vercel redeploys the site.
+# If a source breaks (site redesign, feed removed), the run fails and GitHub emails the repo owner.
+name: Arizona econ calendar
+
+on:
+  schedule:
+    - cron: '17 13 * * *' # 6:17 AM Arizona time
+  workflow_dispatch: {} # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: az-events
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch events
+        id: fetch
+        run: node scripts/fetch-az-events.mjs
+        continue-on-error: true
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- src/data/az-events.auto.json; then
+            echo "No calendar changes."
+          else
+            git config user.name "econcats-calendar[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/data/az-events.auto.json
+            git commit -m "Calendar: update Arizona econ events"
+            git push
+          fi
+      - name: Report broken sources
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "::error::One or more calendar sources failed. See the 'Fetch events' log, then fix scripts/fetch-az-events.mjs."
+          exit 1
