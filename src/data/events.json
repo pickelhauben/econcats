@@ -83,9 +83,9 @@
     "pillar": "Connect",
     "location": "",
     "summary": "The first meeting of ESA as one association, with members of EES, WEC and ODE in the same room for the semester ahead.",
+    "recap": "",
     "photos": [],
-    "photo_alts": "",
-    "recap": ""
+    "photo_alts": ""
   },
   {
     "date": "2026-09-10",
@@ -95,9 +95,9 @@
     "pillar": "Grow",
     "location": "",
     "summary": "A guest from the Tax Foundation joined our Thursday meeting to talk about tax policy research.",
+    "recap": "",
     "photos": [],
-    "photo_alts": "",
-    "recap": ""
+    "photo_alts": ""
   },
   {
     "date": "2026-09-17",
@@ -107,9 +107,9 @@
     "pillar": "Grow",
     "location": "",
     "summary": "A hands-on session on shaping a résumé and LinkedIn profile for economics, policy and finance roles.",
+    "recap": "",
     "photos": [],
-    "photo_alts": "",
-    "recap": ""
+    "photo_alts": ""
   },
   {
     "date": "2026-10-01",
@@ -119,9 +119,9 @@
     "pillar": "Grow",
     "location": "",
     "summary": "A peer-led study session to work through economics material ahead of midterms.",
+    "recap": "",
     "photos": [],
-    "photo_alts": "",
-    "recap": ""
+    "photo_alts": ""
   },
   {
     "date": "2026-10-08",
@@ -131,9 +131,9 @@
     "pillar": "Access",
     "location": "",
     "summary": "An introduction to Omicron Delta Epsilon’s Arizona Beta chapter: what the honor society is, who is eligible and how to apply.",
+    "recap": "",
     "photos": [],
-    "photo_alts": "",
-    "recap": ""
+    "photo_alts": ""
   },
   {
     "date": "2026-10-17",
@@ -143,13 +143,13 @@
     "pillar": "Connect",
     "location": "",
     "summary": "EconCats joined Eller’s Make a Difference Day to spend a Saturday on community service.",
+    "recap": "",
     "photos": [
       "fall-2026/make-a-difference-group.jpg",
       "fall-2026/make-a-difference-playhouse.jpg",
       "fall-2026/make-a-difference-tricycle.jpg"
     ],
-    "photo_alts": "A group selfie of EconCats volunteers in Live United shirts | Volunteers posing inside a wooden playhouse they helped set up | A volunteer riding a small red tricycle at the playground",
-    "recap": ""
+    "photo_alts": "A group selfie of EconCats volunteers in Live United shirts | Volunteers posing inside a wooden playhouse they helped set up | A volunteer riding a small red tricycle at the playground"
   },
   {
     "date": "2026-10-29",
@@ -159,9 +159,9 @@
     "pillar": "Connect",
     "location": "",
     "summary": "A joint Halloween social with the Philosophy Club, where economics met its oldest sparring partner.",
+    "recap": "",
     "photos": [],
-    "photo_alts": "",
-    "recap": ""
+    "photo_alts": ""
   },
   {
     "date": "2026-11-12",
@@ -171,9 +171,46 @@
     "pillar": "Grow",
     "location": "",
     "summary": "A career talk with TQL on the roles open to economics students and what the path into them looks like.",
+    "recap": "",
+    "photos": [],
+    "photo_alts": ""
+  },
+  {
+    "date": "2026-12-03",
+    "time": "5 PM",
+    "title": "End-of-semester celebration",
+    "type": "General meeting",
+    "pillar": "Connect",
+    "location": "McClelland Hall",
+    "summary": "Our last meeting of the fall: a look back at the semester and a first look at spring.",
+    "recap": "",
+    "photos": [],
+    "photo_alts": ""
+  },
+  {
+    "date": "2026-12-04",
+    "time": "",
+    "title": "ECON 361 exam 3 review",
+    "type": "Exam review",
+    "pillar": "Grow",
+    "location": "",
+    "summary": "A review session before the last ECON 361 exam of the semester.",
+    "recap": "",
     "photos": [],
     "photo_alts": "",
-    "recap": ""
+    "draft": true
+  },
+  {
+    "date": "2026-12-07",
+    "time": "",
+    "title": "ODE Arizona Beta induction ceremony",
+    "type": "ODE",
+    "pillar": "Access",
+    "location": "",
+    "summary": "Omicron Delta Epsilon's Arizona Beta chapter inducts its fall 2026 members.",
+    "recap": "",
+    "photos": [],
+    "photo_alts": ""
   },
   {
     "date": "2027-02-04",
@@ -183,9 +220,22 @@
     "pillar": "Connect",
     "location": "Thursday meeting",
     "summary": "[ONE-LINE DESCRIPTION]",
+    "recap": "",
     "photos": [],
     "photo_alts": "",
+    "draft": true
+  },
+  {
+    "date": "2027-04-13",
+    "time": "",
+    "title": "Economic consulting talk with Bates White",
+    "type": "Speaker",
+    "pillar": "Access",
+    "location": "",
+    "summary": "A Bates White consultant visits for a joint session with ACC on careers in economic consulting.",
     "recap": "",
+    "photos": [],
+    "photo_alts": "",
     "draft": true
   }
 ]

@@ -1,6 +1,7 @@
-# Keeps the Arizona econ calendar (/calendar) current.
-# Every morning it pulls the Eller and ASU calendars into src/data/az-events.auto.json.
-# If events changed, it commits the file to main and Vercel redeploys the site.
+# Keeps the Arizona econ calendar (/calendar) and ESA's own events current.
+# Every morning it pulls the Eller and ASU calendars into src/data/az-events.auto.json,
+# and ESA's events sheet ("ESA Website – Events") into src/data/events.json.
+# If either changed, it commits the files to main and Vercel redeploys the site.
 # If a source breaks (site redesign, feed removed), the run fails and GitHub emails the repo owner.
 name: Arizona econ calendar
 
@@ -28,19 +29,28 @@ jobs:
         id: fetch
         run: node scripts/fetch-az-events.mjs
         continue-on-error: true
+      - name: Fetch ESA events sheet
+        id: sheet
+        run: node scripts/fetch-sheet-events.mjs
+        continue-on-error: true
       - name: Commit changes
         run: |
-          if git diff --quiet -- src/data/az-events.auto.json; then
-            echo "No calendar changes."
+          if git diff --quiet -- src/data/az-events.auto.json src/data/events.json; then
+            echo "No calendar or event changes."
           else
             git config user.name "econcats-calendar[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add src/data/az-events.auto.json
-            git commit -m "Calendar: update Arizona econ events"
+            git add src/data/az-events.auto.json src/data/events.json
+            git commit -m "Calendar: update events"
             git push
           fi
       - name: Report broken sources
-        if: steps.fetch.outcome == 'failure'
+        if: steps.fetch.outcome == 'failure' || steps.sheet.outcome == 'failure'
         run: |
-          echo "::error::One or more calendar sources failed. See the 'Fetch events' log, then fix scripts/fetch-az-events.mjs."
+          if [ "${{ steps.fetch.outcome }}" = "failure" ]; then
+            echo "::error::One or more calendar sources failed. See the 'Fetch events' log, then fix scripts/fetch-az-events.mjs."
+          fi
+          if [ "${{ steps.sheet.outcome }}" = "failure" ]; then
+            echo "::error::The ESA events sheet could not be read. See the 'Fetch ESA events sheet' log; check the events tab is still published as CSV."
+          fi
           exit 1

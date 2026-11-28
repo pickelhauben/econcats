@@ -55,6 +55,10 @@ General rules for every tab:
 
 Events dated today or later appear under **Coming up**; older ones move to **Past events** automatically.
 
+**Events have their own sheet: _ESA Website – Events_, in the ESA 2026-2027 folder.** It has the same columns as above, a tick box for `draft`, and a `notes` column for the board (the site never shows `notes`).
+Every morning at about 6:15 AM Arizona time the site reads this sheet, and if anything changed it updates itself, so you don't need to redeploy for event edits.
+To push an event change through right away, open the repo's **Actions** tab → **Arizona econ calendar** → **Run workflow**.
+
 ### `projects`
 
 | Column | What to put |
@@ -196,7 +200,8 @@ These need a small code change (ask whoever maintains the site):
 - Published CSV URLs live in `src/data/sources.json`, one per tab. An empty URL means "use the JSON file".
 - The loader is `src/lib/sheet.ts`. If a URL is empty or a fetch fails, it logs a `[sheet]` warning and falls back to `src/data/<tab>.json`. The build never fails because of the sheet.
 - The JSON files double as examples of each tab's column format.
-- There is no scheduled rebuild. The daily GitHub Action was removed in November 2026 after every run failed; production deploys from `main`, and sheet-only changes need a manual redeploy on Vercel.
+- There is no scheduled rebuild for the other tabs. The daily GitHub Action was removed in November 2026 after every run failed; production deploys from `main`, and sheet-only changes need a manual redeploy on Vercel.
+- Events are the exception: `.github/workflows/az-events.yml` runs `scripts/fetch-sheet-events.mjs` each morning, which copies the events sheet (the `events` URL in `sources.json`) into `src/data/events.json`. When that file changes, the workflow commits it to `main` and Vercel redeploys. It needs no secrets. Test it with `node scripts/fetch-sheet-events.mjs`, or pass a local CSV file as the argument.
 
 ---
 
