@@ -72,7 +72,9 @@ const filters = ['All', 'Connect', 'Grow', 'Access'] as const;
           </div>
           <div>
             <p class="summary">{p.summary}</p>
-            {p.link && <a class="btn" href={p.link}>Learn more <span aria-hidden="true">→</span></a>}
+            {p.link && (p.link.startsWith('http')
+              ? <a class="btn" href={p.link} target="_blank" rel="noopener noreferrer">Visit {p.title} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+              : <a class="btn" href={p.link}>Learn more <span aria-hidden="true">→</span></a>)}
           </div>
         </div>
       </section>
