@@ -1,10 +1,10 @@
 [
   {"role": "President", "name": "Lawrence Zhang", "year": "", "major": "Economics", "photo": "board/lawrence-zhang.jpg", "bio": "", "linkedin": "", "group": "Coordination"},
   {"role": "Vice President", "name": "Danaye Earle", "year": "", "major": "Operations and Supply Chain Management", "photo": "board/danaye-earle.jpg", "bio": "", "linkedin": "", "group": "Coordination"},
-  {"role": "Secretary & Treasurer", "name": "Brody Hastings", "year": "", "major": "Economics", "photo": "board/brody-hastings.jpg", "bio": "", "linkedin": "", "group": "Coordination"},
+  {"role": "Secretary & Treasurer", "name": "Brody Hastings", "year": "", "major": "Finance", "photo": "board/brody-hastings.jpg", "bio": "", "linkedin": "", "group": "Coordination"},
   {"role": "VP of ODE", "name": "Zoie Staats", "year": "", "major": "Economics", "photo": "board/zoie-staats.jpg", "bio": "", "linkedin": "", "group": "Domain leads"},
   {"role": "VP of Women in Economics (WEC)", "name": "Briana Perez", "year": "", "major": "Economics", "photo": "board/briana-perez.jpg", "bio": "", "linkedin": "", "group": "Domain leads"},
   {"role": "VP of Academia & Mentorship", "name": "Lauren Doyle", "year": "", "major": "Economics", "photo": "board/lauren-doyle.jpg", "bio": "", "linkedin": "", "group": "Domain leads"},
   {"role": "Director of Media", "name": "Gulparshyn Sultamuratova", "year": "", "major": "Economics", "photo": "board/gulparshyn-sultamuratova.jpg", "bio": "", "linkedin": "", "group": "Directors"},
-  {"role": "Director of Innovative Technology", "name": "Gaurav Singh", "year": "", "major": "", "photo": "board/gaurav-singh.jpg", "bio": "", "linkedin": "", "group": "Directors"}
+  {"role": "Director of Innovative Technology", "name": "Gaurav Singh", "year": "", "major": "Computer Science and MIS", "photo": "board/gaurav-singh.jpg", "bio": "", "linkedin": "", "group": "Directors"}
 ]
