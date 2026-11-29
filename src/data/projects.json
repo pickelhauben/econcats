@@ -15,7 +15,7 @@
     "status": "Active",
     "pillar": "Grow",
     "summary": "Peer-led reviews before ECON 200, 361 and 332 exams. Free for members.",
-    "lead_role": "VP of Academic Programs",
+    "lead_role": "VP of Academia & Mentorship",
     "link": "",
     "featured": true
   },
@@ -35,7 +35,7 @@
     "status": "Planned",
     "pillar": "Grow",
     "summary": "Small-group sessions on big ideas in economics, starting with Elinor Ostrom's work on governing the commons.",
-    "lead_role": "VP of Academic Programs",
+    "lead_role": "VP of Academia & Mentorship",
     "link": "",
     "featured": false
   },
@@ -45,7 +45,27 @@
     "status": "Planned",
     "pillar": "Grow",
     "summary": "Pairing newer members with experienced students for classes, careers and campus life.",
-    "lead_role": "VP of Academic Programs",
+    "lead_role": "VP of Academia & Mentorship",
+    "link": "",
+    "featured": false
+  },
+  {
+    "id": "wildcat-compass",
+    "title": "Wildcat Compass",
+    "status": "Active",
+    "pillar": "Connect",
+    "summary": "A campus map and directory of University of Arizona events, clubs and resources, so students can see what's happening and where. Built by EconCats members.",
+    "lead_role": "Director of Innovative Technology",
+    "link": "",
+    "featured": false
+  },
+  {
+    "id": "phaphor",
+    "title": "Phaphor",
+    "status": "Active",
+    "pillar": "Access",
+    "summary": "A career advising platform that helps students plan the path from their studies to their careers.",
+    "lead_role": "Director of Innovative Technology",
     "link": "",
     "featured": false
   }
