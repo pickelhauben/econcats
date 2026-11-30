@@ -58,19 +58,19 @@ Favicon (`public/favicon.png`), Apple touch icon and `og-image.png` use this log
 Heritage logos in `public/logos/`: `ees.png` (Eller Economics Society), `wec.jpg` (Women in Economics Club) and `ode.png` (ODE key emblem, low-res source; swap in an official high-res file from ODE International when available), shown on the Home and About org cards.
 
 ## Site map
+Menu: Home · About · Events · Our work · Alumni · Join. Merged pages are built from section components in
+`src/components/sections/` (each takes `intro={false}` to drop its own heading block when it opens a page).
+Old URLs redirect in `vercel.json` (/leadership, /activities, /calendar, /projects, /research, /featured).
+
 | Page | Route | Content |
 |---|---|---|
 | Home | `/` | Hero, the three pillars, upcoming events, latest projects, "Join us" call to action |
-| About | `/about` | Mission, the merger story, heritage (`#heritage`, `#ees`, `#wec`) |
-| Activities | `/activities` | Upcoming and past events, photo gallery |
-| Projects | `/projects` | ODE chapter, exam reviews, mentorship, alumni campaign, discussion series |
-| Research | `/research` | Finished research only: featured papers, models and theorems, member projects, how to share your work (email only), research competition teaser. Data: `src/data/research.json`; an item shows only with `"published": true`, and empty sections hide themselves |
+| About | `/about` | Mission, the merger story, heritage (`#heritage`, `#ees`, `#wec`), timeline, then Leadership (`LeadershipSection`): `#leadership`, board, member wall (`#members`, opt-in dues payers for the current semester), `#advisors`, "Lead with us" |
+| Events | `/events` | ESA's own events (`ActivitiesSection`): coming up, weekly rhythm, speakers, highlights, past events and gallery; then the Arizona econ calendar (`CalendarSection`, `#arizona`): every econ event in Arizona. UA/ASU feeds pulled daily by `.github/workflows/az-events.yml` (`scripts/fetch-az-events.mjs` → `src/data/az-events.auto.json`, never edit by hand); hand-added events from the sheet's `az_events` tab, fallback `src/data/az-calendar.json` |
+| Our work | `/work` | Projects (`ProjectsSection`, `#projects`): ODE chapter, exam reviews, mentorship, alumni campaign, discussion series, Innovative Technology. Research (`ResearchSection`, `#research`): finished research only (featured papers, `#models`, `#member-research`, `#submit`), data `src/data/research.json`; an item shows only with `"published": true`, and empty sections hide themselves |
 | Model: Who Pays for Order? | `/research/speed-and-the-floor` | Lawrence Zhang's societal structure model with a live simulator. Page in `src/pages/research/speed-and-the-floor.astro`; its scripts and video sit in `public/research/speed-and-the-floor/` (copied from his model page, so edit there) |
-| Leadership | `/leadership` | Current board by role, member wall (`#members`, opt-in dues payers for the current semester), advisors, "Lead with us" |
-| Alumni | `/alumni` | Spotlights, ways to get involved, supporters wall, reconnect form link |
+| Alumni | `/alumni` | Spotlights, ways to get involved, supporters wall, Get featured (`FeaturedSection`, `#featured`: the four ways onto the site, data `src/data/featured.json`), reconnect |
 | Join / Contact | `/join` | Meetings, dues, email, Instagram |
-| Arizona econ calendar | `/calendar` | Every econ event in Arizona. UA/ASU feeds pulled daily by `.github/workflows/az-events.yml` (`scripts/fetch-az-events.mjs` → `src/data/az-events.auto.json`, never edit by hand); hand-added events from the sheet's `az_events` tab, fallback `src/data/az-calendar.json`. In the main menu; linked from Home and Activities |
-| Get featured | `/featured` | The four ways onto the site (alumni spotlight, member wall, research showcase, supporters wall) and what to email for each. Data: `src/data/featured.json`. Linked from the footer and Alumni |
 | Links | `/links` | Link-in-bio for Instagram: pay dues (Square), weekly email, next event, socials. No header/footer (`Layout bare`) |
 
 ## Rules

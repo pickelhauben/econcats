@@ -15,7 +15,7 @@
     "subject": "Member wall: your name",
     "send": ["Your name as you want it shown", "Your year, e.g. Junior or Grad student", "That you would like to be listed"],
     "shows": "The EconCats member wall",
-    "href": "/leadership#members",
+    "href": "/about#members",
     "dues": true
   },
   {
@@ -25,7 +25,7 @@
     "subject": "Research showcase: your title",
     "send": ["A one-paragraph abstract: your question and what you found", "A link or PDF", "The names of every co-author, who all agree to share it"],
     "shows": "Member research",
-    "href": "/research#submit"
+    "href": "/work#submit"
   },
   {
     "id": "supporters",

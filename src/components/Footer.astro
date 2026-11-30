@@ -3,6 +3,12 @@ import nav from '../data/nav.json';
 import site from '../data/site.json';
 import SocialLink from './SocialLink.astro';
 const year = new Date().getFullYear();
+// Shortcuts to parts of the merged pages that used to be pages of their own.
+const shortcuts = [
+  { label: 'Leadership', href: '/about#leadership' },
+  { label: 'Arizona econ calendar', href: '/events#arizona' },
+  { label: 'Research', href: '/work#research' },
+];
 ---
 <footer class="site-footer">
   <div class="wrap grid">
@@ -14,11 +20,12 @@ const year = new Date().getFullYear();
     <nav aria-label="Footer">
       <ul>
         {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        {shortcuts.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
       </ul>
     </nav>
     <div>
       <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-      <p><a href="/featured">Get featured on the site</a></p>
+      <p><a href="/alumni#featured">Get featured on the site</a></p>
       <p><SocialLink href={site.instagram} label={site.instagramHandle} /></p>
       <p><SocialLink href={site.wecInstagram} label={`WEC ${site.wecInstagramHandle}`} /></p>
       <p><SocialLink href={site.linkedin} label="LinkedIn" network="linkedin" /></p>

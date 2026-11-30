@@ -22,8 +22,8 @@ const items: Item[] = [
     href: site.weeklyEmailUrl, external: true,
   },
   next
-    ? { label: `Next up: ${next.title}`, sub: [nextDate, next.time, next.location].filter(Boolean).join(' · '), href: '/activities' }
-    : { label: 'Events and photos', sub: meetingsLine, href: '/activities' },
+    ? { label: `Next up: ${next.title}`, sub: [nextDate, next.time, next.location].filter(Boolean).join(' · '), href: '/events' }
+    : { label: 'Events and photos', sub: meetingsLine, href: '/events' },
   { label: 'How to join', sub: 'No application needed', href: '/join' },
   { label: 'Our website', sub: 'econcats.com', href: '/' },
   { label: site.instagramHandle, sub: 'ESA on Instagram', href: site.instagram, external: true, icon: 'instagram' },

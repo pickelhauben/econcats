@@ -200,7 +200,7 @@ These need a small code change (ask whoever maintains the site):
 
 ---
 
-## Arizona econ calendar (`/calendar`)
+## Arizona econ calendar (`/events#arizona`)
 
 This page lists every econ event in Arizona, not just ours. Most of it updates itself:
 

@@ -1,8 +1,7 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import CopyEmail from '../components/CopyEmail.astro';
-import site from '../data/site.json';
-import { featuredResearch, modelsInProgress, memberResearch, hidePlaceholders } from '../lib/content';
+import CopyEmail from '../../components/CopyEmail.astro';
+import site from '../../data/site.json';
+import { featuredResearch, modelsInProgress, memberResearch, hidePlaceholders } from '../../lib/content';
 
 const featured = featuredResearch();
 const models = modelsInProgress();
@@ -22,21 +21,24 @@ const submitSteps = [
     body: 'The VP of Academic Programs reads it, asks questions if needed, and confirms how you want it shown before anything goes up.',
   },
 ];
+interface Props { /** Show this part's own heading block (off when it opens the page). */ intro?: boolean }
+const { intro = true } = Astro.props;
 ---
-<Layout title="Research" description="Finished research by economics students at the University of Arizona: papers, case studies, models and theorems.">
 
   <!-- 1. Intro -->
-  <section class="page-intro wrap">
+  {intro && (
+  <header class="part-intro wrap" id="research">
     <p class="eyebrow">Research</p>
-    <h1>What we're <em>studying.</em></h1>
+    <h2 class="part-title">What we're <em>studying.</em></h2>
     <p class="lede">Finished papers, case studies, models and theorems by our members. Economics is something you do, not only something you take.</p>
     <nav class="jump" aria-label="On this page">
       {featured.length > 0 && <a href="#featured">Featured research</a>}
       {models.length > 0 && <a href="#models">Models and theorems</a>}
-      <a href="#members">Member projects</a>
+      <a href="#member-research">Member projects</a>
       <a href="#submit">Share your work</a>
     </nav>
-  </section>
+  </header>
+  )}
 
   <!-- 2. Featured research -->
   {featured.length > 0 && (
@@ -111,7 +113,7 @@ const submitSteps = [
   )}
 
   <!-- 4. Member projects -->
-  <section class="section tint" id="members" aria-labelledby="members-title">
+  <section class="section tint" id="member-research" aria-labelledby="members-title">
     <div class="wrap">
       <p class="eyebrow">Member projects</p>
       <h2 id="members-title">From our <em>members</em></h2>
@@ -172,7 +174,6 @@ const submitSteps = [
       <p>We're exploring a member research competition, judged on the quality of the research. Nothing is set yet. Follow <a href={site.instagram} target="_blank" rel="noopener noreferrer">{site.instagramHandle}<span class="sr-only"> (opens in a new tab)</span></a> to hear first.</p>
     </div>
   </section>
-</Layout>
 
 <style>
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

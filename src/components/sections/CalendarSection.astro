@@ -1,9 +1,8 @@
 ---
 // Arizona econ calendar: every econ event in the state, from the Eller and ASU feeds
 // (updated each morning) plus hand-added events. Data: src/lib/content.ts → azUpcoming().
-import Layout from '../layouts/Layout.astro';
-import CopyEmail from '../components/CopyEmail.astro';
-import { azUpcoming, azAnnual, azWeekly, azSources, azFeedStatus, azCities, azTypes, todayInArizona, type AzEvent } from '../lib/content';
+import CopyEmail from '../../components/CopyEmail.astro';
+import { azUpcoming, azAnnual, azWeekly, azSources, azFeedStatus, azCities, azTypes, todayInArizona, type AzEvent } from '../../lib/content';
 
 const events = azUpcoming();
 const today = todayInArizona();
@@ -49,16 +48,19 @@ const stops = [
   { city: 'Online', at: [20, 334], side: 'r' },
 ];
 const updated = azFeedStatus.updated ? d(azFeedStatus.updated).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '';
+interface Props { /** Show this part's own heading block (off when it opens the page). */ intro?: boolean }
+const { intro = true } = Astro.props;
 ---
-<Layout title="Arizona econ calendar" description="Every economics event in Arizona in one place: forecast luncheons, research seminars, policy summits and student competitions from Tucson to Flagstaff.">
 
-  <section class="page-intro wrap">
+  {intro && (
+  <header class="part-intro wrap" id="arizona">
     <p class="eyebrow">Arizona econ calendar</p>
-    <h1>Every econ event in Arizona, <em>in one place.</em></h1>
+    <h2 class="part-title">Every econ event in Arizona, <em>in one place.</em></h2>
     <p class="lede">Forecast luncheons, research seminars, policy summits and student competitions from Tucson to Flagstaff. University calendars update every morning.</p>
-  </section>
+  </header>
+  )}
 
-  <section class="section cal" id="upcoming">
+  <section class="section cal" id="arizona-upcoming">
     <div class="wrap layout">
       <aside class="filters" aria-label="Filter events">
         <svg class="map" viewBox="0 0 300 352" role="group" aria-label="Map of Arizona. Choose a city to filter.">
@@ -173,7 +175,6 @@ const updated = azFeedStatus.updated ? d(azFeedStatus.updated).toLocaleDateStrin
       </div>
     </div>
   </section>
-</Layout>
 
 <style>
   .layout { display: grid; gap: 32px; }
