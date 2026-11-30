@@ -71,6 +71,7 @@ Old URLs redirect in `vercel.json` (/leadership, /activities, /calendar, /projec
 | Model: Who Pays for Order? | `/research/speed-and-the-floor` | Lawrence Zhang's societal structure model with a live simulator. Page in `src/pages/research/speed-and-the-floor.astro`; its scripts and video sit in `public/research/speed-and-the-floor/` (copied from his model page, so edit there) |
 | Alumni | `/alumni` | Spotlights, ways to get involved, supporters wall, Get featured (`FeaturedSection`, `#featured`: the four ways onto the site, data `src/data/featured.json`), reconnect |
 | Join / Contact | `/join` | Meetings, dues, email, Instagram |
+| Board workplace | `/workplace` | Private board page: tasks, decisions, meetings, member counts, budget, event reports. Ships no data; board members sign in with Google and the browser reads the sheets with their own access (sharing in Drive decides who sees what). Config `src/data/workplace.json`, client ID `googleClientId` in `site.json`, setup in `docs/workplace-setup.md`. Not in the menu; `noindex` |
 | Links | `/links` | Link-in-bio for Instagram: pay dues (Square), weekly email, next event, socials. No header/footer (`Layout bare`) |
 
 ## Rules

@@ -1,0 +1,442 @@
+---
+// Board workplace: a private view of ESA's own Google Sheets (tasks, decisions, meetings,
+// members, budget, event reports). The page ships with no club data. After a board member
+// signs in with Google, the browser reads the sheets with that person's own access, so who
+// sees what is decided by sharing in Drive. Not in the menu; kept out of search results.
+import Layout from '../layouts/Layout.astro';
+import site from '../data/site.json';
+import { workplace } from '../lib/content';
+
+const sheetUrl = (id: string) => `https://docs.google.com/spreadsheets/d/${id}/edit`;
+const links = workplace.links.map((l) => ({
+  ...l,
+  href: l.sheet ? sheetUrl(workplace.sheets[l.sheet].id) : l.url,
+}));
+const cfg = {
+  clientId: site.googleClientId,
+  sheets: workplace.sheets,
+};
+---
+<Layout title="Board workplace" description="Private workspace for the ESA board." noindex>
+  <section class="page-intro wrap">
+    <p class="eyebrow">Board only</p>
+    <h1>Board <em>workplace.</em></h1>
+    <p class="lede">Tasks, decisions, meetings, members, budget and event reports, read live from the board's Google Sheets. You see the sheets that are shared with your Google account.</p>
+  </section>
+
+  <section class="section wp" id="wp">
+    <div class="wrap">
+      <!-- Signed out -->
+      <div class="wp-gate" data-wp="gate">
+        {cfg.clientId ? (
+          <>
+            <button type="button" class="btn primary" data-wp="signin">Sign in with Google</button>
+            <p class="wp-small">Use the Google account the board sheets are shared with (usually your arizona.edu account). Nothing is stored on this site; closing the tab signs you out.</p>
+          </>
+        ) : (
+          <p class="todo">Sign-in isn't set up yet: add the Google OAuth client ID as <code>googleClientId</code> in <code>src/data/site.json</code> (see <code>docs/workplace-setup.md</code>).</p>
+        )}
+        <p class="wp-error" data-wp="gate-error" hidden></p>
+      </div>
+
+      <!-- Signed in -->
+      <div class="wp-body" data-wp="body" hidden>
+        <div class="wp-bar">
+          <p class="wp-take" data-wp="take">Loading the board's sheets…</p>
+          <div class="wp-actions">
+            <button type="button" class="btn" data-wp="refresh">Refresh</button>
+            <button type="button" class="btn" data-wp="signout">Sign out</button>
+          </div>
+        </div>
+
+        <div class="wp-tiles">
+          <div class="wp-tile"><p class="wp-label">Open board tasks</p><p class="wp-num" data-kpi="open">–</p></div>
+          <div class="wp-tile"><p class="wp-label">Past their deadline</p><p class="wp-num" data-kpi="overdue">–</p></div>
+          <div class="wp-tile"><p class="wp-label">Decisions awaiting a vote</p><p class="wp-num" data-kpi="pending">–</p></div>
+          <div class="wp-tile"><p class="wp-label">Club members on the roster</p><p class="wp-num" data-kpi="club">–</p></div>
+          <div class="wp-tile"><p class="wp-label">ODE Arizona Beta members</p><p class="wp-num" data-kpi="ode">–</p></div>
+          <div class="wp-tile"><p class="wp-label">Event reports logged</p><p class="wp-num" data-kpi="reports">–</p></div>
+        </div>
+
+        <div class="wp-card" id="tasks">
+          <div class="wp-head">
+            <h2>Board tasks</h2>
+            <label class="wp-filter">Show
+              <select data-wp="task-view">
+                <option value="open">Open tasks</option>
+                <option value="late">Past deadline only</option>
+                <option value="all">All tasks</option>
+              </select>
+            </label>
+          </div>
+          <div class="wp-scroll"><table class="wp-table">
+            <thead><tr><th>ID</th><th>Task</th><th>Role</th><th>Person</th><th>Deadline</th><th>Status</th></tr></thead>
+            <tbody data-wp="tasks"></tbody>
+          </table></div>
+          <p class="wp-small">Edit status and deadlines in the Board Tracker. Red deadlines have passed.</p>
+        </div>
+
+        <div class="wp-two">
+          <div class="wp-card" id="by-role">
+            <h2>Open tasks by role</h2>
+            <div class="wp-scroll"><table class="wp-table">
+              <thead><tr><th>Role</th><th class="n">Open</th><th class="n">Past deadline</th></tr></thead>
+              <tbody data-wp="roles"></tbody>
+            </table></div>
+          </div>
+          <div class="wp-card" id="members">
+            <h2>Club members by class standing</h2>
+            <div data-wp="standing" class="wp-bars"></div>
+          </div>
+        </div>
+
+        <div class="wp-card" id="decisions">
+          <h2>Decisions</h2>
+          <div class="wp-scroll"><table class="wp-table">
+            <thead><tr><th>Date</th><th>Decision</th><th>Status</th><th>Decided by</th></tr></thead>
+            <tbody data-wp="decisions"></tbody>
+          </table></div>
+        </div>
+
+        <div class="wp-card" id="meetings">
+          <h2>Meeting log</h2>
+          <div class="wp-scroll"><table class="wp-table">
+            <thead><tr><th>Date</th><th>Type</th><th>About</th><th>Decided</th></tr></thead>
+            <tbody data-wp="meetings"></tbody>
+          </table></div>
+        </div>
+
+        <div class="wp-two">
+          <div class="wp-card" id="budget">
+            <h2>Budget 2026–27</h2>
+            <div class="wp-scroll"><table class="wp-table">
+              <thead><tr><th>Category</th><th class="n">Budgeted</th><th class="n">Actual</th><th class="n">Remaining</th></tr></thead>
+              <tbody data-wp="budget"></tbody>
+            </table></div>
+            <p class="wp-small" data-wp="budget-note"></p>
+          </div>
+          <div class="wp-card" id="reports">
+            <h2>Event reports</h2>
+            <div class="wp-scroll"><table class="wp-table">
+              <thead><tr><th>Date</th><th>Event</th><th class="n">Attendance</th><th class="n">New faces</th></tr></thead>
+              <tbody data-wp="reports"></tbody>
+            </table></div>
+            <p class="wp-small" data-wp="reports-note"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="wp-card" id="links">
+        <h2>Board links</h2>
+        <ul class="wp-links">
+          {links.map((l) => (
+            <li><a href={l.href} target="_blank" rel="noopener noreferrer">{l.title}<span class="sr-only"> (opens in a new tab)</span></a><span>{l.note}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline src="https://accounts.google.com/gsi/client" async></script>
+<script is:inline define:vars={{ cfg }}>
+(() => {
+  const $ = (s) => document.querySelector(`[data-wp="${s}"]`);
+  const SCOPE = 'https://www.googleapis.com/auth/spreadsheets.readonly';
+  let token = null;
+  let data = {};
+
+  // ---------- helpers
+  const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Phoenix' });
+  const fmtDate = (s) => {
+    if (!s || !/^\d{4}-\d{2}-\d{2}/.test(s)) return s || '';
+    const d = new Date(s.slice(0, 10) + 'T12:00:00Z');
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  };
+  const money = (x) => {
+    const s = String(x ?? '').trim();
+    if (!s || s === '-') return null;
+    const neg = /^\(.*\)$/.test(s) || s.startsWith('-');
+    const n = parseFloat(s.replace(/[^0-9.]/g, ''));
+    return Number.isFinite(n) ? (neg ? -n : n) : null;
+  };
+  const fmtMoney = (n) => (n == null ? '–' : (n < 0 ? '−' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  const table = (values) => {
+    const v = values || []; const cols = (v[0] || []).map(String);
+    return v.slice(1).filter((r) => r.some((c) => String(c ?? '').trim()))
+      .map((r) => Object.fromEntries(cols.map((c, i) => [c, r[i] ?? ''])));
+  };
+  const row = (cells) => {
+    const tr = document.createElement('tr');
+    for (const c of cells) {
+      const td = document.createElement('td');
+      const [text, cls] = Array.isArray(c) ? c : [c, ''];
+      td.textContent = text == null ? '' : String(text);
+      if (cls) td.className = cls;
+      tr.appendChild(td);
+    }
+    return tr;
+  };
+  const note = (tbody, cols, msg) => {
+    const tr = document.createElement('tr'); const td = document.createElement('td');
+    td.colSpan = cols; td.className = 'wp-muted'; td.textContent = msg; tr.appendChild(td);
+    tbody.replaceChildren(tr);
+  };
+  const isOpen = (t) => String(t.Status || '').trim() && t.Status !== 'Done';
+
+  // ---------- Sheets
+  async function batchGet(sheet) {
+    const q = Object.values(sheet.ranges).map((r) => 'ranges=' + encodeURIComponent(r)).join('&');
+    const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${sheet.id}/values:batchGet?${q}`, {
+      headers: { Authorization: 'Bearer ' + token },
+    });
+    if (res.status === 401) throw Object.assign(new Error('signed-out'), { code: 401 });
+    if (res.status === 403 || res.status === 404) throw Object.assign(new Error(`Your Google account doesn't have access to the ${sheet.name}.`), { code: 403 });
+    if (!res.ok) throw new Error(`The ${sheet.name} didn't load (error ${res.status}).`);
+    const json = await res.json();
+    const keys = Object.keys(sheet.ranges);
+    return Object.fromEntries(keys.map((k, i) => [k, (json.valueRanges?.[i]?.values) || []]));
+  }
+
+  async function loadAll() {
+    $('take').textContent = 'Loading the board\'s sheets…';
+    const entries = await Promise.all(Object.entries(cfg.sheets).map(async ([key, sheet]) => {
+      try { return [key, { ok: true, v: await batchGet(sheet) }]; }
+      catch (e) { return [key, { ok: false, code: e.code, msg: e.message }]; }
+    }));
+    if (entries.some(([, r]) => r.code === 401)) return signOut('Your sign-in expired. Sign in again.');
+    data = Object.fromEntries(entries);
+    render();
+  }
+
+  // ---------- derived data
+  function members() {
+    const r = data.roster;
+    if (!r?.ok) return null;
+    const markers = { 'Advisor(s)': 'Advisor', 'Executive Board': 'Board', 'ODE Member List': 'ODE', 'Club Members': 'Club' };
+    let section = null; const out = [];
+    r.v.names.forEach((cells, i) => {
+      const n = String(cells?.[0] ?? '').trim(); if (!n) return;
+      if (markers[n]) { section = markers[n]; return; }
+      if (n === 'Name' || n === 'Full Name' || n.length > 60 || !section) return;
+      out.push({ name: n, section, detail: String(r.v.detail[i]?.[0] ?? '').trim() });
+    });
+    return out;
+  }
+
+  // ---------- render
+  function render() {
+    const t = data.tracker, f = data.finance;
+    const tasks = t?.ok ? table(t.v.tasks).filter((x) => x.ID) : null;
+    const decisions = t?.ok ? table(t.v.decisions).filter((x) => x.Decision) : null;
+    const meetings = t?.ok ? table(t.v.meetings).filter((x) => x['Meeting date']) : null;
+    const reports = t?.ok ? table(t.v.events).filter((x) => String(x['Event name'] || '').trim()) : null;
+    const mem = members();
+    const now = today();
+    const open = tasks ? tasks.filter(isOpen) : [];
+    const overdue = open.filter((x) => x.Deadline && x.Deadline < now);
+    const pending = decisions ? decisions.filter((d) => d.Status && d.Status !== 'Decided') : [];
+
+    // tiles
+    const set = (k, v) => { const el = document.querySelector(`[data-kpi="${k}"]`); if (el) { el.textContent = v == null ? '–' : String(v); el.classList.toggle('late', k === 'overdue' && v > 0); } };
+    set('open', tasks ? open.length : null);
+    set('overdue', tasks ? overdue.length : null);
+    set('pending', decisions ? pending.length : null);
+    set('club', mem ? mem.filter((m) => m.section === 'Club').length : null);
+    set('ode', mem ? mem.filter((m) => m.section === 'ODE').length : null);
+    set('reports', reports ? reports.length : null);
+
+    // takeaway
+    const parts = [];
+    if (tasks) parts.push(`${open.length} open task${open.length === 1 ? '' : 's'}, ${overdue.length === 0 ? 'none' : overdue.length === open.length ? 'all' : overdue.length} past deadline`);
+    if (decisions) parts.push(`${pending.length} decision${pending.length === 1 ? '' : 's'} awaiting a vote`);
+    const missing = Object.entries(data).filter(([, r]) => !r.ok).map(([, r]) => r.msg);
+    $('take').textContent = (parts.length ? `The board has ${parts.join('; ')}.` : '') + (missing.length ? ' ' + missing.join(' ') : '');
+
+    // tasks
+    const tb = $('tasks');
+    if (!tasks) note(tb, 6, t?.msg || 'The Board Tracker did not load.');
+    else {
+      const view = $('task-view').value;
+      let rows = view === 'all' ? tasks : view === 'late' ? overdue : open;
+      rows = [...rows].sort((a, b) => String(a.Deadline || '9').localeCompare(String(b.Deadline || '9')));
+      if (!rows.length) note(tb, 6, view === 'late' ? 'Nothing is past its deadline.' : 'No tasks to show.');
+      else tb.replaceChildren(...rows.map((x) => row([x.ID, x.Task, x.Role, x.Person,
+        [fmtDate(x.Deadline), isOpen(x) && x.Deadline && x.Deadline < now ? 'late' : ''],
+        [x.Status, x.Status === 'Done' ? 'ok' : '']])));
+    }
+
+    // by role
+    const rb = $('roles');
+    if (!tasks) note(rb, 3, t?.msg || 'The Board Tracker did not load.');
+    else {
+      const m = new Map();
+      for (const x of open) { const k = x.Role || 'Unassigned'; const e = m.get(k) || [k, 0, 0]; e[1]++; if (x.Deadline && x.Deadline < now) e[2]++; m.set(k, e); }
+      const rows = [...m.values()].sort((a, b) => b[1] - a[1]);
+      if (!rows.length) note(rb, 3, 'No open tasks.');
+      else rb.replaceChildren(...rows.map(([k, o, l]) => row([k, [o, 'n'], [l, 'n' + (l ? ' late' : '')]])));
+    }
+
+    // standing bars
+    const sb = $('standing');
+    if (!mem) { sb.textContent = data.roster?.msg || 'The Member Roster did not load.'; sb.className = 'wp-bars wp-muted'; }
+    else {
+      sb.className = 'wp-bars';
+      const order = ['Freshman', 'Sophomore', 'Junior', 'Senior', 'Not recorded'];
+      const counts = Object.fromEntries(order.map((k) => [k, 0]));
+      for (const m of mem.filter((x) => x.section === 'Club')) counts[order.includes(m.detail) ? m.detail : 'Not recorded']++;
+      const max = Math.max(1, ...Object.values(counts));
+      sb.replaceChildren(...order.map((k) => {
+        const line = document.createElement('div'); line.className = 'wp-bar-row' + (k === 'Not recorded' ? ' muted' : '');
+        const lab = document.createElement('span'); lab.className = 'wp-bar-label'; lab.textContent = k;
+        const track = document.createElement('span'); track.className = 'wp-bar-track';
+        const fill = document.createElement('span'); fill.className = 'wp-bar-fill'; fill.style.width = (counts[k] / max * 100) + '%';
+        track.appendChild(fill);
+        const num = document.createElement('span'); num.className = 'wp-bar-num'; num.textContent = counts[k];
+        line.append(lab, track, num); line.title = `${k}: ${counts[k]}`;
+        return line;
+      }));
+    }
+
+    // decisions
+    const db = $('decisions');
+    if (!decisions) note(db, 4, t?.msg || 'The Board Tracker did not load.');
+    else if (!decisions.length) note(db, 4, 'No decisions logged yet.');
+    else db.replaceChildren(...[...decisions]
+      .sort((a, b) => (a.Status === 'Decided') - (b.Status === 'Decided') || String(b.Date).localeCompare(String(a.Date)))
+      .map((d) => row([fmtDate(d.Date), d.Decision, [d.Status, d.Status === 'Decided' ? 'ok' : 'late'], d['Decided by']])));
+
+    // meetings
+    const mb = $('meetings');
+    if (!meetings) note(mb, 4, t?.msg || 'The Board Tracker did not load.');
+    else if (!meetings.length) note(mb, 4, 'No meetings logged yet.');
+    else mb.replaceChildren(...[...meetings]
+      .sort((a, b) => String(b['Meeting date']).localeCompare(String(a['Meeting date'])))
+      .map((m) => row([fmtDate(m['Meeting date']), m['Meeting type'], m['What it was about'], m['What was decided']])));
+
+    // budget
+    const bb = $('budget');
+    if (!f?.ok) { note(bb, 4, f?.msg || 'The Finance Tracker did not load.'); $('budget-note').textContent = ''; }
+    else {
+      const lines = table(f.v.budget).filter((r) => String(r.Category || '').trim());
+      bb.replaceChildren(...lines.map((r) => {
+        const rem = money(r['Remaining ($)']);
+        const tr = row([r.Category, [fmtMoney(money(r['Budgeted ($)'])), 'n'], [fmtMoney(money(r['Actual ($)'])), 'n'],
+          [fmtMoney(rem), 'n' + (rem != null && rem < 0 && r['Income or expense'] === 'Expense' ? ' late' : '')]]);
+        if (/^(Total|Net)/.test(r.Category)) tr.className = 'total';
+        return tr;
+      }));
+      const items = lines.filter((r) => !/^(Total|Net)/.test(r.Category));
+      const setCount = items.filter((r) => money(r['Budgeted ($)']) != null).length;
+      $('budget-note').textContent = `${setCount} of ${items.length} budget lines have an amount set. Actuals come from the Transactions tab.`;
+    }
+
+    // event reports
+    const eb = $('reports');
+    if (!reports) { note(eb, 4, t?.msg || 'The Board Tracker did not load.'); $('reports-note').textContent = ''; }
+    else if (!reports.length) { eb.replaceChildren(); $('reports-note').textContent = 'No event reports yet. Event leads file one through the Event Report form after each event.'; }
+    else {
+      eb.replaceChildren(...[...reports].sort((a, b) => String(b['Event date']).localeCompare(String(a['Event date'])))
+        .map((r) => row([fmtDate(r['Event date']), r['Event name'], [r['Total attendance'], 'n'], [r['Not yet members'], 'n']])));
+      $('reports-note').textContent = '"New faces" counts attendees who were not yet members.';
+    }
+  }
+
+  // ---------- sign-in
+  function showBody(on) {
+    $('gate').hidden = on;
+    $('body').hidden = !on;
+  }
+  function signOut(msg) {
+    if (token && window.google?.accounts?.oauth2) google.accounts.oauth2.revoke(token, () => {});
+    token = null; data = {};
+    try { sessionStorage.removeItem('wp-token'); } catch {}
+    showBody(false);
+    const err = $('gate-error');
+    if (err) { err.textContent = msg || ''; err.hidden = !msg; }
+  }
+  function start(t, expiresIn) {
+    token = t;
+    try { sessionStorage.setItem('wp-token', JSON.stringify({ t, exp: Date.now() + (expiresIn - 60) * 1000 })); } catch {}
+    showBody(true);
+    loadAll();
+  }
+
+  let client = null;
+  function initClient() {
+    if (client || !cfg.clientId || !window.google?.accounts?.oauth2) return client;
+    client = google.accounts.oauth2.initTokenClient({
+      client_id: cfg.clientId,
+      scope: SCOPE,
+      callback: (resp) => {
+        if (resp.error) { const err = $('gate-error'); err.textContent = 'Sign-in didn\'t finish. Try again.'; err.hidden = false; return; }
+        start(resp.access_token, Number(resp.expires_in) || 3600);
+      },
+    });
+    return client;
+  }
+
+  $('signin')?.addEventListener('click', () => {
+    const c = initClient();
+    if (!c) { const err = $('gate-error'); err.textContent = 'Google sign-in is still loading. Try again in a moment.'; err.hidden = false; return; }
+    c.requestAccessToken({ prompt: '' });
+  });
+  $('signout')?.addEventListener('click', () => signOut());
+  $('refresh')?.addEventListener('click', () => loadAll());
+  $('task-view')?.addEventListener('change', () => { if (data.tracker) render(); });
+
+  // Keep the session for this tab only, until the Google token expires.
+  try {
+    const saved = JSON.parse(sessionStorage.getItem('wp-token') || 'null');
+    if (saved && saved.exp > Date.now()) { token = saved.t; showBody(true); loadAll(); }
+  } catch {}
+})();
+</script>
+
+<style is:global>
+  .wp .wrap { display: grid; gap: 24px; }
+  .wp .wrap > *, .wp-body > *, .wp-two > * { min-width: 0; }
+  .wp-gate { display: grid; gap: 12px; justify-items: start; max-width: 36em; }
+  .wp-small { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+  .wp-error { color: #A4302A; font-size: 14px; margin: 0; }
+  .wp-body { display: grid; gap: 24px; }
+  .wp-body[hidden], .wp-gate[hidden] { display: none; }
+  .wp-bar { display: grid; gap: 12px; }
+  .wp-take { font-size: 18px; margin: 0; }
+  .wp-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .wp-tiles { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wp-tile, .wp-card { background: var(--white); border: 1px solid var(--rule); border-radius: 10px; padding: 16px; }
+  .wp-label { font-size: 13px; color: var(--muted); margin: 0; }
+  .wp-num { font-family: var(--serif); font-size: 36px; line-height: 1.1; margin: 6px 0 0; font-variant-numeric: tabular-nums; }
+  .wp-card h2 { font-size: 20px; margin: 0 0 12px; }
+  .wp-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; }
+  .wp-filter { font-size: 14px; color: var(--muted); display: inline-flex; gap: 8px; align-items: center; }
+  .wp-filter select { font: inherit; color: var(--ink); padding: 4px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--white); }
+  .wp-scroll { overflow-x: auto; }
+  .wp-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .wp-table th { text-align: left; font-weight: 500; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  .wp-table td { padding: 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .wp-table .n { text-align: right; white-space: nowrap; }
+  .wp-table tr.total td { font-weight: 600; }
+  .wp .late { color: #A4302A; font-weight: 600; }
+  .wp .ok { color: var(--esa-green); }
+  .wp-muted { color: var(--muted); font-size: 14px; }
+  .wp-two { display: grid; gap: 24px; }
+  .wp-bars { display: grid; gap: 10px; }
+  .wp-bar-row { display: grid; grid-template-columns: 7.5em 1fr 2.5em; gap: 10px; align-items: center; font-size: 14px; }
+  .wp-bar-track { height: 14px; background: var(--paper); border-radius: 4px; overflow: hidden; }
+  .wp-bar-fill { display: block; height: 100%; background: var(--esa-green); border-radius: 4px; }
+  .wp-bar-row.muted .wp-bar-fill { background: var(--mint); }
+  .wp-bar-num { text-align: right; font-variant-numeric: tabular-nums; }
+  .wp-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .wp-links a { font-weight: 500; }
+  .wp-links span:not(.sr-only) { display: block; color: var(--muted); font-size: 14px; }
+  .wp .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (min-width: 720px) {
+    .wp-bar { grid-template-columns: 1fr auto; align-items: center; }
+    .wp-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .wp-two { grid-template-columns: 1fr 1fr; }
+    .wp-links { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (min-width: 1100px) { .wp-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+</style>

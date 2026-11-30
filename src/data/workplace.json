@@ -1,0 +1,28 @@
+{
+  "_readme": "Board workplace (/workplace). Lists the Google Sheets the page reads after a board member signs in with Google. Each person sees only the sheets shared with their own Google account, so access is managed by sharing in Drive. Never put member data in this file: it is public.",
+  "sheets": {
+    "tracker": {
+      "name": "Board Tracker",
+      "id": "14AEddhVuD0fo3MLDPIWEfmL_SfltIuRNkJpal8856Qc",
+      "ranges": { "tasks": "Tasks!A1:J500", "decisions": "Decisions!A1:E300", "meetings": "Meetings!A1:G300", "events": "Events!A1:I300" }
+    },
+    "roster": {
+      "name": "Member Roster",
+      "id": "1-WXJy_4C19pkLoZ0Erh550zcvwSQ0Vld9UnoQR5jUoo",
+      "ranges": { "names": "ESA!A1:A400", "detail": "ESA!C1:C400" }
+    },
+    "finance": {
+      "name": "Finance Tracker 2026–27",
+      "id": "1sIOkpYizWKxd1bHM91T8pOxhtUPuOgq2LOA2ESyaGAI",
+      "ranges": { "budget": "'Budget 2026–27'!A4:F40" }
+    }
+  },
+  "links": [
+    { "title": "Board Tracker", "note": "Tasks, decisions, meetings, event reports", "sheet": "tracker" },
+    { "title": "Member Roster", "note": "Board, ODE and club members", "sheet": "roster" },
+    { "title": "Finance Tracker 2026–27", "note": "Accounts, transactions, budget", "sheet": "finance" },
+    { "title": "ESA Website – Events", "note": "Sheet behind the site's events", "url": "https://docs.google.com/spreadsheets/d/1v52I0cyMKaYF8HNpVFdjGovC_6uyYwOtteGD1NruPDQ/edit" },
+    { "title": "Site code on GitHub", "note": "Push to main to redeploy", "url": "https://github.com/pickelhauben/econcats" },
+    { "title": "Updating the site", "note": "Guide for board members", "url": "https://github.com/pickelhauben/econcats/blob/main/docs/updating-the-site.md" }
+  ]
+}
