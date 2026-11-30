@@ -17,5 +17,6 @@
   "duesYear": "$25",
   "duesPaymentUrl": "https://square.link/u/cQSfEUfs",
   "alumniFormUrl": "",
-  "disclaimer": "A registered student organization. Not an official University of Arizona website."
+  "disclaimer": "A registered student organization. Not an official University of Arizona website.",
+  "googleClientId": ""
 }

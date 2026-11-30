@@ -360,3 +360,11 @@ export const azFeedStatus = azAuto as unknown as { updated: string; sources: { i
 import featuredJson from '../data/featured.json';
 export interface FeatureWay { id: string; title: string; who: string; subject: string; send: string[]; shows: string; href: string; dues?: boolean }
 export const featureWays = featuredJson as FeatureWay[];
+
+// ---------------------------------------------------------------------------
+// Board workplace (/workplace): which Google Sheets the page reads in the browser after sign-in.
+// Public config only (sheet ids, ranges, links); the data itself never enters the build.
+import workplaceJson from '../data/workplace.json';
+export interface WorkplaceSheet { name: string; id: string; ranges: Record<string, string> }
+export interface WorkplaceLink { title: string; note: string; sheet?: string; url?: string }
+export const workplace = workplaceJson as unknown as { sheets: Record<string, WorkplaceSheet>; links: WorkplaceLink[] };
