@@ -87,7 +87,7 @@ While every `name` is blank, the page shows the roles with "Our spring 2027 boar
 
 ### `advisors`
 
-`name`, `title`, `department`. While the tab is empty, the site shows "Coming soon."
+`name`, `title`, `department`, `photo` (optional, a path under `src/assets/photos/`, e.g. `advisors/justin-jarvis.jpg`; only with their OK). While the tab is empty, the site shows "Coming soon."
 
 ### `alumni`
 

@@ -4,9 +4,11 @@ import StatusChip from '../../components/StatusChip.astro';
 import Tag from '../../components/Tag.astro';
 import SocialLink from '../../components/SocialLink.astro';
 import site from '../../data/site.json';
-import { allProjects } from '../../lib/content';
+import { allProjects, pastEventsOfType } from '../../lib/content';
 
 const projects = allProjects();
+const techEvents = pastEventsOfType('Innovative Technology');
+const fmtMonth = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const filters = ['All', 'Connect', 'Grow', 'Access'] as const;
 interface Props { /** Show this part's own heading block (off when it opens the page). */ intro?: boolean }
 const { intro = true } = Astro.props;
@@ -77,6 +79,15 @@ const { intro = true } = Astro.props;
             {p.link && (p.link.startsWith('http')
               ? <a class="btn" href={p.link} target="_blank" rel="noopener noreferrer">Visit {p.title} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
               : <a class="btn" href={p.link}>Learn more <span aria-hidden="true">→</span></a>)}
+            {p.id === 'phaphor' && techEvents.length > 0 && (
+              <div class="been">
+                <h3>Where the team has been</h3>
+                <ul>
+                  {techEvents.map((e) => <li><strong>{e.title}</strong><span>{fmtMonth(e.date)}{e.location && ` · ${e.location}`}</span></li>)}
+                </ul>
+                <a class="been-link" href="/events#past">See the photos on Events <span aria-hidden="true">→</span></a>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -103,6 +114,14 @@ const { intro = true } = Astro.props;
 </script>
 
 <style>
+  .been { margin-top: 28px; border-top: 1px solid var(--rule); padding-top: 18px; }
+  .been h3 { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .been ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+  .been li { display: grid; gap: 2px; }
+  .been li strong { font-family: var(--serif); font-weight: 400; font-size: 20px; }
+  .been li span { color: var(--muted); font-size: 15px; }
+  .been-link { display: inline-block; margin-top: 14px; font-weight: 500; }
+
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .page-intro .lede { margin-top: 24px; }
 

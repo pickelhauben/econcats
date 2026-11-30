@@ -2,16 +2,16 @@
 import Layout from '../../layouts/Layout.astro';
 ---
 <Layout
-  title="Who Pays for Order? A Model of Voice, Growth and Resilience"
+  title="The Societal Structure Model: Voice, Growth and Resilience"
   description="A model of what social order costs and who pays for it: economic voice sets how fast a society grows, political voice sets how far it falls. By Lawrence Zhang."
 >
 <div class="sf">
-  <script is:inline src="/research/speed-and-the-floor/page.js"></script>
+  <script is:inline src="/research/societal-structure-model/page.js"></script>
 
   <section class="page-intro wrap sf-intro">
     <p class="sf-back"><a href="/work#models">&larr; All research</a></p>
     <p class="eyebrow">Research · Model</p>
-    <h1>Who pays for order? <em>A model of voice, growth and resilience</em></h1>
+    <h1>The Societal Structure Model. <em>Who pays for order?</em></h1>
     <p class="sf-claim">Economic voice sets how fast a society grows. Political voice sets how far it falls.</p>
     <p class="sf-by">Lawrence Zhang · Economics Student Association, University of Arizona · November 2026</p>
     <p class="lede">A model of what social order costs and who pays for it, from the Economics Student Association at the University of Arizona. Its economic core is borrowed from standard growth economics; its parameters are partly fitted to growth since 1970, to about a thousand crises since 1972, and to how autocracies survive, and partly chosen by hand.</p>
@@ -32,9 +32,9 @@ import Layout from '../../layouts/Layout.astro';
 </div></div></section>
 
 <section class="sf-band"><div class="wrap sf-w860">
-<h2>The explainer, in one minute</h2>
-<video src="/research/speed-and-the-floor/explainer.mp4" controls preload="metadata" playsinline></video>
-<p class="small">78 seconds, no sound. Nine parts: the question, the stack, the tipping point, three things that decide it, the same mistake, why output is not the test, the check against the world, between societies, what it means. Made from the final model, November 2026.</p>
+<h2>The model in one minute</h2>
+<video src="/research/societal-structure-model/model.mp4" controls preload="metadata" playsinline></video>
+<p class="small">63 seconds, no sound. Four societies run through the final model, then the same large mistake hits all four: the two that can hear objections recover, the two that cannot collapse. Made from the final model, November 2026.</p>
 </div></section>
 
 <section class="sf-band"><div class="wrap sf-w1000">
@@ -52,8 +52,8 @@ import Layout from '../../layouts/Layout.astro';
 <div id="sm-two" data-p="two" hidden></div>
 <p class="small" style="margin-top:14px">Every number is from the model, not from data, and depends on parameters that are partly chosen. Output and consumption are per person, in the units of the table above. War in the second view is drawn at random; the table there summarizes 40 runs.</p>
 </div></section>
-<script is:inline src="/research/speed-and-the-floor/sm.js"></script>
-<script is:inline src="/research/speed-and-the-floor/structure.js"></script>
+<script is:inline src="/research/societal-structure-model/sm.js"></script>
+<script is:inline src="/research/societal-structure-model/structure.js"></script>
 
 <section class="sf-band tint"><div class="wrap sf-w860">
 <h2>Plague, war and what we leave behind</h2>
@@ -94,7 +94,7 @@ import Layout from '../../layouts/Layout.astro';
 </Layout>
 
 <style is:global>
-  /* Who Pays for Order? Everything is scoped under .sf, because the simulator builds its own markup in the browser. */
+  /* The Societal Structure Model. Everything is scoped under .sf, because the simulator builds its own markup in the browser. */
   .sf {
     --mut: var(--muted);
     --car: #B3261E;
@@ -158,6 +158,8 @@ import Layout from '../../layouts/Layout.astro';
 
   /* Try the model */
   .sf .try label { display: grid; gap: 2px; font-size: 14px; color: var(--muted); }
+  .sf .try label { min-width: 0; max-width: 100%; }
+  .sf .try select { width: 100%; text-overflow: ellipsis; }
   .sf .try select { font: inherit; font-size: 15px; color: var(--ink); background: var(--white); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; min-height: 44px; max-width: 100%; }
   .sf .ml-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
   .sf .ml-top label { flex: 1 1 15rem; max-width: 24rem; }

@@ -35,8 +35,8 @@
   ],
   "models": [
     {
-      "id": "speed-and-the-floor",
-      "title": "Who Pays for Order? A Model of Voice, Growth and Resilience",
+      "id": "societal-structure-model",
+      "title": "The Societal Structure Model: Voice, Growth and Resilience",
       "author": "Lawrence Zhang",
       "stage": "Ready to share",
       "lenses": [
@@ -46,7 +46,7 @@
       ],
       "question": "What does social order cost, and who pays for it?",
       "claim": "Economic voice sets how fast a society grows. Political voice sets how far it falls after a large mistake.",
-      "link": "/research/speed-and-the-floor",
+      "link": "/research/societal-structure-model",
       "published": true
     },
     {

@@ -29,7 +29,7 @@ const [events, projects, boardData, advisorsData, alumniData, supporters, achiev
     expectedColumns: ['role', 'name', 'year', 'major', 'photo', 'bio', 'linkedin', 'group'],
   }),
   loadCollection('advisors', sources.advisors, advisorsJson as unknown[], {
-    expectedColumns: ['name', 'title', 'department'],
+    expectedColumns: ['name', 'title', 'department', 'photo'],
   }),
   loadCollection('alumni', sources.alumni, alumniJson as unknown[], {
     listFields: ['org'],
@@ -53,7 +53,7 @@ export type Pillar = 'Connect' | 'Grow' | 'Access';
 
 export type EventType =
   | 'General meeting' | 'Speaker' | 'Workshop' | 'Exam review' | 'Social'
-  | 'ODE' | 'WEC' | 'Service' | 'Collaboration';
+  | 'ODE' | 'WEC' | 'Service' | 'Collaboration' | 'Innovative Technology' | 'Recognition';
 
 export interface EventItem {
   date: string; // YYYY-MM-DD
@@ -157,6 +157,14 @@ export function pastEventsBySemester(): { semester: string; events: EventItem[] 
   return [...groups].map(([semester, events]) => ({ semester, events }));
 }
 
+/** Past events of one type, newest first (e.g. where the Innovative Technology team has been). */
+export function pastEventsOfType(type: EventType): EventItem[] {
+  const today = todayInArizona();
+  return visible(events as EventItem[])
+    .filter((e) => e.type === type && e.date < today)
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+
 export function featuredProjects(limit = 3): Project[] {
   return (projects as Project[]).filter((p) => p.featured).slice(0, limit);
 }
@@ -176,7 +184,7 @@ export type OrgId = 'esa' | 'ees' | 'wec' | 'ode';
 export interface PillarInfo { name: Pillar; color: string; line: string; examples: string[] }
 export interface Achievement { org: OrgId; title: string; year?: string }
 export interface President { org: OrgId; name: string; term?: string }
-export interface Advisor { name: string; title: string; department: string }
+export interface Advisor { name: string; title: string; department: string; photo?: string }
 export interface Milestone { when: string; text: string; org: OrgId }
 
 export const pillars = pillarsData as PillarInfo[];

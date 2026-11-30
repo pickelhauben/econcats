@@ -1,0 +1,166 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Fraunces; src: url(fonts/fraunces-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: Fraunces; src: url(fonts/fraunces-latin-400-italic.woff2); font-style: italic; font-weight: 400; }
+@font-face { font-family: Inter; src: url(fonts/inter-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: Inter; src: url(fonts/inter-latin-500-normal.woff2); font-weight: 500; }
+@font-face { font-family: Inter; src: url(fonts/inter-latin-600-normal.woff2); font-weight: 600; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F6F7F4; color: #1C3430; font-family: Inter, sans-serif; }
+.scene { position: absolute; inset: 0; opacity: 0; }
+.serif { font-family: Fraunces, serif; font-weight: 400; }
+em { font-style: italic; color: #375D52; }
+.brand { position: absolute; left: 96px; bottom: 64px; display: flex; align-items: center; gap: 18px; font-size: 24px; color: #5B6B66; }
+.brand img { width: 56px; height: 56px; border-radius: 50%; background: #fff; }
+.eyebrow { font-size: 24px; letter-spacing: .18em; text-transform: uppercase; color: #375D52; font-weight: 600; }
+/* title */
+#title .inner { position: absolute; left: 96px; top: 250px; width: 1600px; }
+#title h1 { font-size: 132px; line-height: 1.02; margin-top: 28px; }
+#title p { font-size: 44px; margin-top: 40px; color: #3c4d48; max-width: 1400px; line-height: 1.3; }
+/* voices */
+#voices .inner { position: absolute; left: 96px; top: 120px; right: 96px; }
+#voices h2 { font-size: 84px; margin-top: 20px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 64px; }
+.card { background: #fff; border-radius: 16px; padding: 48px; border-top: 10px solid; }
+.card h3 { font-size: 52px; }
+.card p { font-size: 36px; line-height: 1.35; margin-top: 18px; color: #3c4d48; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 56px; }
+.soc { display: flex; align-items: center; gap: 16px; font-size: 28px; background: #fff; border-radius: 12px; padding: 22px 24px; }
+.soc .sw { width: 36px; height: 10px; border-radius: 5px; flex: none; }
+/* chart */
+#chart .head { position: absolute; left: 96px; top: 64px; right: 96px; }
+#chart h2 { font-size: 64px; margin-top: 12px; min-height: 80px; }
+#cap { position: absolute; left: 96px; top: 900px; right: 560px; font-size: 38px; line-height: 1.3; color: #1C3430; }
+#plot { position: absolute; left: 96px; top: 230px; }
+#legend { position: absolute; right: 96px; top: 300px; width: 420px; display: grid; gap: 22px; }
+#legend .soc { font-size: 26px; }
+#legend .val { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* takeaway */
+#take .inner, #try .inner { position: absolute; left: 96px; top: 280px; right: 96px; }
+#take p.serif { font-size: 96px; line-height: 1.12; }
+#take .l2 { margin-top: 40px; }
+#take small { display: block; font-size: 32px; color: #5B6B66; margin-top: 64px; line-height: 1.4; max-width: 1500px; }
+#try h2 { font-size: 104px; margin-top: 24px; }
+#try .url { display: inline-block; margin-top: 56px; font-size: 52px; font-weight: 600; background: #375D52; color: #fff; padding: 24px 44px; border-radius: 999px; }
+#try p { font-size: 36px; margin-top: 40px; color: #3c4d48; max-width: 1400px; line-height: 1.35; }
+</style></head>
+<body>
+<section class="scene" id="title"><div class="inner">
+  <p class="eyebrow">Research · Model</p>
+  <h1 class="serif">The Societal<br><em>Structure Model</em></h1>
+  <p>What does social order cost, and who pays for it?</p>
+</div><div class="brand"><img src="logo.png" alt=""> Lawrence Zhang · Economics Student Association, University of Arizona</div></section>
+
+<section class="scene" id="voices"><div class="inner">
+  <p class="eyebrow">Two kinds of voice</p>
+  <h2 class="serif">Every society runs on <em>two dials.</em></h2>
+  <div class="two">
+    <div class="card" style="border-color:#B3261E"><h3 class="serif">Economic voice</h3><p>How freely people can save, invest, trade and start things.</p></div>
+    <div class="card" style="border-color:#1A3A6A"><h3 class="serif">Political voice</h3><p>How freely people can object to a decision and be heard.</p></div>
+  </div>
+  <div class="grid4" id="g4"></div>
+</div></section>
+
+<section class="scene" id="chart">
+  <div class="head"><p class="eyebrow" id="ceyebrow">Four societies, 120 periods</p><h2 class="serif" id="chead"></h2></div>
+  <svg id="plot" width="1300" height="640"></svg>
+  <div id="legend"></div>
+  <p id="cap"></p>
+</section>
+
+<section class="scene" id="take"><div class="inner">
+  <p class="eyebrow">What the model says</p>
+  <p class="serif l1" style="margin-top:28px">Economic voice sets how fast a society <em>grows.</em></p>
+  <p class="serif l2">Political voice sets how far it <em>falls.</em></p>
+  <small>Same model, same mistake, four different outcomes. Numbers are illustrative; the shape is the claim.</small>
+</div></section>
+
+<section class="scene" id="try"><div class="inner">
+  <p class="eyebrow">Try it yourself</p>
+  <h2 class="serif">Run the model <em>in your browser.</em></h2>
+  <span class="url">econcats.com/research/societal-structure-model</span>
+  <p>Pick a society, change how it is governed, hit it with a shock, and see whether order holds.</p>
+</div><div class="brand"><img src="logo.png" alt=""> Economics Student Association · University of Arizona</div></section>
+
+<script src="sm.js"></script>
+<script>
+const SOC = [
+  { k: 'both', label: 'Both kinds of voice wide', kw: { he: 0.7, hp: 0.7 }, col: '#1C3430' },
+  { k: 'econ', label: 'Wide economic, narrow political', kw: { he: 0.7, hp: 0.1 }, col: '#B3261E' },
+  { k: 'pol',  label: 'Narrow economic, wide political', kw: { he: 0.15, hp: 0.7 }, col: '#1A3A6A' },
+  { k: 'none', label: 'Both narrow', kw: { he: 0.15, hp: 0.1 }, col: '#8A9893' },
+];
+const T0 = 60, T = 120;
+for (const s of SOC) {
+  const out = SM.runSociety(Object.assign({ shock: 0.35, t0: T0 }, s.kw));
+  s.y = out.map((o) => o.y);
+  s.dead = s.y.findIndex((v, i) => i >= T0 && v <= 0.01);
+}
+document.getElementById('g4').innerHTML = SOC.map((s) => `<div class="soc"><span class="sw" style="background:${s.col}"></span>${s.label}</div>`).join('');
+document.getElementById('legend').innerHTML = SOC.map((s) => `<div class="soc" data-k="${s.k}"><span class="sw" style="background:${s.col}"></span><span>${s.label}</span><span class="val"></span></div>`).join('');
+
+const W = 1300, H = 640, L = 110, R = 30, Tp = 20, B = 70;
+const lo = Math.log(0.05), hi = Math.log(30);
+const X = (i) => L + (i / (T - 1)) * (W - L - R);
+const Y = (v) => { const lv = Math.log(Math.max(v, 0.05)); return Tp + (1 - (lv - lo) / (hi - lo)) * (H - Tp - B); };
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; };
+const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const fade = (t, a, b, f = 0.6) => clamp01(Math.min((t - a) / f, (b - t) / f));
+
+function drawChart(upto, shockA, labelsA) {
+  const svg = document.getElementById('plot'); svg.replaceChildren();
+  for (const v of [0.1, 1, 10]) {
+    svg.append(el('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: '#DDE3DF', 'stroke-width': 2 }));
+    svg.append(el('text', { x: L - 18, y: Y(v) + 9, 'text-anchor': 'end', 'font-size': 26, fill: '#5B6B66', 'font-family': 'Inter' }, String(v)));
+  }
+  svg.append(el('text', { x: L, y: H - 18, 'font-size': 26, fill: '#5B6B66', 'font-family': 'Inter' }, 'Output per person over time (log scale)'));
+  if (shockA > 0) {
+    svg.append(el('rect', { x: X(T0) - 3, y: Tp, width: 6, height: H - Tp - B, fill: '#B3261E', opacity: 0.25 * shockA + 0.25 }));
+    svg.append(el('text', { x: X(T0) + 16, y: Tp + 34, 'font-size': 28, 'font-weight': 600, fill: '#B3261E', 'font-family': 'Inter', opacity: shockA }, 'A large mistake: productivity −35%'));
+  }
+  const n = Math.max(1, Math.floor(upto));
+  for (const s of SOC) {
+    let d = '';
+    for (let i = 0; i <= Math.min(n, T - 1); i++) { d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(s.y[i]).toFixed(1); if (s.dead >= 0 && i >= s.dead) break; }
+    svg.append(el('path', { d, fill: 'none', stroke: s.col, 'stroke-width': s.k === 'both' ? 6 : 5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+    if (s.dead >= 0 && n >= s.dead) {
+      const cx = X(s.dead), cy = Y(0.05);
+      svg.append(el('text', { x: cx, y: cy + 12, 'text-anchor': 'middle', 'font-size': 40, 'font-weight': 600, fill: s.col }, '✕'));
+    }
+  }
+  if (labelsA > 0) {
+    const dead = SOC.filter((s) => s.dead >= 0);
+    svg.append(el('text', { x: X(dead[0].dead) + 34, y: Y(0.05) - 14, 'font-size': 28, 'font-weight': 600, fill: '#B3261E', 'font-family': 'Inter', opacity: labelsA }, 'Order collapses'));
+  }
+  const i = Math.min(n, T - 1);
+  for (const s of SOC) {
+    const v = document.querySelector(`#legend [data-k="${s.k}"] .val`);
+    const val = s.dead >= 0 && i >= s.dead ? 'collapsed' : s.y[i].toFixed(2);
+    v.textContent = val; v.style.color = val === 'collapsed' ? '#B3261E' : '';
+  }
+}
+
+const SCENES = [['title', 0, 5.5], ['voices', 5, 15.5], ['chart', 15, 49.5], ['take', 49, 56.5], ['try', 56, 63]];
+window.DURATION = 63;
+window.render = (t) => {
+  for (const [id, a, b] of SCENES) document.getElementById(id).style.opacity = (a === 0 && t < 0.6 ? 1 : fade(t, a, b));
+  if (t >= 15 && t <= 50) {
+    let upto, shockA = 0, labelsA = 0, head, cap;
+    if (t < 27) { upto = 1 + ease((t - 16) / 10) * (T0 - 1); head = 'Before a mistake'; cap = 'Wide economic voice pulls ahead: the red and dark lines grow fastest.'; }
+    else if (t < 31) { upto = T0 - 1; shockA = ease((t - 28) / 1.5); head = 'Then the same large mistake hits all four'; cap = 'A bad decision cuts productivity by 35%. What happens next depends on whether anyone can object.'; }
+    else { upto = T0 - 1 + ease((t - 31) / 11) * (T - T0); shockA = 1; labelsA = ease((t - 37) / 1.5);
+      head = t < 43 ? 'Who can hear objections, recovers' : 'Who can hear objections, recovers';
+      cap = t < 37 ? 'Where people can be heard, the society corrects course.' : 'Where they cannot, promises outrun results, belief erodes and order collapses, even in the fast-growing society.'; }
+    document.getElementById('chead').textContent = head;
+    document.getElementById('cap').textContent = cap;
+    drawChart(upto, shockA, labelsA);
+  }
+  const l2 = document.querySelector('#take .l2'); l2.style.opacity = clamp01((t - 51.5) / 0.8);
+  document.querySelector('#take small').style.opacity = clamp01((t - 53) / 0.8);
+};
+window.render(0);
+</script>
+</body></html>

@@ -1,13 +1,18 @@
 ---
+import { Image } from 'astro:assets';
 import { advisors } from '../lib/content';
+import { resolvePhoto } from '../lib/photos';
 ---
 {advisors.length > 0
   ? (
     <ul class="advisors">
       {advisors.map((a) => (
         <li>
-          <h3>{a.name}</h3>
-          <p>{[a.title, a.department].filter(Boolean).join(', ')}</p>
+          {resolvePhoto(a.photo) && <Image class="photo" src={resolvePhoto(a.photo)!} alt={`Portrait of ${a.name}`} width={120} height={120} densities={[1, 2]} format="webp" loading="lazy" />}
+          <div>
+            <h3>{a.name}</h3>
+            <p>{[a.title, a.department].filter(Boolean).join(', ')}</p>
+          </div>
         </li>
       ))}
     </ul>
@@ -16,7 +21,8 @@ import { advisors } from '../lib/content';
 
 <style>
   .advisors { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 24px; }
-  .advisors li { border-top: 1px solid var(--rule); padding-top: 16px; }
+  .advisors li { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; gap: 16px; align-items: flex-start; }
+  .photo { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; flex: none; }
   .advisors h3 { font-size: 24px; }
   .advisors p { margin: 4px 0 0; color: var(--muted); }
   .soon { margin: 24px 0 0; color: var(--muted); font-size: 18px; font-style: italic; }

@@ -187,5 +187,48 @@
     "photo_alts": "",
     "recap": "",
     "draft": true
+  },
+  {
+    "date": "2026-04-19",
+    "time": "",
+    "title": "Forbes Under 30 Summit",
+    "type": "Innovative Technology",
+    "pillar": "Access",
+    "location": "Phoenix",
+    "summary": "Lawrence Zhang and Gaurav Singh represented the team behind Phaphor (then PathWise), now ESA's Department of Innovative Technology, at the four-day Forbes Under 30 Summit in downtown Phoenix.",
+    "recap": "",
+    "photos": [
+      "spring-2026/forbes-under-30-summit.jpg"
+    ],
+    "photo_alts": "Gaurav Singh and Lawrence Zhang with their summit badges in front of the large Forbes Under 30 Summit sign in downtown Phoenix"
+  },
+  {
+    "date": "2026-05-06",
+    "time": "",
+    "title": "Eller Partners Summit",
+    "type": "Innovative Technology",
+    "pillar": "Access",
+    "location": "Arizona Sands Club",
+    "summary": "Lawrence Zhang and Gaurav Singh joined Eller's corporate partners, faculty and students at the Eller Partnerships Office's annual summit on experiential learning and industry collaboration.",
+    "recap": "",
+    "photos": [
+      "spring-2026/eller-partners-summit.jpg"
+    ],
+    "photo_alts": "Lawrence Zhang and Gaurav Singh in suits in front of an Eller backdrop on the Arizona Sands Club terrace"
+  },
+  {
+    "date": "2026-05-01",
+    "time": "",
+    "title": "Eller Night with the Stars",
+    "type": "Recognition",
+    "pillar": "Connect",
+    "location": "",
+    "summary": "At Eller's annual student awards night, Lawrence Zhang, then president of the Eller Economics Society, and Desirae Hoaglin, then president of the Women in Economics Club, each received a Nebula Award. Dr. Justin Jarvis joined them. [CONFIRM DATE]",
+    "recap": "",
+    "photos": [
+      "spring-2026/night-with-the-stars.jpg"
+    ],
+    "photo_alts": "Lawrence Zhang and Desirae Hoaglin holding their Nebula Awards, with Dr. Justin Jarvis between them, in front of an Eller backdrop",
+    "draft": true
   }
 ]
