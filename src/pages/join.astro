@@ -100,6 +100,14 @@ const steps = [
           <h3>Women in Economics Club (WEC) on Instagram</h3>
           <SocialLink class="card-link" href={site.wecInstagram} label={site.wecInstagramHandle} />
         </li>
+        <li class="card dept">
+          <h3>Studying economics at Arizona</h3>
+          <p>The Department of Economics in the Eller College runs the BA in Economics, the BSBA in Business Economics and the economics minor.</p>
+          <p class="dept-links">
+            <a href={site.econProgramsUrl} target="_blank" rel="noopener noreferrer">Majors and minor&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+            <a href={site.econDepartmentUrl} target="_blank" rel="noopener noreferrer">Department of Economics&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+          </p>
+        </li>
       </ul>
     </div>
   </section>
@@ -126,6 +134,11 @@ const steps = [
   .intro .eyebrow { margin-top: 24px; }
   .intro h1 { text-wrap: balance; }
   .intro .lede { margin-top: 24px; }
+
+  /* 4. Department card */
+  .dept p { margin: 8px 0 0; color: var(--muted); }
+  .dept .dept-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; }
+  .dept .dept-links a { color: var(--ink); font-weight: 500; }
 
   /* 2. Steps */
   .steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 16px; counter-reset: step; }
@@ -166,7 +179,7 @@ const steps = [
   .card.wec { border-top-color: var(--wec); }
   .card h3 { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
   .card-link { font-size: 18px; font-weight: 500; min-height: 44px; }
-  @media (min-width: 900px) { .cards { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+  @media (min-width: 760px) { .cards { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
 
   /* 5. Partners */
   .partners { background: var(--esa-green); color: var(--white); padding: 64px 0; }

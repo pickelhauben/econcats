@@ -18,5 +18,7 @@
   "duesPaymentUrl": "https://square.link/u/cQSfEUfs",
   "alumniFormUrl": "",
   "disclaimer": "A registered student organization. Not an official University of Arizona website.",
-  "googleClientId": ""
+  "googleClientId": "",
+  "econDepartmentUrl": "https://eller.arizona.edu/departments-research/schools-departments/economics",
+  "econProgramsUrl": "https://eller.arizona.edu/departments-research/schools-departments/economics/programs/undergraduate"
 }

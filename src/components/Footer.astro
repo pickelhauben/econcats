@@ -26,6 +26,7 @@ const shortcuts = [
     <div>
       <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
       <p><a href="/alumni#featured">Get featured on the site</a></p>
+      <p><a href={site.econDepartmentUrl} target="_blank" rel="noopener noreferrer">UA Department of Economics&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
       <p><SocialLink href={site.instagram} label={site.instagramHandle} /></p>
       <p><SocialLink href={site.wecInstagram} label={`WEC ${site.wecInstagramHandle}`} /></p>
       <p><SocialLink href={site.linkedin} label="LinkedIn" network="linkedin" /></p>
@@ -38,6 +39,7 @@ const shortcuts = [
 </footer>
 
 <style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .site-footer { background: var(--deep); color: rgba(255, 255, 255, .72); padding: 48px 0 28px; font-size: 14px; }
   .grid { display: grid; gap: 32px; }
   .name { font-family: var(--serif); font-size: 26px; color: var(--mint); margin: 0 0 8px; }
