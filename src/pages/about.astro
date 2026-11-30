@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SocialLink from '../components/SocialLink.astro';
-import AdvisorList from '../components/AdvisorList.astro';
+import LeadershipSection from '../components/sections/LeadershipSection.astro';
 import site from '../data/site.json';
 import {
   pillars, timeline, achievementsFor, presidentsFor, type OrgId,
@@ -24,7 +24,7 @@ const orgs: { id: OrgId; name: string; short: string; color: string; logo?: stri
     id: 'ode', short: 'OΔE', name: 'Omicron Delta Epsilon, Arizona Beta', color: 'var(--ode)', logo: '/logos/ode.png',
     body: 'Arizona’s chapter of the international honor society in economics, founded in 1915. Reactivated in 2026, its first active year in nearly two decades.',
     links: [
-      { text: 'About our chapter', href: '/projects#ode' },
+      { text: 'About our chapter', href: '/work#ode' },
       { text: 'ODE International', href: site.odeInternational, external: true },
     ],
   },
@@ -34,13 +34,20 @@ const orgColor: Record<OrgId, string> = {
   esa: 'var(--deep)', ees: 'var(--esa-green)', wec: 'var(--wec-ink)', ode: 'var(--ode)',
 };
 ---
-<Layout title="About" description="How three student organizations came together as the Economics Student Association at the University of Arizona.">
+<Layout title="About" description="How three student organizations came together as the Economics Student Association at the University of Arizona, and the board and advisors who run it.">
 
   <!-- 1. Intro -->
   <section class="page-intro wrap intro">
     <p class="eyebrow">About</p>
     <h1>About the <em>EconCats.</em></h1>
     <p class="lede">The Economics Student Association brings together three student organizations that each served economics students at Arizona in their own way. In 2026 they came together as one association, built on three pillars: Connect, Grow and Access.</p>
+    <nav class="jump" aria-label="On this page">
+      <a href="#mission">Mission</a>
+      <a href="#heritage">Our roots</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#members">Members</a>
+      <a href="#advisors">Advisors</a>
+    </nav>
   </section>
 
   <!-- 2. Mission -->
@@ -139,14 +146,8 @@ const orgColor: Record<OrgId, string> = {
     </div>
   </section>
 
-  <!-- 5. Advisors -->
-  <section class="section tint" id="advisors">
-    <div class="wrap">
-      <p class="eyebrow">Advisors</p>
-      <h2>Our faculty <em>advisors.</em></h2>
-      <AdvisorList />
-    </div>
-  </section>
+  <!-- 5. Leadership: board, member wall, advisors, "Lead with us" -->
+  <LeadershipSection />
 
   <!-- 6. Closing -->
   <section class="closing">

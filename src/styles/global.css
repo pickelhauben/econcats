@@ -133,3 +133,15 @@ em { font-style: italic; color: var(--esa-green); }
   border: 1px dashed var(--rule); border-radius: 6px;
   padding: 24px; color: var(--muted); font-size: 15px;
 }
+
+/* Merged pages: each part opens with its own heading block, and a jump nav sits under the page title. */
+.part-intro { padding-block: 64px 24px; border-top: 1px solid var(--rule); }
+.part-intro .part-title { margin-top: 20px; font-size: clamp(34px, 7vw, 64px); line-height: 1.05; }
+@media (min-width: 768px) { .part-intro { padding-block: 96px 32px; } }
+[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+.jump a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px;
+  border: 1px solid var(--rule); border-radius: 999px; font-size: 14px; color: var(--muted); text-decoration: none;
+}
+.jump a:hover { border-color: var(--ink); color: var(--ink); }

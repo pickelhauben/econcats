@@ -1,23 +1,25 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import StatusChip from '../components/StatusChip.astro';
-import Tag from '../components/Tag.astro';
-import SocialLink from '../components/SocialLink.astro';
-import site from '../data/site.json';
-import { allProjects } from '../lib/content';
+import ProjectCard from '../../components/ProjectCard.astro';
+import StatusChip from '../../components/StatusChip.astro';
+import Tag from '../../components/Tag.astro';
+import SocialLink from '../../components/SocialLink.astro';
+import site from '../../data/site.json';
+import { allProjects } from '../../lib/content';
 
 const projects = allProjects();
 const filters = ['All', 'Connect', 'Grow', 'Access'] as const;
+interface Props { /** Show this part's own heading block (off when it opens the page). */ intro?: boolean }
+const { intro = true } = Astro.props;
 ---
-<Layout title="Projects" description="The long-running work behind the Economics Student Association: ODE Arizona Beta, exam reviews, alumni, discussion series and mentorship.">
 
   <!-- 1. Intro -->
-  <section class="page-intro wrap">
+  {intro && (
+  <header class="part-intro wrap" id="projects">
     <p class="eyebrow">Projects</p>
-    <h1>What we're <em>building.</em></h1>
+    <h2 class="part-title">What we're <em>building.</em></h2>
     <p class="lede">Projects are the long-running work behind ESA: things we build once and keep improving every semester.</p>
-  </section>
+  </header>
+  )}
 
   <!-- 2–3. Filters + cards -->
   <section class="wrap overview" aria-labelledby="all-projects">
@@ -80,7 +82,6 @@ const filters = ['All', 'Connect', 'Grow', 'Access'] as const;
       </section>
     ))}
   </div>
-</Layout>
 
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');

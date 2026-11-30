@@ -1,0 +1,20 @@
+---
+// Our work: projects (#projects) and finished member research (#research). Replaces /projects and /research.
+import Layout from '../layouts/Layout.astro';
+import ProjectsSection from '../components/sections/ProjectsSection.astro';
+import ResearchSection from '../components/sections/ResearchSection.astro';
+---
+<Layout title="Our work" description="The long-running projects behind the Economics Student Association, and finished research, models and theorems by its members.">
+  <section class="page-intro wrap">
+    <p class="eyebrow">Our work</p>
+    <h1>What we build and <em>what we study.</em></h1>
+    <p class="lede">Projects are the long-running work behind ESA. Research is the finished work of our members: papers, case studies, models and theorems.</p>
+    <nav class="jump" aria-label="On this page">
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+    </nav>
+  </section>
+
+  <ProjectsSection />
+  <ResearchSection />
+</Layout>

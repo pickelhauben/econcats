@@ -42,7 +42,7 @@ const orgs: { short: string; name: string; color: string; logo?: string; body: s
     short: 'OΔE', name: 'Omicron Delta Epsilon, Arizona Beta', color: 'var(--ode)', logo: '/logos/ode.png',
     body: 'Omicron Delta Epsilon is the international honor society in economics, founded in 1915. ESA is home to its Arizona Beta chapter, reactivated in 2026. Membership is by invitation for students with a 3.0 GPA and 12 economics credits.',
     links: [
-      { text: 'About our chapter', href: '/projects#ode' },
+      { text: 'About our chapter', href: '/work#ode' },
       { text: 'ODE International', href: site.odeInternational, external: true },
     ],
   },
@@ -65,7 +65,7 @@ const pillars = pillarData.map((p) => ({ ...p, color: `var(--${p.color})` }));
       <p class="lede">The Economics Student Association is where economics at Arizona comes together. Three student organizations, one community, and a seat at the table for anyone who cares about economics.</p>
       <div class="actions">
         <a class="btn primary" href="/join">Come to a meeting <span aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="/activities">See what we do</a>
+        <a class="btn ghost" href="/events">See what we do</a>
       </div>
     </div>
     <span class="hero-mark"><Logo size={44} /></span>
@@ -166,7 +166,7 @@ const pillars = pillarData.map((p) => ({ ...p, color: `var(--${p.color})` }));
           <p class="eyebrow">Our work</p>
           <h2>What EconCats <em>do</em></h2>
         </div>
-        <a class="link" href="/activities">See all activities <span aria-hidden="true">→</span></a>
+        <a class="link" href="/events">See all activities <span aria-hidden="true">→</span></a>
       </div>
       <ol class="pillars">
         {pillars.map((p, i) => (
@@ -192,7 +192,7 @@ const pillars = pillarData.map((p) => ({ ...p, color: `var(--${p.color})` }));
         {events.length > 0
           ? <div class="events">{events.map((e) => <EventCard event={e} />)}</div>
           : <p class="empty">Our spring schedule is coming soon. Meetings are {meetingsLine}.</p>}
-        <a class="link cal-link" href="/calendar">Every econ event in Arizona <span aria-hidden="true">→</span></a>
+        <a class="link cal-link" href="/events#arizona">Every econ event in Arizona <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -205,7 +205,7 @@ const pillars = pillarData.map((p) => ({ ...p, color: `var(--${p.color})` }));
           <p class="eyebrow">Projects</p>
           <h2>What we're <em>building</em></h2>
         </div>
-        <a class="link" href="/projects">All projects <span aria-hidden="true">→</span></a>
+        <a class="link" href="/work#projects">All projects <span aria-hidden="true">→</span></a>
       </div>
       <div class="projects">
         {projects.map((p, i) => <ProjectCard project={p} index={i} />)}

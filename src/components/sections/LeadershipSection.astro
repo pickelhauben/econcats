@@ -1,9 +1,8 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import BoardCard from '../components/BoardCard.astro';
-import AdvisorList from '../components/AdvisorList.astro';
-import site from '../data/site.json';
-import { board, boardGroups, boardHasNames, currentMembers, currentTerm } from '../lib/content';
+import BoardCard from '../../components/BoardCard.astro';
+import AdvisorList from '../../components/AdvisorList.astro';
+import site from '../../data/site.json';
+import { board, boardGroups, boardHasNames, currentMembers, currentTerm } from '../../lib/content';
 
 const members = currentMembers();
 const term = currentTerm();
@@ -12,15 +11,18 @@ const groups = boardGroups
   .map((g) => ({ name: g, members: board.filter((m) => m.group === g) }))
   .filter((g) => g.members.length > 0);
 const forming = !boardHasNames();
+interface Props { /** Show this part's own heading block (off when it opens the page). */ intro?: boolean }
+const { intro = true } = Astro.props;
 ---
-<Layout title="Leadership" description="The student board and faculty advisors who run the Economics Student Association at the University of Arizona.">
 
   <!-- 1. Intro -->
-  <section class="page-intro wrap">
+  {intro && (
+  <header class="part-intro wrap" id="leadership">
     <p class="eyebrow">Leadership</p>
-    <h1>Who runs the <em>EconCats.</em></h1>
+    <h2 class="part-title">Who runs the <em>EconCats.</em></h2>
     <p class="lede">ESA is run by students who give their time to build something that lasts beyond them. Every board member goes through onboarding and training before they start.</p>
-  </section>
+  </header>
+  )}
 
   <!-- 2–3. Board -->
   <section class="section tint" id="board">
@@ -90,7 +92,6 @@ const forming = !boardHasNames();
       </div>
     </div>
   </section>
-</Layout>
 
 <style>
   .page-intro .lede { margin-top: 24px; }

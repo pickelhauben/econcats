@@ -1,23 +1,25 @@
 ---
 // Get featured: every way a student, alum or friend of ESA can appear on the site, and what to send.
-import Layout from '../layouts/Layout.astro';
-import CopyEmail from '../components/CopyEmail.astro';
-import site from '../data/site.json';
-import { featureWays } from '../lib/content';
+import CopyEmail from '../../components/CopyEmail.astro';
+import site from '../../data/site.json';
+import { featureWays } from '../../lib/content';
+interface Props { /** Show this part's own heading block (off when it opens the page). */ intro?: boolean }
+const { intro = true } = Astro.props;
 ---
-<Layout title="Get featured" description="How students, alumni and friends of the Economics Student Association get featured on EconCats: alumni spotlights, the member wall, member research and the supporters wall.">
 
-  <section class="page-intro wrap">
+  {intro && (
+  <header class="part-intro wrap" id="featured">
     <p class="eyebrow">Get featured</p>
-    <h1>Put yourself on <em>the site.</em></h1>
+    <h2 class="part-title">Put yourself on <em>the site.</em></h2>
     <p class="lede">Alumni, members, researchers and supporters all have a place on EconCats. Pick yours, send us a short email, and we add you once you've said yes.</p>
-  </section>
+  </header>
+  )}
 
   <section class="section">
     <div class="wrap">
       <ol class="ways">
         {featureWays.map((w, i) => (
-          <li class="way" id={w.id}>
+          <li class="way" id={`featured-${w.id}`}>
             <span class="num" aria-hidden="true">{i + 1}</span>
             <h2>{w.title}</h2>
             <p class="who">{w.who}</p>
@@ -44,11 +46,10 @@ import { featureWays } from '../lib/content';
       <ul class="rules">
         <li>Nothing goes up without your permission, and you can ask us to take it down at any time.</li>
         <li>Share only your own work and your own story.</li>
-        <li>Running an econ event in Arizona? Send it too and we'll add it to the <a href="/calendar">Arizona econ calendar</a>.</li>
+        <li>Running an econ event in Arizona? Send it too and we'll add it to the <a href="/events#arizona">Arizona econ calendar</a>.</li>
       </ul>
     </div>
   </section>
-</Layout>
 
 <style>
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

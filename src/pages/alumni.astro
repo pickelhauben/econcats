@@ -18,6 +18,7 @@ const ways = [
   { id: 'speak', title: 'Speak to students', note: 'In person or on Zoom.', cta: 'Email us', href: mailto },
   { id: 'mentor', title: 'Mentor a student', cta: 'Email us', href: mailto },
 ];
+import FeaturedSection from '../components/sections/FeaturedSection.astro';
 ---
 <Layout title="Alumni" description="Alumni of the Eller Economics Society, WEC and ODE: reconnect with the Economics Student Association at the University of Arizona.">
 
@@ -123,7 +124,10 @@ const ways = [
     </div>
   </section>
 
-  <!-- 5. Reconnect -->
+  <!-- 5. Get featured: the four ways onto the site -->
+  <FeaturedSection />
+
+  <!-- 6. Reconnect -->
   <section class="reconnect" id="reconnect">
     <div class="wrap">
       <h2>Reconnect with <em>ESA.</em></h2>
@@ -131,7 +135,7 @@ const ways = [
         ? <a class="btn light" href={site.alumniFormUrl} target="_blank" rel="noopener noreferrer">Reconnect with ESA <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
         : (
           <>
-            <p>Our alumni form is on its way. Until then, email us and tell us where you are now, or see <a href="/featured">how to get featured</a>.</p>
+            <p>Our alumni form is on its way. Until then, email us and tell us where you are now, or see <a href="#featured">how to get featured</a>.</p>
             <CopyEmail />
           </>
         )}
