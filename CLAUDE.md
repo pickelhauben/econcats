@@ -58,7 +58,7 @@ Favicon (`public/favicon.png`), Apple touch icon and `og-image.png` use this log
 Heritage logos in `public/logos/`: `ees.png` (Eller Economics Society), `wec.jpg` (Women in Economics Club) and `ode.png` (ODE key emblem, low-res source; swap in an official high-res file from ODE International when available), shown on the Home and About org cards.
 
 ## Site map
-Menu: Home · About · Events · Our work · Alumni · Join. Merged pages are built from section components in
+Menu: Home · About · Events · Our work · Alumni & Partners · Join. Merged pages are built from section components in
 `src/components/sections/` (each takes `intro={false}` to drop its own heading block when it opens a page).
 Old URLs redirect in `vercel.json` (/leadership, /activities, /calendar, /projects, /research, /featured).
 
@@ -69,7 +69,7 @@ Old URLs redirect in `vercel.json` (/leadership, /activities, /calendar, /projec
 | Events | `/events` | ESA's own events (`ActivitiesSection`): coming up, weekly rhythm, speakers, highlights, past events and gallery; then the Arizona econ calendar (`CalendarSection`, `#arizona`): every econ event in Arizona. UA/ASU feeds pulled daily by `.github/workflows/az-events.yml` (`scripts/fetch-az-events.mjs` → `src/data/az-events.auto.json`, never edit by hand); hand-added events from the sheet's `az_events` tab, fallback `src/data/az-calendar.json` |
 | Our work | `/work` | Projects (`ProjectsSection`, `#projects`): ODE chapter, exam reviews, mentorship, alumni campaign, discussion series, Innovative Technology. Research (`ResearchSection`, `#research`): finished research only (featured papers, `#models`, `#member-research`, `#submit`), data `src/data/research.json`; an item shows only with `"published": true`, and empty sections hide themselves |
 | Model: Who Pays for Order? | `/research/speed-and-the-floor` | Lawrence Zhang's societal structure model with a live simulator. Page in `src/pages/research/speed-and-the-floor.astro`; its scripts and video sit in `public/research/speed-and-the-floor/` (copied from his model page, so edit there) |
-| Alumni | `/alumni` | Spotlights, ways to get involved, supporters wall, Get featured (`FeaturedSection`, `#featured`: the four ways onto the site, data `src/data/featured.json`), reconnect |
+| Alumni & Partners | `/alumni` | Spotlights, ways to get involved, Partner with ESA (`#partners`, also `/partners`: what sponsorship funds and how partners are thanked, data `src/data/partners.json`), partners and supporters wall (supporters collection; type `Partner` lists first; only `permission: true`), Get featured (`FeaturedSection`, `#featured`: the four ways onto the site, data `src/data/featured.json`), reconnect |
 | Join / Contact | `/join` | Meetings, dues, email, Instagram |
 | Board workplace | `/workplace` | Private board page: tasks, decisions, meetings, member counts, budget, event reports. Ships no data; board members sign in with Google and the browser reads the sheets with their own access (sharing in Drive decides who sees what). Config `src/data/workplace.json`, client ID `googleClientId` in `site.json`, setup in `docs/workplace-setup.md`. Not in the menu; `noindex` |
 | Links | `/links` | Link-in-bio for Instagram: pay dues (Square), weekly email, next event, socials. No header/footer (`Layout bare`) |

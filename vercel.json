@@ -1,10 +1,39 @@
 {
   "redirects": [
-    { "source": "/leadership", "destination": "/about#leadership", "permanent": true },
-    { "source": "/activities", "destination": "/events", "permanent": true },
-    { "source": "/calendar", "destination": "/events#arizona", "permanent": true },
-    { "source": "/projects", "destination": "/work#projects", "permanent": true },
-    { "source": "/research", "destination": "/work#research", "permanent": true },
-    { "source": "/featured", "destination": "/alumni#featured", "permanent": true }
+    {
+      "source": "/leadership",
+      "destination": "/about#leadership",
+      "permanent": true
+    },
+    {
+      "source": "/activities",
+      "destination": "/events",
+      "permanent": true
+    },
+    {
+      "source": "/calendar",
+      "destination": "/events#arizona",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/work#projects",
+      "permanent": true
+    },
+    {
+      "source": "/research",
+      "destination": "/work#research",
+      "permanent": true
+    },
+    {
+      "source": "/featured",
+      "destination": "/alumni#featured",
+      "permanent": true
+    },
+    {
+      "source": "/partners",
+      "destination": "/alumni#partners",
+      "permanent": false
+    }
   ]
 }

@@ -104,7 +104,7 @@ While every `name` is blank, the page shows the roles with "Our spring 2027 boar
 
 ### `supporters`
 
-`name`, `type` (`Founding supporter`, `Alumni speaker` or `Mentor`), `year`, `permission`.
+`name`, `type` (`Partner`, `Founding supporter`, `Alumni speaker` or `Mentor`; partners list first), `year`, `permission`.
 
 ### `achievements`
 

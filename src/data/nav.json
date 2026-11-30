@@ -3,6 +3,6 @@
   { "label": "About", "href": "/about" },
   { "label": "Events", "href": "/events" },
   { "label": "Our work", "href": "/work" },
-  { "label": "Alumni", "href": "/alumni" },
+  { "label": "Alumni & Partners", "href": "/alumni" },
   { "label": "Join", "href": "/join", "cta": true}
 ]

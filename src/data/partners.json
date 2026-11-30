@@ -1,0 +1,13 @@
+{
+  "_readme": "The 'Partner with ESA' section on /alumni (#partners). Partners themselves are listed in the supporters collection (sheet tab 'supporters', fallback supporters.json) with type 'Partner' and permission true.",
+  "supports": [
+    { "title": "Exam reviews", "note": "Review sessions before economics midterms and finals." },
+    { "title": "Speakers and career talks", "note": "Bringing economists and employers to Thursday meetings." },
+    { "title": "ODE Arizona Beta", "note": "Initiation fees and the induction ceremony for the economics honor society." },
+    { "title": "Women in Economics", "note": "WEC programs for women studying economics." }
+  ],
+  "recognition": [
+    "Your name on the Partners wall on this page",
+    "A thank-you post on our Instagram and LinkedIn"
+  ]
+}
