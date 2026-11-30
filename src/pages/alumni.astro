@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import CopyEmail from '../components/CopyEmail.astro';
 import site from '../data/site.json';
 import { Image } from 'astro:assets';
-import { publicAlumni, supportersByType } from '../lib/content';
+import { publicAlumni, supportersByType, partnerOffer } from '../lib/content';
 import { resolvePhoto } from '../lib/photos';
 
 const alumni = publicAlumni();
@@ -20,17 +20,17 @@ const ways = [
 ];
 import FeaturedSection from '../components/sections/FeaturedSection.astro';
 ---
-<Layout title="Alumni" description="Alumni of the Eller Economics Society, WEC and ODE: reconnect with the Economics Student Association at the University of Arizona.">
+<Layout title="Alumni & Partners" description="Alumni of the Eller Economics Society, WEC and ODE, and the partners who back economics students at the University of Arizona.">
 
   <!-- 1. Hero -->
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Alumni</p>
+      <p class="eyebrow">Alumni &amp; Partners</p>
       <h1>Once an EconCat, <em>always an EconCat.</em></h1>
-      <p class="lede">Our alumni span generations of economics students at Arizona, across the Eller Economics Society, WEC and ODE. Wherever you are now, there's a place for you here.</p>
+      <p class="lede">Our alumni span generations of economics students at Arizona, across the Eller Economics Society, WEC and ODE. Wherever you are now, there's a place for you here, and for the organizations that back economics students at Arizona.</p>
       <div class="actions">
         <a class="btn light" href="#reconnect">Reconnect with ESA <span aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="#involved">Ways to get involved</a>
+        <a class="btn ghost" href="#partners">Partner with ESA</a>
       </div>
     </div>
   </section>
@@ -53,7 +53,7 @@ import FeaturedSection from '../components/sections/FeaturedSection.astro';
           <span class="num">04</span>
           <h3>Support ESA</h3>
           <p>Gifts fund exam reviews, speaker events and ODE initiation fees. A giving link through the University of Arizona is coming soon. Email us in the meantime.</p>
-          <a class="way-link" href={mailto}>Email us <span aria-hidden="true">→</span></a>
+          <a class="way-link" href="#partners">Partner with ESA <span aria-hidden="true">→</span></a>
         </li>
       </ol>
     </div>
@@ -99,11 +99,34 @@ import FeaturedSection from '../components/sections/FeaturedSection.astro';
     </div>
   </section>
 
-  <!-- 4. Supporters wall -->
+  <!-- 4. Partner with ESA -->
+  <section class="section partner-band" id="partners">
+    <div class="wrap">
+      <p class="eyebrow">Partners</p>
+      <h2>Partner <em>with ESA</em></h2>
+      <p class="lede">Speakers, employers, alumni and organizations who want to back economics students at the University of Arizona can sponsor the work below.</p>
+      <div class="partner-grid">
+        <div>
+          <h3 class="wall-title">What your support funds</h3>
+          <ul class="supports">
+            {partnerOffer.supports.map((s) => <li><strong>{s.title}</strong><span>{s.note}</span></li>)}
+          </ul>
+        </div>
+        <div class="partner-thanks">
+          <h3 class="wall-title">How we say thank you</h3>
+          <ul class="thanks">{partnerOffer.recognition.map((r) => <li>{r}</li>)}</ul>
+          <p>To talk about sponsoring an event or a semester, email us.</p>
+          <a class="btn primary" href={`${mailto}?subject=${encodeURIComponent('Partnering with ESA')}`}>Email us about partnering <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Partners and supporters wall -->
   <section class="section" id="supporters">
     <div class="wrap">
-      <p class="eyebrow">Supporters</p>
-      <h2>Supporters <em>wall</em></h2>
+      <p class="eyebrow">Thank you</p>
+      <h2>Partners and <em>supporters</em></h2>
       {supporterGroups.length > 0 ? (
         <div class="wall">
           {supporterGroups.map((g) => (
@@ -118,16 +141,16 @@ import FeaturedSection from '../components/sections/FeaturedSection.astro';
           <ul class="slots" aria-hidden="true">
             {Array.from({ length: 6 }).map(() => <li></li>)}
           </ul>
-          <p>Be one of our founding supporters.</p>
+          <p>Be one of our first partners. <a href="#partners">Here's how.</a></p>
         </div>
       )}
     </div>
   </section>
 
-  <!-- 5. Get featured: the four ways onto the site -->
+  <!-- 6. Get featured: the four ways onto the site -->
   <FeaturedSection />
 
-  <!-- 6. Reconnect -->
+  <!-- 7. Reconnect -->
   <section class="reconnect" id="reconnect">
     <div class="wrap">
       <h2>Reconnect with <em>ESA.</em></h2>
@@ -193,6 +216,20 @@ import FeaturedSection from '../components/sections/FeaturedSection.astro';
   @media (min-width: 1000px) { .spotlights { grid-template-columns: repeat(3, 1fr); } }
 
   /* 4. Supporters */
+  /* Partner with ESA */
+  .partner-band { background: var(--paper); }
+  .partner-band .lede { margin-top: 16px; max-width: 36em; }
+  .partner-grid { margin-top: 40px; display: grid; gap: 40px; }
+  .supports, .thanks { list-style: none; margin: 0; padding: 0; }
+  .supports li { display: grid; gap: 4px; padding: 14px 0; border-top: 1px solid var(--rule); }
+  .supports strong { font-family: var(--serif); font-size: 21px; font-weight: 400; }
+  .supports span { color: var(--muted); }
+  .partner-thanks { background: var(--white); border-top: 4px solid var(--esa-green); border-radius: 6px; padding: 24px; align-self: start; }
+  .thanks li { padding: 8px 0 8px 22px; position: relative; }
+  .thanks li::before { content: '✓'; position: absolute; left: 0; color: var(--esa-green); }
+  .partner-thanks p { color: var(--muted); margin: 16px 0; }
+  @media (min-width: 900px) { .partner-grid { grid-template-columns: 1.3fr 1fr; gap: 64px; } }
+
   .wall { margin-top: 40px; display: grid; gap: 32px; }
   .wall-title { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
   .wall ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px 24px; }

@@ -98,8 +98,8 @@ export function allProjects(): Project[] {
   return projects as Project[];
 }
 
-export type SupporterType = 'Founding supporter' | 'Alumni speaker' | 'Mentor';
-export const supporterTypes: SupporterType[] = ['Founding supporter', 'Alumni speaker', 'Mentor'];
+export type SupporterType = 'Partner' | 'Founding supporter' | 'Alumni speaker' | 'Mentor';
+export const supporterTypes: SupporterType[] = ['Partner', 'Founding supporter', 'Alumni speaker', 'Mentor'];
 
 export interface Supporter {
   name: string;
@@ -368,3 +368,7 @@ import workplaceJson from '../data/workplace.json';
 export interface WorkplaceSheet { name: string; id: string; ranges: Record<string, string> }
 export interface WorkplaceLink { title: string; note: string; sheet?: string; url?: string }
 export const workplace = workplaceJson as unknown as { sheets: Record<string, WorkplaceSheet>; links: WorkplaceLink[] };
+
+// ---------- Partners (/alumni#partners) ----------
+import partnersJson from '../data/partners.json';
+export const partnerOffer = partnersJson as { supports: { title: string; note: string }[]; recognition: string[] };
