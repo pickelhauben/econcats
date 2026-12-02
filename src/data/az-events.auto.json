@@ -1,22 +1,6 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-12-02",
   "events": [
-    {
-      "id": "asu-seminars:2026-11-24:angel-garcia-lascurain",
-      "title": "Economics workshop: Angel Garcia-Lascurain",
-      "org": "ASU Department of Economics",
-      "source": "asu-seminars",
-      "date": "2026-11-24",
-      "start": "12:00",
-      "end": "13:15",
-      "city": "Phoenix–Tempe",
-      "venue": "CRTVC 416, ASU Tempe",
-      "type": "Research seminar",
-      "cost": "Free",
-      "students": true,
-      "url": "https://wpcarey.asu.edu/economics-degrees/seminars",
-      "note": "Visiting from ASU. Paper: Tariffs, Rules of Origin and the Reorganization of North American Supply Chains."
-    },
     {
       "id": "asu-seminars:2026-11-30:benjamin-friedrich",
       "title": "Economics seminar: Benjamin Friedrich",
@@ -78,7 +62,7 @@
       "cost": "Free",
       "students": true,
       "url": "https://wpcarey.asu.edu/economics-degrees/seminars",
-      "note": "Visiting from Brown."
+      "note": "Visiting from Brown. Paper: Estimating Demand with Recentered Instruments."
     },
     {
       "id": "eller-outlook:ellers-economic-outlook-luncheon-presented-pnc-bank",
@@ -133,7 +117,7 @@
       "url": "https://eller.arizona.edu/event-categories/economics-seminars",
       "ok": true,
       "count": 2,
-      "lastSuccess": "2026-11-28"
+      "lastSuccess": "2026-12-02"
     },
     {
       "id": "eller-outlook",
@@ -141,15 +125,15 @@
       "url": "https://eller.arizona.edu/event-categories/economic-outlook",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-11-28"
+      "lastSuccess": "2026-12-02"
     },
     {
       "id": "asu-seminars",
       "name": "ASU Economics seminars",
       "url": "https://wpcarey.asu.edu/economics-degrees/seminars",
       "ok": true,
-      "count": 5,
-      "lastSuccess": "2026-11-28"
+      "count": 4,
+      "lastSuccess": "2026-12-02"
     }
   ]
 }
