@@ -69,6 +69,7 @@ Old URLs redirect in `vercel.json` (/leadership, /activities, /calendar, /projec
 | Events | `/events` | ESA's own events (`ActivitiesSection`): coming up, weekly rhythm, speakers, highlights, past events and gallery; then the Arizona econ calendar (`CalendarSection`, `#arizona`): every econ event in Arizona. UA/ASU feeds pulled daily by `.github/workflows/az-events.yml` (`scripts/fetch-az-events.mjs` → `src/data/az-events.auto.json`, never edit by hand); hand-added events from the sheet's `az_events` tab, fallback `src/data/az-calendar.json` |
 | Our work | `/work` | Projects (`ProjectsSection`, `#projects`): ODE chapter, exam reviews, mentorship, alumni campaign, discussion series, Innovative Technology. Research (`ResearchSection`, `#research`): finished research only (featured papers, `#models`, `#member-research`, `#submit`), data `src/data/research.json`; an item shows only with `"published": true`, and empty sections hide themselves |
 | The Societal Structure Model | `/research/societal-structure-model` (old `/research/speed-and-the-floor` redirects) | Lawrence Zhang's model with a live simulator and a one-minute video (`model.mp4`, rendered frame by frame from the final model's `sm.js`). Page in `src/pages/research/societal-structure-model.astro`; its scripts and video sit in `public/research/societal-structure-model/` (copied from his model page, so edit there) |
+| Light the Far Side | `/research/light-the-far-side` | Lawrence Zhang's ongoing research on revealed preference in games: question, plan, limitations, references, and a four-round GARP choice demo (inline script, nothing stored). Listed in `research.json` models with stage "In progress" |
 | Alumni | `/alumni` | Spotlights, ways to get involved, supporters wall, Get featured (`FeaturedSection`, `#featured`: the four ways onto the site, data `src/data/featured.json`), reconnect |
 | Join / Contact | `/join` | Meetings, dues, email, Instagram |
 | Board workplace | `/workplace` | Private board page: tasks, decisions, meetings, member counts, budget, event reports. Ships no data; board members sign in with Google and the browser reads the sheets with their own access (sharing in Drive decides who sees what). Config `src/data/workplace.json`, client ID `googleClientId` in `site.json`, setup in `docs/workplace-setup.md`. Not in the menu; `noindex` |
@@ -85,6 +86,7 @@ Old URLs redirect in `vercel.json` (/leadership, /activities, /calendar, /projec
 - Never invent facts: names, dates, quotes, numbers, links. Unknown values go in `[SQUARE BRACKETS]`.
 - Only publish photos, names and quotes of people who have agreed, especially alumni and supporters.
 - Research: publish finished work only. Drafts and papers in revision stay in `research.json` with `"published": false` until their author says they are done.
+  Exception: an author may list an ongoing project on purpose; it shows with stage "In progress" and its page says plainly that it is unfinished (e.g. Light the Far Side).
 - Keyboard focus must stay visible; check every page at phone width (375px).
 - One build step per session: check in the browser, commit, then move on.
 
