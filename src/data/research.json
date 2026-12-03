@@ -35,6 +35,21 @@
   ],
   "models": [
     {
+      "id": "light-the-far-side",
+      "title": "Light the Far Side: can a game reveal how you choose?",
+      "author": "Lawrence Zhang",
+      "stage": "In progress",
+      "lenses": [
+        "Revealed preference",
+        "Experimental economics",
+        "Game design"
+      ],
+      "question": "Can a game simulate and map one person's decision-making and preferences, and where does that stop working?",
+      "claim": "Revealed preference theory in practice, through a live browser game that reads nine leadership tendencies from costly in-game choices. Scripted players separate cleanly; whether real people do, and where context, play and stakes get in the way, is the open question.",
+      "link": "/research/light-the-far-side",
+      "published": true
+    },
+    {
       "id": "societal-structure-model",
       "title": "The Societal Structure Model: Voice, Growth and Resilience",
       "author": "Lawrence Zhang",

@@ -1,0 +1,292 @@
+---
+// Light the Far Side: ongoing research on revealed preference in games. Draft, see research.json.
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout
+  title="Light the Far Side: Can a game reveal how you choose?"
+  description="Ongoing research by Lawrence Zhang on revealed preference theory in practice: whether a game can map a player's decision-making and preferences, and where that breaks down."
+>
+<div class="sf lf">
+  <section class="page-intro wrap sf-intro">
+    <p class="sf-back"><a href="/work#models">&larr; All research</a></p>
+    <p class="eyebrow">Research · Ongoing</p>
+    <h1>Light the Far Side. <em>Can a game reveal how you choose?</em></h1>
+    <p class="sf-claim">Revealed preference theory says your choices show what you want. Light the Far Side is a game that asks you to make hundreds of them. How much of you do they actually reveal?</p>
+    <p class="sf-by">Lawrence Zhang · Economics Student Association, University of Arizona · <span class="lf-status">In progress</span> since November 30, 2026</p>
+    <p class="lede">The game is live and playable from start to finish. The research is not finished: this page sets out the question, what the game watches, the first test and, most of all, the limits we already expect to hit. It will change as the work does.</p>
+    <p class="lf-cta"><a class="btn primary" href="https://light-the-far-side.vercel.app" target="_blank" rel="noopener noreferrer">Play Light the Far Side <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
+  </section>
+
+<section class="sf-band tint" id="game"><div class="wrap sf-w860">
+<h2>The game</h2>
+<p>Light the Far Side is a browser game, made for phones, about carrying light into a world that lost its sun. You place candles, win people over, rebuild a town, and finally launch a rocket that wakes a second sun. A full playthrough takes about two to three hours.</p>
+<p>You are the light itself. People talk to you, ask things of you and remember what you did. Six named characters carry the story: Lucan Phaphor the candlemaker, who is with you from the start; Elder Hightower and his family's lighthouse; Wren and the rats in her granary; Oskar and his crew trapped in a mine; Gus and Neige at a dark bakery; and Mara, who asks only that you light her house by tomorrow. Around them are twelve roles, from Mechanic and Scientist to Storyteller and Medic, thirty other survivors, wages, promises, storms, hunger and, in the harder mode, conflicts inside your crew.</p>
+<p>Two design rules make it useful for research. Every conversation offers two to four reasonable options, and at least one of them costs something: food, fuel, time or a promise you then have to keep. And there are no right answers. Underneath, the game quietly notices how you lead, and at the end reflects it back in three or four gentle observations, each tied to a real moment from your game, with no scores, types or comparisons.</p>
+</div></section>
+
+<section class="sf-band"><div class="wrap sf-w860">
+<h2>The question</h2>
+<p>Economists rarely get to see what people want. They see what people choose. Revealed preference theory, which Paul Samuelson started in 1938, turns that around: if you picked A when B was also affordable, you have revealed that you like A at least as much as B. Enough of those choices, made under enough different prices and budgets, can pin down a picture of your preferences without ever asking you about them.</p>
+<p>That is why a choice in the game has to cost something. Saying you will help is cheap; giving up food to do it is a revealed preference. So the project asks two things:</p>
+<ol class="lf-q">
+<li><strong>Can a game simulate and map one person's decision-making and preferences?</strong> How far can choices made in play recover what someone values, how they trade off risk and time, and how consistent they are?</li>
+<li><strong>Where does that stop working?</strong> What a game cannot reveal, and why, matters as much as what it can.</li>
+</ol>
+</div></section>
+
+<section class="sf-band tint"><div class="wrap sf-w960">
+<h2>What the game watches</h2>
+<p>The game observes nine tendencies. Each is a position between two poles, and neither pole is better. Most map onto preferences economists already measure in the lab; the game reads them from what you do, not from what you say.</p>
+<table class="stack lf-t"><thead><tr><th>Tendency</th><th>Between</th><th>In economics</th></tr></thead><tbody>
+<tr><td data-l="Tendency">Motivation</td><td data-l="Between">Relationship or exchange</td><td data-l="In economics">Which incentives move you: trust and shared hope, or payment</td></tr>
+<tr><td data-l="Tendency">Follow-through</td><td data-l="Between">Keeping or letting go of promises</td><td data-l="In economics">Commitment, and whether plans made earlier hold later</td></tr>
+<tr><td data-l="Tendency">Patience</td><td data-l="Between">Spending now or saving</td><td data-l="In economics">Time preference: how much the future is worth to you</td></tr>
+<tr><td data-l="Tendency">Risk</td><td data-l="Between">Staying close or pushing out</td><td data-l="In economics">Risk attitude</td></tr>
+<tr><td data-l="Tendency">Fairness</td><td data-l="Between">Lean or generous sharing</td><td data-l="In economics">Distributional preferences</td></tr>
+<tr><td data-l="Tendency">Prosocial</td><td data-l="Between">Helping those who can't help back, or not</td><td data-l="In economics">Altruism and other social preferences</td></tr>
+<tr><td data-l="Tendency">Delegation</td><td data-l="Between">Steering or delegating</td><td data-l="In economics">Control versus delegation, as in principal and agent</td></tr>
+<tr><td data-l="Tendency">People or systems</td><td data-l="Between">Investing in people or in production</td><td data-l="In economics">Where you put scarce effort</td></tr>
+<tr><td data-l="Tendency">Deliberation</td><td data-l="Between">Quick or considered decisions</td><td data-l="In economics">The decision process itself, beyond the final choice</td></tr>
+</tbody></table>
+<p style="margin-top:16px">It also tracks six interest areas, shown to the player as "the kinds of people you built around". Every tendency is observed by at least three conversations, and some evidence is silent: lighting a house nobody asked you to light, or sharing a meal with someone who cannot work.</p>
+</div></section>
+
+<section class="sf-band"><div class="wrap sf-w860">
+<h2>The first test: six scripted players</h2>
+<p>Before asking whether the game can read a person, it has to be able to tell apart players whose preferences are known. So six automated players, each written with one play style (a Saver, a Risk-taker, a Talker, an Anti-talker, a Payer and a Micromanager), each played a compressed game three times.</p>
+<p>Every style came out on the side it should for every tendency it was meant to show. Some of the clearest readings:</p>
+<ul class="lf-list">
+<li><strong>Patience:</strong> Saver +0.98, Risk-taker −0.97.</li>
+<li><strong>Risk:</strong> Risk-taker +0.96, Saver −0.79.</li>
+<li><strong>Delegation:</strong> Talker +0.75, Micromanager −0.81.</li>
+<li><strong>People or systems:</strong> Talker +0.91, Payer −0.89.</li>
+<li><strong>Interest areas:</strong> five of six styles read as expected.</li>
+</ul>
+<p>This is a check on the instrument, not a finding about people. A scripted player has exactly the preferences it was written with, never changes its mind and never plays for show. The test shows the game's choices carry enough information to separate known preferences. It cannot show that a real person's play maps onto theirs; that is the next step. It also exposed a design effect: the Risk-taker still leans toward helping, so the menu of options can tilt a reading on its own. Every help option now has a reasonable hold-back option in the same scene.</p>
+</div></section>
+
+<section class="sf-band tint"><div class="wrap sf-w860">
+<h2>Why this might work</h2>
+<p>Revealed preference has a precise test. Sydney Afriat proved in 1967 that a finite set of choices can be explained by <em>some</em> well-behaved utility function exactly when it passes a consistency check, later named the Generalized Axiom of Revealed Preference (GARP). Hal Varian (1982) turned that into a practical tool: check any data set for consistency, and bound the preferences that could have produced it.</p>
+<div class="eq">You chose bundle x<sub>i</sub> at prices p<sub>i</sub>. If p<sub>i</sub>·x<sub>i</sub> ≥ p<sub>i</sub>·x<sub>j</sub>, then x<sub>i</sub> is revealed preferred to x<sub>j</sub>.<br>GARP: if x<sub>i</sub> is revealed preferred to x<sub>j</sub> (directly or through a chain), then x<sub>j</sub> must not have cost strictly less than x<sub>i</sub> when x<sub>j</sub> was chosen.</div>
+<p>Experiments already use game-like screens for this. Choi, Fisman, Gale and Kariv (2007) had people pick points on dozens of budget lines with a mouse, which gave far more choices per person than a paper survey, and showed that most were close to consistent while differing a lot in their tastes for risk. Choi, Kariv, Müller and Silverman (2014) ran the same kind of task with a large Dutch household panel and found that how consistent people were was linked to their wealth. A game could push this further: many more choices, in settings that feel less like a test. Light the Far Side already has the raw material: a fixed stock of candles, fuel, food and scrap spent across lights, people and research is a budget, and every allocation is a choice at the game's prices.</p>
+</div></section>
+
+<section class="sf-band try" id="try"><div class="wrap sf-w860">
+<h2>Try it: four choices</h2>
+<p class="sf-lede">You have 100 coins each round. Split them between two goods, <span class="lf-a">lanterns</span> and <span class="lf-b">rations</span>, at the prices shown. Then see whether your four choices can be explained by one consistent set of preferences.</p>
+<div class="lf-game" id="lf-game">
+  <p class="lf-round" id="lf-round" aria-live="polite"></p>
+  <div class="lf-fig"><svg id="lf-svg" viewBox="0 0 360 300" role="img" aria-label="Budget lines and your choices"></svg></div>
+  <label class="lf-slide">
+    <span class="lf-sn"><span>More <span class="lf-b">rations</span></span><span>More <span class="lf-a">lanterns</span></span></span>
+    <input type="range" id="lf-r" min="0" max="100" step="1" value="50" aria-describedby="lf-pick" />
+  </label>
+  <p class="lf-pick" id="lf-pick"></p>
+  <div class="lf-btns">
+    <button type="button" class="rp-b" id="lf-next">Lock in this choice</button>
+    <button type="button" class="rp-b" id="lf-reset" hidden>Play again</button>
+  </div>
+  <div id="lf-out" aria-live="polite"></div>
+</div>
+<p class="small">The check is the GARP test above, run on your four choices. The efficiency score is Afriat's critical cost efficiency index: 100% means fully consistent; 90% means your choices become consistent if each budget is shrunk by 10%. Nothing you choose here is stored or sent anywhere.</p>
+</div></section>
+
+<section class="sf-band tint"><div class="wrap sf-w860">
+<h2>Where it goes next</h2>
+<p>The work moves in four layers, each harder than the one before.</p>
+<ol class="lf-steps">
+<li><strong>Can the game tell styles apart?</strong> Done for scripted players, above. The open item: in the latest test only 7 of 18 scripted games reached the ending, because food or fuel ran out and the crew left. Whether that collapse belongs to the game or to the automated players has to be settled first.</li>
+<li><strong>Are a player's choices consistent?</strong> Recast the game's resource decisions as budget choices and run the GARP test on them, as in the demo above.</li>
+<li><strong>Real players.</strong> For now the game logs its observations only in the player's own browser. Studying people needs a small, anonymous data store, consent before anyone plays, and the existing "Don't record my play" switch.</li>
+<li><strong>Does the map match the person?</strong> Compare what the game infers with the same players' choices in standard incentivized tasks, and ask whether they recognize themselves in the reflection.</li>
+</ol>
+</div></section>
+
+<section class="sf-band"><div class="wrap sf-w860">
+<h2>Where it breaks down</h2>
+<p class="sf-lede">These limits are the core of the project, not a footnote. Each one is a way the map can drift from the player.</p>
+<div class="lf-lims">
+<article><h3>Consistent is not the same as known</h3><p>Passing GARP shows that <em>some</em> utility function fits the choices. Many different ones usually fit equally well. With a finite number of choices, the theory gives bounds on preferences, not a single answer, and the bounds are only as tight as the price and budget variety the game offers.</p></article>
+<article><h3>Play money is not money</h3><p>In the game, a choice costs candles and food, not money. Choices with nothing real at stake can differ from choices that cost something. Experiments handle this with real payments, for example paying out one randomly drawn choice. A game can attach real rewards only partly, and the size of what is at stake shapes the risk attitudes it reveals.</p></article>
+<article><h3>The game is a context</h3><p>The same person chooses differently depending on how options are framed (Tversky and Kahneman, 1981) and on which other options are on the menu, as the decoy effect shows (Huber, Payne and Puto, 1982). A game is one particular frame. What it reveals may be partly about the game's design, not only about the player; the scripted Risk-taker leaning toward helping is a small example.</p></article>
+<article><h3>Players play</h3><p>People in games explore, role-play a character, test the rules and try to beat the system. A player who knows choices are being read may choose to look a certain way. Choices made to win, or to perform, reveal something, but not necessarily the preferences they would act on in their own life.</p></article>
+<article><h3>Preferences, beliefs or mistakes?</h3><p>The same choice can come from different tastes, different beliefs about the odds, or a simple error. Revealed preference cannot separate these from choices alone. Bernheim and Rangel (2009) argue that deciding which choices count as true preferences needs a judgment the data cannot make by itself.</p></article>
+<article><h3>People change while they play</h3><p>The theory assumes stable preferences. Players learn, get tired, build reference points from earlier rounds and react to what just happened. A long game is a strength for data, and a threat to the assumption that the person at turn 1,000 is the person at turn 1.</p></article>
+<article><h3>From the game to life</h3><p>Even clean lab measures do not always predict behavior outside the lab; Levitt and List (2007) set out why, from scrutiny to who chooses to take part. Gamers are a selected group, and a game is further from daily life than most lab tasks.</p></article>
+<article><h3>A map of a person is sensitive</h3><p>A tool that maps how someone decides is also a profiling tool. The game collects no personal data, sends no names, lets a player switch recording off and erase what was collected, and records nothing at the ending. Consent and storage for a real study still have to be settled before anyone plays, not after.</p></article>
+</div>
+</div></section>
+
+<section class="sf-band tint"><div class="wrap sf-w860">
+<h2>What would count as progress</h2>
+<ul class="lf-list">
+<li>Show that real players, not only scripted ones, separate on each tendency.</li>
+<li>Show how many in-game choices it takes before a player's revealed preferences stop changing much.</li>
+<li>Show which design choices (framing, stakes, menu) move the results, and by how much.</li>
+<li>Compare game-based measures with standard lab measures for the same people.</li>
+<li>Write down plainly which questions the game can answer and which it cannot.</li>
+</ul>
+<p>Interested in the theory, the game design or the data side? [Contact line to confirm.]</p>
+</div></section>
+
+<section class="sf-band"><div class="wrap sf-w860">
+<h2>References</h2>
+<ul class="lf-refs">
+<li>Afriat, S. N. (1967). The construction of utility functions from expenditure data. <em>International Economic Review</em>, 8(1), 67–77.</li>
+<li>Bernheim, B. D., and Rangel, A. (2009). Beyond revealed preference: choice-theoretic foundations for behavioral welfare economics. <em>Quarterly Journal of Economics</em>, 124(1), 51–104.</li>
+<li>Choi, S., Fisman, R., Gale, D., and Kariv, S. (2007). Consistency and heterogeneity of individual behavior under uncertainty. <em>American Economic Review</em>, 97(5), 1921–1938.</li>
+<li>Choi, S., Kariv, S., Müller, W., and Silverman, D. (2014). Who is (more) rational? <em>American Economic Review</em>, 104(6), 1518–1550.</li>
+<li>Huber, J., Payne, J. W., and Puto, C. (1982). Adding asymmetrically dominated alternatives. <em>Journal of Consumer Research</em>, 9(1), 90–98.</li>
+<li>Levitt, S. D., and List, J. A. (2007). What do laboratory experiments measuring social preferences reveal about the real world? <em>Journal of Economic Perspectives</em>, 21(2), 153–174.</li>
+<li>Samuelson, P. A. (1938). A note on the pure theory of consumer's behaviour. <em>Economica</em>, 5(17), 61–71.</li>
+<li>Tversky, A., and Kahneman, D. (1981). The framing of decisions and the psychology of choice. <em>Science</em>, 211(4481), 453–458.</li>
+<li>Varian, H. R. (1982). The nonparametric approach to demand analysis. <em>Econometrica</em>, 50(4), 945–973.</li>
+</ul>
+</div></section>
+</div>
+
+<script is:inline>
+(() => {
+  // Four rounds, 100 coins each. Prices [lanterns, rations]. Lines cross, so inconsistent choices are possible.
+  const R = [[1, 1], [2, 1], [1, 2], [1, 3]];
+  const M = 100;
+  const picks = [];
+  let k = 0;
+  const $ = (id) => document.getElementById(id);
+  const svg = $('lf-svg'), slider = $('lf-r'), out = $('lf-out');
+  const W = 360, H = 300, L = 40, B = 30, T = 10, Rt = 10, MAX = 110;
+  const sx = (a) => L + (a / MAX) * (W - L - Rt);
+  const sy = (b) => H - B - (b / MAX) * (H - B - T);
+  const bundle = (r, s) => { const [pa, pb] = R[r]; return [(s / 100) * M / pa, (1 - s / 100) * M / pb]; };
+  const cost = (p, x) => p[0] * x[0] + p[1] * x[1];
+  const f = (v) => (Math.round(v * 10) / 10).toString();
+
+  function draw() {
+    let g = '';
+    for (let v = 0; v <= 100; v += 25) {
+      g += `<line class="ml-grid" x1="${sx(v)}" y1="${sy(0)}" x2="${sx(v)}" y2="${sy(MAX)}"/><text class="ml-ax" x="${sx(v)}" y="${H - 12}" text-anchor="middle">${v}</text>`;
+      g += `<line class="ml-grid" x1="${sx(0)}" y1="${sy(v)}" x2="${sx(MAX)}" y2="${sy(v)}"/><text class="ml-ax" x="${L - 6}" y="${sy(v) + 4}" text-anchor="end">${v}</text>`;
+    }
+    g += `<text class="ml-ax" x="${W - Rt}" y="${sy(0) - 6}" text-anchor="end">lanterns →</text>`;
+    g += `<text class="ml-ax" x="${L + 4}" y="${T + 10}">↑ rations</text>`;
+    R.forEach((p, i) => {
+      if (i > k && k < R.length) return;
+      const cur = i === k;
+      g += `<line x1="${sx(M / p[0])}" y1="${sy(0)}" x2="${sx(0)}" y2="${sy(M / p[1])}" stroke="${cur ? 'var(--ink)' : 'var(--muted)'}" stroke-width="${cur ? 2.5 : 1.2}" ${cur ? '' : 'stroke-dasharray="4 4"'}/>`;
+    });
+    picks.forEach((x, i) => { g += `<circle cx="${sx(x[0])}" cy="${sy(x[1])}" r="6" fill="var(--esa-green)"/><text class="ml-ax" x="${sx(x[0]) + 9}" y="${sy(x[1]) - 7}">${i + 1}</text>`; });
+    if (k < R.length) { const x = bundle(k, +slider.value); g += `<circle cx="${sx(x[0])}" cy="${sy(x[1])}" r="7" fill="none" stroke="var(--cyan)" stroke-width="3"/>`; }
+    svg.innerHTML = g;
+  }
+
+  function label() {
+    if (k >= R.length) { $('lf-round').textContent = 'All four choices made.'; $('lf-pick').textContent = ''; return; }
+    const [pa, pb] = R[k];
+    $('lf-round').innerHTML = `<b>Round ${k + 1} of 4.</b> A lantern costs ${pa}, a ration costs ${pb}.`;
+    const x = bundle(k, +slider.value);
+    $('lf-pick').textContent = `${f(x[0])} lanterns and ${f(x[1])} rations.`;
+  }
+
+  // GARP at efficiency e: i is revealed preferred to j if e·p_i·x_i >= p_i·x_j. Violation if i R* j and e·p_j·x_j > p_j·x_i.
+  function violations(e) {
+    const n = picks.length, Rm = [];
+    for (let i = 0; i < n; i++) { Rm[i] = []; for (let j = 0; j < n; j++) Rm[i][j] = e * cost(R[i], picks[i]) >= cost(R[i], picks[j]) - 1e-9; }
+    for (let m = 0; m < n; m++) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (Rm[i][m] && Rm[m][j]) Rm[i][j] = true;
+    const v = [];
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (i !== j && Rm[i][j] && e * cost(R[j], picks[j]) > cost(R[j], picks[i]) + 1e-9) v.push([i, j]);
+    return v;
+  }
+
+  function result() {
+    const v = violations(1);
+    let lo = 0, hi = 1;
+    if (v.length) { for (let t = 0; t < 40; t++) { const mid = (lo + hi) / 2; if (violations(mid).length) hi = mid; else lo = mid; } } else lo = 1;
+    const ccei = Math.floor(lo * 1000) / 10;
+    let h;
+    if (!v.length) {
+      h = `<p class="ml-out">Consistent. Your four choices pass GARP: one set of well-behaved preferences can explain all of them.</p><p class="cx-note">That is the easy part. Many different preferences explain these four points equally well, which is the first limit below.</p>`;
+    } else {
+      const [i, j] = v[0];
+      h = `<p class="ml-out">Not fully consistent. Efficiency score: ${ccei}%.</p><p class="cx-note">In round ${i + 1} you could afford your round ${j + 1} choice and picked something else, which reveals you preferred it. But in round ${j + 1} your round ${i + 1} choice was cheaper, and you still did not take it. No single set of well-behaved preferences explains both. Real people land here often; in budget experiments many score above 90%. Is that a mistake, a change of mind, or a sign the theory is missing something? That is the second half of this project.</p>`;
+    }
+    out.innerHTML = h;
+  }
+
+  slider.addEventListener('input', () => { label(); draw(); });
+  $('lf-next').addEventListener('click', () => {
+    picks.push(bundle(k, +slider.value)); k++;
+    slider.value = 50;
+    if (k >= R.length) { slider.disabled = true; $('lf-next').hidden = true; $('lf-reset').hidden = false; result(); }
+    label(); draw();
+  });
+  $('lf-reset').addEventListener('click', () => {
+    picks.length = 0; k = 0; slider.disabled = false; slider.value = 50;
+    $('lf-next').hidden = false; $('lf-reset').hidden = true; out.innerHTML = '';
+    label(); draw();
+  });
+  label(); draw();
+})();
+</script>
+
+<style is:global>
+  /* Shared look with the Societal Structure Model page (.sf rules live there); these are Light the Far Side's own. */
+  .sf { --mut: var(--muted); font-size: 17px; }
+  .sf h1 { font-size: clamp(34px, 5.4vw, 64px); line-height: 1.05; max-width: 20ch; text-wrap: balance; }
+  .sf h1 em { display: block; font-size: 0.5em; line-height: 1.2; margin-top: 10px; }
+  .sf h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin: 0 0 16px; text-wrap: balance; }
+  .sf p { margin: 0 0 14px; }
+  .sf .small { font-size: 14px; color: var(--muted); }
+  .sf-back { font-size: 14px; }
+  .sf-back a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
+  .sf-back a:hover { color: var(--ink); }
+  .sf-claim { font-family: var(--serif); font-size: clamp(19px, 2.2vw, 24px); line-height: 1.35; max-width: 34ch; margin-top: 18px !important; }
+  .sf-by { font-size: 14px; color: var(--muted); margin-top: 20px !important; }
+  .sf-band { padding: 56px 0; border-top: 1px solid var(--rule); }
+  .sf-band.tint { background: var(--paper); }
+  @media (min-width: 768px) { .sf-band { padding: 88px 0; } }
+  .sf-w860 { max-width: 860px; }
+  .sf-lede { font-size: 18px; color: var(--muted); max-width: 40em; }
+  .sf .eq { font-size: 16px; line-height: 1.9; padding: 14px 18px; border-left: 3px solid var(--esa-green); background: var(--white); margin-bottom: 14px; overflow-x: auto; }
+  .sf .rp-b { font: inherit; font-size: 15px; font-weight: 500; border: 1px solid var(--ink); background: none; color: var(--ink); border-radius: 999px; padding: 8px 18px; min-height: 44px; cursor: pointer; transition: background .2s, color .2s; }
+  .sf .rp-b:hover { background: var(--ink); color: var(--white); }
+  .sf .ml-grid { stroke: var(--rule); }
+  .sf .ml-ax { fill: var(--muted); font-size: 11px; font-family: var(--sans); }
+  .sf .ml-out { font-weight: 600; margin: 10px 0 0; }
+  .sf .cx-note { font-size: 15px; color: var(--muted); }
+
+  .lf-status { display: inline-block; font-size: 12px; font-weight: 500; line-height: 1; padding: 5px 10px; border-radius: 999px; background: color-mix(in srgb, var(--cyan) 18%, var(--white)); color: var(--deep); }
+  .lf-q, .lf-steps, .lf-list { padding-left: 22px; }
+  .lf-q li, .lf-steps li, .lf-list li { margin-bottom: 10px; }
+  .lf-a { color: var(--esa-green); font-weight: 600; }
+  .lf-b { color: var(--navy); font-weight: 600; }
+  .lf-game { border: 1px solid var(--rule); border-radius: 6px; background: var(--white); padding: 16px; margin-top: 16px; }
+  @media (min-width: 768px) { .lf-game { padding: 24px; } }
+  .lf-round { margin: 0 0 8px; }
+  .lf-fig svg { display: block; width: 100%; max-width: 520px; height: auto; }
+  .lf-slide { display: grid; gap: 4px; margin-top: 12px; }
+  .lf-sn { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--muted); }
+  .lf-slide input[type=range] { width: 100%; min-height: 32px; accent-color: var(--esa-green); }
+  .lf-pick { font-weight: 600; margin: 6px 0 12px; }
+  .lf-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .lf-lims { display: grid; gap: 16px; margin-top: 24px; }
+  @media (min-width: 720px) { .lf-lims { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .lf-lims article { background: var(--white); border: 1px solid var(--rule); border-top: 3px solid var(--esa-green); border-radius: 6px; padding: 20px; }
+  .lf-lims h3 { font-size: 21px; margin: 0 0 8px; }
+  .lf-lims p { margin: 0; color: var(--muted); font-size: 16px; }
+  .lf-refs { padding-left: 20px; font-size: 15px; color: var(--muted); }
+  .lf-refs li { margin-bottom: 8px; }
+  .lf-cta { margin-top: 28px !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .sf-w960 { max-width: 960px; }
+  .sf table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .sf th, .sf td { text-align: left; padding: 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .sf th { font-weight: 600; border-bottom: 2px solid var(--ink); }
+  @media (max-width: 600px) {
+    .sf .stack thead { display: none; }
+    .sf .stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--rule); }
+    .sf .stack td { display: flow-root; border: 0; padding: 3px 0; padding-inline-start: 8em; }
+    .sf .stack td::before { content: attr(data-l); float: inline-start; width: 7.5em; margin-inline-start: -8em; color: var(--muted); }
+  }
+</style>
+</Layout>

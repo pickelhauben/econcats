@@ -30,7 +30,7 @@ const { intro = true } = Astro.props;
   <header class="part-intro wrap" id="research">
     <p class="eyebrow">Research</p>
     <h2 class="part-title">What we're <em>studying.</em></h2>
-    <p class="lede">Finished papers, case studies, models and theorems by our members. Economics is something you do, not only something you take.</p>
+    <p class="lede">Finished papers, case studies, models and theorems by our members, plus a few projects still in progress, clearly marked. Economics is something you do, not only something you take.</p>
     <nav class="jump" aria-label="On this page">
       {featured.length > 0 && <a href="#featured">Featured research</a>}
       {models.length > 0 && <a href="#models">Models and theorems</a>}
@@ -104,7 +104,7 @@ const { intro = true } = Astro.props;
             <ul class="lenses" aria-label="Lenses">
               {m.lenses.map((l) => <li>{l}</li>)}
             </ul>
-            {m.link && <a class="btn primary model-link" href={m.link}>Explore the model <span aria-hidden="true">→</span></a>}
+            {m.link && <a class="btn primary model-link" href={m.link}>{m.stage === 'In progress' ? 'Follow the project' : 'Explore the model'} <span aria-hidden="true">→</span></a>}
           </li>
         ))}
       </ul>
@@ -236,6 +236,7 @@ const { intro = true } = Astro.props;
   .stage { font-size: 12px; font-weight: 500; line-height: 1; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); }
   .stage[data-stage='Drafted'] { border-color: var(--cyan); color: var(--deep); }
   .stage[data-stage='Tested'] { background: color-mix(in srgb, var(--cyan) 18%, var(--white)); border-color: transparent; color: var(--deep); }
+  .stage[data-stage='In progress'] { background: color-mix(in srgb, var(--cyan) 18%, var(--white)); border-color: transparent; color: var(--deep); }
   .stage[data-stage='Ready to share'] { background: var(--esa-green); border-color: var(--esa-green); color: var(--white); }
   .model h3 { font-size: 26px; }
   .model p { margin: 0; }
