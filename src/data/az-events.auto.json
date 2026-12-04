@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-04",
   "events": [
     {
       "id": "asu-seminars:2026-11-30:benjamin-friedrich",
@@ -65,20 +65,6 @@
       "note": "Visiting from Brown. Paper: Estimating Demand with Recentered Instruments."
     },
     {
-      "id": "eller-outlook:ellers-economic-outlook-luncheon-presented-pnc-bank",
-      "title": "Eller’s Economic Outlook Luncheon presented by PNC Bank",
-      "org": "Eller Economic and Business Research Center",
-      "source": "eller-outlook",
-      "date": "2026-12-04",
-      "start": "12:00",
-      "end": "13:30",
-      "city": "Tucson",
-      "venue": "Location on the event page",
-      "type": "Forecast & outlook",
-      "students": false,
-      "url": "https://eller.arizona.edu/events/ellers-economic-outlook-luncheon-presented-pnc-bank"
-    },
-    {
       "id": "eller-seminars:economics-seminar-empirical-jonathan-gruber-massachusetts-institute-technology-mit",
       "title": "Economics Seminar (Empirical): Jonathan Gruber, Massachusetts Institute of Technology (MIT)",
       "org": "UA Department of Economics, Eller College",
@@ -117,15 +103,15 @@
       "url": "https://eller.arizona.edu/event-categories/economics-seminars",
       "ok": true,
       "count": 2,
-      "lastSuccess": "2026-12-02"
+      "lastSuccess": "2026-12-04"
     },
     {
       "id": "eller-outlook",
       "name": "Eller Economic Outlook events",
       "url": "https://eller.arizona.edu/event-categories/economic-outlook",
       "ok": true,
-      "count": 1,
-      "lastSuccess": "2026-12-02"
+      "count": 0,
+      "lastSuccess": "2026-12-04"
     },
     {
       "id": "asu-seminars",
@@ -133,7 +119,7 @@
       "url": "https://wpcarey.asu.edu/economics-degrees/seminars",
       "ok": true,
       "count": 4,
-      "lastSuccess": "2026-12-02"
+      "lastSuccess": "2026-12-04"
     }
   ]
 }
