@@ -64,8 +64,8 @@ Old URLs redirect in `vercel.json` (/work, /leadership, /activities, /calendar, 
 
 | Page | Route | Content |
 |---|---|---|
-| Home | `/` | Hero, key figures, the three organizations, heritage band, the three pillars, upcoming events, latest projects, "Join us" call to action |
-| About | `/about` | Mission, the merger story, heritage (`#heritage`, `#ees`, `#wec`), timeline, then Leadership (`LeadershipSection`): `#leadership`, board, member wall (`#members`, opt-in dues payers for the current semester), `#advisors`, "Lead with us" |
+| Home | `/` | Hero, key figures, the three organizations, heritage band, upcoming events, latest projects, "Join us" call to action |
+| About | `/about` | Mission and the three pillars (Connect, Grow, Access, with example activities; the only place they are written out), the merger story, heritage (`#heritage`, `#ees`, `#wec`), timeline, then Leadership (`LeadershipSection`): `#leadership`, board, member wall (`#members`, opt-in dues payers for the current semester), `#advisors`, "Lead with us" |
 | Events | `/events` | ESA's own events (`ActivitiesSection`): coming up, weekly rhythm, speakers, highlights, past events and gallery; then the Arizona econ calendar (`CalendarSection`, `#arizona`): every econ event in Arizona. UA/ASU feeds pulled daily by `.github/workflows/az-events.yml` (`scripts/fetch-az-events.mjs` → `src/data/az-events.auto.json`, never edit by hand); hand-added events from the sheet's `az_events` tab, fallback `src/data/az-calendar.json` |
 | Research | `/research` | Its own menu tab (`src/pages/research/index.astro` + `ResearchSection`): finished research only (featured papers, `#models`, `#member-research`, `#submit`), data `src/data/research.json`; an item shows only with `"published": true`, and empty sections hide themselves. The model and project pages below sit under this route |
 | Projects | `/projects` (old `/work` redirects) | `ProjectsSection`: ODE chapter (`#ode`), exam reviews, mentorship, alumni campaign, discussion series, Innovative Technology |
