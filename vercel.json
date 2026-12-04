@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/work",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
       "source": "/leadership",
       "destination": "/about#leadership",
       "permanent": true
@@ -13,16 +18,6 @@
     {
       "source": "/calendar",
       "destination": "/events#arizona",
-      "permanent": true
-    },
-    {
-      "source": "/projects",
-      "destination": "/work#projects",
-      "permanent": true
-    },
-    {
-      "source": "/research",
-      "destination": "/work#research",
       "permanent": true
     },
     {

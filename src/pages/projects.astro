@@ -1,0 +1,24 @@
+---
+// Projects: the long-running work behind ESA. Replaces /work ("Our work"); research moved to /research.
+import Layout from '../layouts/Layout.astro';
+import ProjectsSection from '../components/sections/ProjectsSection.astro';
+---
+<Layout title="Projects" description="The long-running projects behind the Economics Student Association: exam reviews, mentorship, alumni outreach and more.">
+  <section class="page-intro wrap" id="projects">
+    <p class="eyebrow">Projects</p>
+    <h1>What we're <em>building.</em></h1>
+    <p class="lede">Projects are the long-running work behind ESA: things we build once and keep improving every semester.</p>
+  </section>
+
+  <ProjectsSection intro={false} />
+
+  <script is:inline>
+    // Old /work#… links (now /work redirects here) forward to where that content lives now.
+    (function () {
+      var moved = ['#research', '#featured', '#models', '#member-research', '#submit'];
+      if (moved.indexOf(location.hash) !== -1) location.replace('/research' + (location.hash === '#research' ? '' : location.hash));
+      // The ODE chapter now lives on About.
+      if (location.hash === '#ode') location.replace('/about#ode');
+    })();
+  </script>
+</Layout>
