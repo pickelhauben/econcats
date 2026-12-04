@@ -47,7 +47,7 @@
     "summary": "A campus map and directory of University of Arizona events, clubs and resources, so students can see what's happening and where. Built by EconCats members.",
     "lead_role": "Director of Innovative Technology",
     "link": "https://wildcat-world-staging.onrender.com/world.html",
-    "featured": false
+    "featured": true
   },
   {
     "id": "phaphor",
