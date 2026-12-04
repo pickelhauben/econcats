@@ -11,12 +11,12 @@ import ProjectsSection from '../components/sections/ProjectsSection.astro';
   </section>
 
   <ProjectsSection intro={false} />
-</Layout>
 
-<script is:inline>
-  // Old /work#research links (now /work redirects here) forward to the Research page.
-  (function () {
-    var moved = ['#research', '#featured', '#models', '#member-research', '#submit'];
-    if (moved.indexOf(location.hash) !== -1) location.replace('/research' + (location.hash === '#research' ? '' : location.hash));
-  })();
-</script>
+  <script is:inline>
+    // Old /work#research links (now /work redirects here) forward to the Research page.
+    (function () {
+      var moved = ['#research', '#featured', '#models', '#member-research', '#submit'];
+      if (moved.indexOf(location.hash) !== -1) location.replace('/research' + (location.hash === '#research' ? '' : location.hash));
+    })();
+  </script>
+</Layout>
