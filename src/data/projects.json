@@ -1,15 +1,5 @@
 [
   {
-    "id": "ode",
-    "title": "ODE Arizona Beta",
-    "status": "Growing",
-    "pillar": "Access",
-    "summary": "Growing the honor society chapter we reactivated in 2026, with a new cohort every year.",
-    "lead_role": "VP of ODE",
-    "link": "",
-    "featured": true
-  },
-  {
     "id": "exam-reviews",
     "title": "Exam reviews",
     "status": "Active",

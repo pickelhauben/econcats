@@ -2,8 +2,6 @@
 import ProjectCard from '../../components/ProjectCard.astro';
 import StatusChip from '../../components/StatusChip.astro';
 import Tag from '../../components/Tag.astro';
-import SocialLink from '../../components/SocialLink.astro';
-import site from '../../data/site.json';
 import { allProjects, pastEventsOfType } from '../../lib/content';
 
 const projects = allProjects();
@@ -41,32 +39,7 @@ const { intro = true } = Astro.props;
 
   <!-- 4. Detail sections -->
   <div class="details">
-    {projects.map((p) => p.id === 'ode' ? (
-      <section class="detail ode" id="ode" aria-labelledby="ode-title">
-        <div class="wrap detail-grid">
-          <div>
-            <div class="meta"><StatusChip status={p.status} /><Tag pillar={p.pillar} /></div>
-            <h2 id="ode-title">Omicron Delta Epsilon<span class="sr-only"> · </span> <span class="chapter">Arizona Beta Chapter</span></h2>
-            <p class="lead">Led by the {p.lead_role}</p>
-          </div>
-          <div class="ode-body">
-            <p>Omicron Delta Epsilon (OΔE) is one of the world’s largest academic honor societies, recognizing scholarly achievement in economics since 1915. The University of Arizona’s Arizona Beta chapter returned in 2026 and is run by ESA with the Department of Economics.</p>
-
-            <h3>Eligibility</h3>
-            <ul class="criteria">
-              <li><strong>3.0</strong> GPA</li>
-              <li><strong>12</strong> economics credits, waived after one year of active ESA membership</li>
-            </ul>
-
-            <p class="apply">Applications open each semester. Follow <SocialLink href={site.instagram} label={site.instagramHandle} /> for the next cycle.</p>
-
-            <a class="btn ode-btn" href={site.odeInternational} target="_blank" rel="noopener noreferrer">
-              Visit ODE International <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
-            </a>
-          </div>
-        </div>
-      </section>
-    ) : (
+    {projects.map((p) => (
       <section class="detail" id={p.id} aria-labelledby={`${p.id}-title`}>
         <div class="wrap detail-grid">
           <div>
@@ -153,17 +126,4 @@ const { intro = true } = Astro.props;
     .detail-grid { grid-template-columns: 1fr 1.3fr; gap: 80px; }
   }
 
-  /* ODE: honors accent is navy (the ODE ring color); the palette has no gold. */
-  .ode { --accent: var(--ode); border-top: 4px solid var(--accent); background: color-mix(in srgb, var(--navy) 5%, var(--white)); }
-  .ode h2 { color: var(--accent); }
-  .ode h2 .chapter { display: block; font-style: italic; font-size: .6em; margin-top: 6px; }
-  .ode-body > p { margin: 0 0 24px; max-width: 38em; }
-  .ode h3 { font-family: var(--sans); font-size: 12px; text-transform: uppercase; letter-spacing: .16em; color: var(--muted); font-weight: 500; margin: 0 0 12px; }
-  .criteria { list-style: none; margin: 0 0 24px; padding: 0; border-top: 1px solid var(--rule); }
-  .criteria li { padding: 14px 0; border-bottom: 1px solid var(--rule); }
-  .criteria strong { font-family: var(--serif); font-weight: 400; font-size: 28px; color: var(--accent); margin-right: 8px; }
-  /* Inline in a sentence, so no 44 px box here (inline links are exempt) */
-  .apply :global(.social) { color: var(--accent); font-weight: 500; vertical-align: bottom; min-height: 0; }
-  .ode-btn { border-color: var(--accent); color: var(--accent); }
-  .ode-btn:hover { background: var(--accent); color: var(--white); }
 </style>

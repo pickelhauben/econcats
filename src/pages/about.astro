@@ -8,7 +8,7 @@ import {
 } from '../lib/content';
 
 type Link = { text: string; href: string; external?: boolean; instagram?: boolean };
-const orgs: { id: OrgId; name: string; short: string; color: string; logo?: string; body: string; links: Link[]; showPresidents?: boolean }[] = [
+const orgs: { id: OrgId; name: string; short: string; color: string; logo?: string; body: string; links: Link[]; showPresidents?: boolean; chapter?: boolean }[] = [
   {
     id: 'ees', short: 'EES', name: 'Eller Economics Society', color: 'var(--esa-green)', logo: '/logos/ees.png',
     body: 'Generations of economics students at Arizona have met through the economics society. In its most recent era it adopted a constitution on November 13, 2024, rebuilt its board and programming, and won the Eller Experience Award.',
@@ -22,11 +22,11 @@ const orgs: { id: OrgId; name: string; short: string; color: string; logo?: stri
   },
   {
     id: 'ode', short: 'OΔE', name: 'Omicron Delta Epsilon, Arizona Beta', color: 'var(--ode)', logo: '/logos/ode.png',
-    body: 'Arizona’s chapter of the international honor society in economics, founded in 1915. Reactivated in 2026, its first active year in nearly two decades.',
+    body: 'Omicron Delta Epsilon (OΔE) is one of the world’s largest academic honor societies, recognizing scholarly achievement in economics since 1915. Arizona Beta, the University of Arizona’s chapter, was reactivated in 2026, its first active year in nearly two decades, and is run by ESA with the Department of Economics, led by the VP of ODE.',
     links: [
-      { text: 'About our chapter', href: '/projects#ode' },
       { text: 'ODE International', href: site.odeInternational, external: true },
     ],
+    chapter: true,
   },
 ];
 
@@ -90,6 +90,17 @@ const orgColor: Record<OrgId, string> = {
               </header>
               <div class="org-body">
                 <p>{o.body}</p>
+
+                {o.chapter && (
+                  <div class="chapter">
+                    <h4>Eligibility</h4>
+                    <ul class="criteria">
+                      <li><strong>3.0</strong> GPA</li>
+                      <li><strong>12</strong> economics credits, waived after one year of active ESA membership</li>
+                    </ul>
+                    <p class="apply">Applications open each semester. Follow <SocialLink href={site.instagram} label={site.instagramHandle} /> for the next cycle.</p>
+                  </div>
+                )}
 
                 {o.links.length > 0 && (
                   <ul class="org-links">
@@ -182,6 +193,16 @@ const orgColor: Record<OrgId, string> = {
   .pillars .examples li { padding: 4px 0 4px 18px; border: 0; position: relative; font-size: 15px; color: var(--muted); }
   .pillars .examples li::before { content: ""; position: absolute; left: 0; top: 15px; width: 8px; height: 1px; background: var(--c); }
   @media (min-width: 900px) { .pillars { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
+
+  /* ODE chapter details (eligibility, applications) inside its heritage card */
+  .chapter { margin: 20px 0 8px; }
+  .chapter h4 { margin: 0 0 8px; }
+  .criteria { list-style: none; margin: 0 0 16px; padding: 0; border-top: 1px solid var(--rule); }
+  .criteria li { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .criteria strong { font-family: var(--serif); font-weight: 400; font-size: 24px; color: var(--c); margin-right: 8px; }
+  .apply { margin: 0; }
+  /* Inline in a sentence, so no 44 px box here (inline links are exempt) */
+  .apply :global(.social) { color: var(--c); font-weight: 500; vertical-align: bottom; min-height: 0; }
 
   /* 3. Heritage */
   .tint { background: var(--paper); }
