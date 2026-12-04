@@ -2,7 +2,8 @@
   { "label": "Home", "href": "/" },
   { "label": "About", "href": "/about" },
   { "label": "Events", "href": "/events" },
-  { "label": "Our work", "href": "/work" },
+  { "label": "Research", "href": "/research" },
+  { "label": "Projects", "href": "/projects" },
   { "label": "Alumni", "href": "/alumni" },
   { "label": "Join", "href": "/join", "cta": true}
 ]

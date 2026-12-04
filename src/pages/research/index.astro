@@ -1,0 +1,24 @@
+---
+// Research: finished member research, models and theorems (ResearchSection). Used to live at /work#research.
+import Layout from '../../layouts/Layout.astro';
+import ResearchSection from '../../components/sections/ResearchSection.astro';
+import { featuredResearch, modelsInProgress } from '../../lib/content';
+
+const featured = featuredResearch();
+const models = modelsInProgress();
+---
+<Layout title="Research" description="Finished papers, case studies, models and theorems by members of the Economics Student Association, plus a few projects still in progress, clearly marked.">
+  <section class="page-intro wrap" id="research">
+    <p class="eyebrow">Research</p>
+    <h1>What we're <em>studying.</em></h1>
+    <p class="lede">Finished papers, case studies, models and theorems by our members, plus a few projects still in progress, clearly marked. Economics is something you do, not only something you take.</p>
+    <nav class="jump" aria-label="On this page">
+      {featured.length > 0 && <a href="#featured">Featured research</a>}
+      {models.length > 0 && <a href="#models">Models and theorems</a>}
+      <a href="#member-research">Member projects</a>
+      <a href="#submit">Share your work</a>
+    </nav>
+  </section>
+
+  <ResearchSection intro={false} />
+</Layout>

@@ -7,11 +7,10 @@ import SocialLink from '../components/SocialLink.astro';
 import site from '../data/site.json';
 import { Picture } from 'astro:assets';
 import { findPhoto } from '../lib/photos';
-import { upcomingEvents, featuredProjects, publicSupporters, pillars as pillarData, meetingsLine } from '../lib/content';
+import { upcomingEvents, featuredProjects, pillars as pillarData, meetingsLine } from '../lib/content';
 
 const events = upcomingEvents(3);
 const projects = featuredProjects(3);
-const supporters = publicSupporters(6);
 
 // Hero photo: save it as src/assets/photos/home/hero.jpg (or .png/.webp) and describe the scene here.
 const heroImage = findPhoto('home/hero');
@@ -42,7 +41,7 @@ const orgs: { short: string; name: string; color: string; logo?: string; body: s
     short: 'OΔE', name: 'Omicron Delta Epsilon, Arizona Beta', color: 'var(--ode)', logo: '/logos/ode.png',
     body: 'Omicron Delta Epsilon is the international honor society in economics, founded in 1915. ESA is home to its Arizona Beta chapter, reactivated in 2026. Membership is by invitation for students with a 3.0 GPA and 12 economics credits.',
     links: [
-      { text: 'About our chapter', href: '/work#ode' },
+      { text: 'About our chapter', href: '/projects#ode' },
       { text: 'ODE International', href: site.odeInternational, external: true },
     ],
   },
@@ -133,31 +132,6 @@ const pillars = pillarData.map((p) => ({ ...p, color: `var(--${p.color})` }));
     </div>
   </section>
 
-  <!-- 4. Where economics at Arizona comes together -->
-  <section class="section tint">
-    <div class="wrap voice">
-      <div>
-        <p class="eyebrow">Our community</p>
-        <h2>Where economics at Arizona <em>comes together.</em></h2>
-        <p class="intro">For decades, economics students at Arizona have found each other through student organizations like ours. Thursday meetings bring together undergraduates from Eller, Social and Behavioral Sciences, PPEL and Agricultural &amp; Applied Economics, and the graduate students and faculty who stop by to speak, listen and push the conversation further.</p>
-      </div>
-      <ul class="points">
-        <li>
-          <h3>With the department</h3>
-          <p>We work with the Department of Economics and our faculty advisors on the honor society, speakers and the events that shape economics at Arizona.</p>
-        </li>
-        <li>
-          <h3>Across Eller</h3>
-          <p>A registered organization with FESO and ASUA, and a regular partner for joint events with other Eller clubs.</p>
-        </li>
-        <li>
-          <h3>Whoever pulls up a chair</h3>
-          <p>First-years, seniors, PhD students and professors have all joined the conversation. Bring your questions.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
   <!-- 5. Pillars -->
   <section class="section">
     <div class="wrap">
@@ -205,31 +179,10 @@ const pillars = pillarData.map((p) => ({ ...p, color: `var(--${p.color})` }));
           <p class="eyebrow">Projects</p>
           <h2>What we're <em>building</em></h2>
         </div>
-        <a class="link" href="/work#projects">All projects <span aria-hidden="true">→</span></a>
+        <a class="link" href="/projects">All projects <span aria-hidden="true">→</span></a>
       </div>
       <div class="projects">
         {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. Alumni band -->
-  <section class="alumni">
-    <div class="wrap alumni-grid">
-      <div>
-        <p class="eyebrow">Alumni</p>
-        <h2>Once an EconCat, <em>always an EconCat.</em></h2>
-        <p class="intro">Our alumni span generations of economics students at Arizona, across the Eller Economics Society, WEC and ODE. Tell us where you are now, speak to current students, or help fund the next generation.</p>
-        <div class="actions">
-          <a class="btn light" href="/alumni">Reconnect <span aria-hidden="true">→</span></a>
-          <a class="btn ghost" href="/alumni#support">Support ESA</a>
-        </div>
-      </div>
-      <div class="supporters">
-        <p class="label">Supporters</p>
-        {supporters.length > 0
-          ? <ul>{supporters.map((s) => <li>{s.name}</li>)}</ul>
-          : <p class="empty-dark">Be one of our founding supporters.</p>}
       </div>
     </div>
   </section>
@@ -238,7 +191,7 @@ const pillars = pillarData.map((p) => ({ ...p, color: `var(--${p.color})` }));
   <section class="closing">
     <div class="wrap">
       <Logo size={52} />
-      <h2>Come once.<br /><em>You'll know if it's for you.</em></h2>
+      <h2>See you <em>on Thursday.</em></h2>
       <p class="intro">No application needed. Meetings are {meetingsLine}, usually in McClelland Hall. Room and topic go out in our weekly email.</p>
       <div class="actions">
         <a class="btn primary" href="/join">Get the weekly email <span aria-hidden="true">→</span></a>
@@ -351,15 +304,9 @@ const pillars = pillarData.map((p) => ({ ...p, color: `var(--${p.color})` }));
     .heritage-grid { grid-template-columns: auto 1fr auto; gap: 48px; }
   }
 
-  /* ---------- 4. Voice ---------- */
   .tint { background: var(--paper); }
-  .voice { display: grid; gap: 40px; }
-  .voice h2 { margin-top: 16px; }
-  .points { list-style: none; margin: 0; padding: 0; }
-  .points li { padding: 24px 0; border-top: 1px solid var(--rule); }
-  .points li:last-child { border-bottom: 1px solid var(--rule); }
-  .points p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
-  @media (min-width: 900px) { .voice { grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: start; } }
+  .btn.ghost { border-color: rgba(255, 255, 255, .5); color: var(--white); }
+  .btn.ghost:hover { background: var(--white); color: var(--deep); }
 
   /* ---------- 5. Pillars ---------- */
   .pillars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
@@ -385,27 +332,6 @@ const pillars = pillarData.map((p) => ({ ...p, color: `var(--${p.color})` }));
   /* ---------- 7. Projects ---------- */
   .projects { display: grid; gap: 16px; }
   @media (min-width: 900px) { .projects { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
-
-  /* ---------- 8. Alumni ---------- */
-  .alumni { background: var(--deep); color: var(--white); padding: 64px 0; }
-  .alumni .eyebrow { color: var(--mint); }
-  .alumni em { color: var(--mint); }
-  .alumni h2 { margin-top: 16px; }
-  .alumni .intro { color: rgba(255, 255, 255, .75); }
-  .alumni-grid { display: grid; gap: 40px; }
-  .btn.light { background: var(--mint); border-color: var(--mint); color: var(--deep); }
-  .btn.light:hover { background: var(--white); border-color: var(--white); }
-  .btn.ghost { border-color: rgba(255, 255, 255, .5); color: var(--white); }
-  .btn.ghost:hover { background: var(--white); color: var(--deep); }
-  .supporters { border-top: 1px solid rgba(255, 255, 255, .16); padding-top: 24px; }
-  .label { margin: 0 0 12px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--mint); }
-  .supporters ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
-  .empty-dark { margin: 0; font-family: var(--serif); font-size: 24px; font-style: italic; color: rgba(255, 255, 255, .85); }
-  @media (min-width: 768px) { .alumni { padding: 112px 0; } }
-  @media (min-width: 900px) {
-    .alumni-grid { grid-template-columns: 1.4fr 1fr; gap: 80px; align-items: end; }
-    .supporters { border-top: 0; border-left: 1px solid rgba(255, 255, 255, .16); padding: 0 0 0 40px; }
-  }
 
   /* ---------- 9. Closing ---------- */
   .closing { padding: 72px 0; text-align: center; }
