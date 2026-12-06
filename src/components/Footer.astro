@@ -29,6 +29,7 @@ const shortcuts = [
       <p><SocialLink href={site.instagram} label={site.instagramHandle} /></p>
       <p><SocialLink href={site.wecInstagram} label={`WEC ${site.wecInstagramHandle}`} /></p>
       <p><SocialLink href={site.linkedin} label="LinkedIn" network="linkedin" /></p>
+      {site.discord && <p><SocialLink href={site.discord} label={site.discordLabel} network="discord" /></p>}
     </div>
   </div>
   <div class="wrap legal">
