@@ -1,13 +1,14 @@
 ---
-/* Shared frame for the three Societal Structure Model pages: back link, tabs, styles and the page script. */
+/* Shared frame for the four Societal Structure Model pages: back link, tabs, styles and the page script. */
 import Layout from '../../layouts/Layout.astro';
-interface Props { title: string; description: string; active: 'idea' | 'try' | 'how'; }
+interface Props { title: string; description: string; active: 'idea' | 'try' | 'how' | 'society'; }
 const { title, description, active } = Astro.props;
 const base = '/research/societal-structure-model';
 const tabs = [
   { id: 'idea', href: base, label: 'Idea and findings' },
   { id: 'try', href: `${base}/try`, label: 'Try the model' },
   { id: 'how', href: `${base}/how-it-works`, label: 'How it works' },
+  { id: 'society', href: `${base}/society`, label: 'Who is in the system' },
 ];
 ---
 <Layout title={title} description={description}>
