@@ -12,15 +12,16 @@ import Layout from '../../layouts/Layout.astro';
     <p class="eyebrow">Research · Ongoing</p>
     <h1>Light the Far Side. <em>Can a game reveal how you choose?</em></h1>
     <p class="sf-claim">Revealed preference theory says your choices show what you want. Light the Far Side is a game that asks you to make hundreds of them. How much of you do they actually reveal?</p>
-    <p class="sf-by">Lawrence Zhang · Economics Student Association, University of Arizona · <span class="lf-status">In progress</span> since November 30, 2026</p>
+    <p class="sf-by">Lawrence Zhang · Economics Student Association, University of Arizona · <span class="lf-status">In progress</span> since November 30, 2026 · Updated December 6, 2026</p>
     <p class="lede">The game is live and playable from start to finish. The research is not finished: this page sets out the question, what the game watches, the first test and, most of all, the limits we already expect to hit. It will change as the work does.</p>
     <p class="lf-cta"><a class="btn primary" href="https://light-the-far-side.vercel.app" target="_blank" rel="noopener noreferrer">Play Light the Far Side <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
   </section>
 
 <section class="sf-band tint" id="game"><div class="wrap sf-w860">
 <h2>The game</h2>
-<p>Light the Far Side is a browser game, made for phones, about carrying light into a world that lost its sun. You place candles, win people over, rebuild a town, and finally launch a rocket that wakes a second sun. A full playthrough takes about two to three hours.</p>
-<p>You are the light itself. People talk to you, ask things of you and remember what you did. Six named characters carry the story: Lucan Phaphor the candlemaker, who is with you from the start; Elder Hightower and his family's lighthouse; Wren and the rats in her granary; Oskar and his crew trapped in a mine; Gus and Neige at a dark bakery; and Mara, who asks only that you light her house by tomorrow. Around them are twelve roles, from Mechanic and Scientist to Storyteller and Medic, thirty other survivors, wages, promises, storms, hunger and, in the harder mode, conflicts inside your crew.</p>
+<p>Light the Far Side is a browser game, made for phones, about carrying light into a world that lost its sun. You make candles from scavenged wax, repair street lamps, win people over, keep the lights fed through storms, rats and sickness, rebuild a town, and finally launch a rocket that wakes a second sun. A full game takes a few hours, played over several sessions.</p>
+<p>You are the light itself. People talk to you, ask things of you and remember what you did. Six named characters carry the story: Lucan Phaphor the candlemaker, who is with you from the start; Elder Hightower and his family's lighthouse; Wren and the rats in her granary; Oskar and his crew trapped in a mine; Gus and Neige at a dark bakery; and Mara, who asks only that you light her house by tomorrow. Around them are twelve roles, from Mechanic and Scientist to Storyteller and Medic, thirty other survivors, wages, promises, storms, hunger and, in the harder mode, conflicts inside your crew. Since the first version it has gained a research tree, construction sites that your crews build, crewed farms, and a calmer mode for players who want less pressure.</p>
+<p>There are now two worlds. The <strong>far side</strong> is generated from a seed: a frozen sea, shipwrecks and a lighthouse. The <strong>Desert Campus</strong> is a fixed map built from real streets and building footprints in OpenStreetMap, at about real scale, with university buildings to restore, a power grid, labs, a streetcar and a downtown. Players pick a world on the start screen. For the research, two worlds are useful in themselves: the same person can be watched making the same kinds of choices in two different settings.</p>
 <p>Two design rules make it useful for research. Every conversation offers two to four reasonable options, and at least one of them costs something: food, fuel, time or a promise you then have to keep. And there are no right answers. Underneath, the game quietly notices how you lead, and at the end reflects it back in three or four gentle observations, each tied to a real moment from your game, with no scores, types or comparisons.</p>
 </div></section>
 
@@ -94,12 +95,13 @@ import Layout from '../../layouts/Layout.astro';
 
 <section class="sf-band tint"><div class="wrap sf-w860">
 <h2>Where it goes next</h2>
-<p>The work moves in four layers, each harder than the one before.</p>
+<p>The work moves in five layers, each harder than the one before. The game itself is in good shape; the study work below has not started yet.</p>
 <ol class="lf-steps">
-<li><strong>Can the game tell styles apart?</strong> Done for scripted players, above. The open item: in the latest test only 7 of 18 scripted games reached the ending, because food or fuel ran out and the crew left. Whether that collapse belongs to the game or to the automated players has to be settled first.</li>
+<li><strong>Can the game tell styles apart?</strong> Done for scripted players on the far side, above. Still open: in the latest test only 7 of 18 scripted games reached the ending, because food or fuel ran out and the crew left, and whether that collapse belongs to the game or to the automated players has to be settled first. Next come noisier, mixed-style scripted players, to find where the readings stop separating, and the same check on the Desert Campus, where no scripted player has run yet.</li>
 <li><strong>Are a player's choices consistent?</strong> Recast the game's resource decisions as budget choices and run the GARP test on them, as in the demo above.</li>
-<li><strong>Real players.</strong> For now the game logs its observations only in the player's own browser. Studying people needs a small, anonymous data store, consent before anyone plays, and the existing "Don't record my play" switch.</li>
-<li><strong>Does the map match the person?</strong> Compare what the game infers with the same players' choices in standard incentivized tasks, and ask whether they recognize themselves in the reflection.</li>
+<li><strong>Real players.</strong> Today nothing leaves the player's browser. The plan is an opt-in consent screen after the opening (the game stays fully playable without it), a random anonymous ID with no names, emails or addresses, a versioned log of the choices the game already reads, and a "delete my data" switch. Both worlds will be recorded under the same consent, every event tagged by world. None of it is switched on until the University of Arizona's human-subjects office decides how the study must be reviewed.</li>
+<li><strong>Does the map match the person?</strong> An optional questionnaire of two to four minutes after the game, built from public-domain personality and interest scales, so each in-game reading can be set against the same player's own answers. Later, standard incentivized tasks and the question of whether players recognize themselves in the reflection.</li>
+<li><strong>Is the reading stable?</strong> A replay with different starting conditions, to see whether the same player shows the same tendencies a second time.</li>
 </ol>
 </div></section>
 
@@ -112,16 +114,17 @@ import Layout from '../../layouts/Layout.astro';
 <article><h3>The game is a context</h3><p>The same person chooses differently depending on how options are framed (Tversky and Kahneman, 1981) and on which other options are on the menu, as the decoy effect shows (Huber, Payne and Puto, 1982). A game is one particular frame. What it reveals may be partly about the game's design, not only about the player; the scripted Risk-taker leaning toward helping is a small example.</p></article>
 <article><h3>Players play</h3><p>People in games explore, role-play a character, test the rules and try to beat the system. A player who knows choices are being read may choose to look a certain way. Choices made to win, or to perform, reveal something, but not necessarily the preferences they would act on in their own life.</p></article>
 <article><h3>Preferences, beliefs or mistakes?</h3><p>The same choice can come from different tastes, different beliefs about the odds, or a simple error. Revealed preference cannot separate these from choices alone. Bernheim and Rangel (2009) argue that deciding which choices count as true preferences needs a judgment the data cannot make by itself.</p></article>
-<article><h3>People change while they play</h3><p>The theory assumes stable preferences. Players learn, get tired, build reference points from earlier rounds and react to what just happened. A long game is a strength for data, and a threat to the assumption that the person at turn 1,000 is the person at turn 1.</p></article>
+<article><h3>People change while they play</h3><p>The theory assumes stable preferences. Players learn, get tired, build reference points from earlier rounds and react to what just happened. A long game is a strength for data, and a threat to the assumption that the person at turn 1,000 is the person at turn 1. A second playthrough under different conditions is one way to measure how much moves.</p></article>
 <article><h3>From the game to life</h3><p>Even clean lab measures do not always predict behavior outside the lab; Levitt and List (2007) set out why, from scrutiny to who chooses to take part. Gamers are a selected group, and a game is further from daily life than most lab tasks.</p></article>
-<article><h3>A map of a person is sensitive</h3><p>A tool that maps how someone decides is also a profiling tool. The game collects no personal data, sends no names, lets a player switch recording off and erase what was collected, and records nothing at the ending. Consent and storage for a real study still have to be settled before anyone plays, not after.</p></article>
+<article><h3>A map of a person is sensitive</h3><p>A tool that maps how someone decides is also a profiling tool. The game collects no personal data, sends no names, lets a player switch recording off and erase what was collected, and records nothing at the ending. Consent comes before any data leaves the game, and nothing is collected from real players until the university's human-subjects review is settled.</p></article>
 </div>
 </div></section>
 
 <section class="sf-band tint"><div class="wrap sf-w860">
 <h2>What would count as progress</h2>
 <ul class="lf-list">
-<li>Show that real players, not only scripted ones, separate on each tendency.</li>
+<li>Show that real players, not only scripted ones, separate on each tendency, and on both worlds.</li>
+<li>Show that a player's readings line up with their own questionnaire answers, and hold up on a second playthrough.</li>
 <li>Show how many in-game choices it takes before a player's revealed preferences stop changing much.</li>
 <li>Show which design choices (framing, stakes, menu) move the results, and by how much.</li>
 <li>Compare game-based measures with standard lab measures for the same people.</li>
