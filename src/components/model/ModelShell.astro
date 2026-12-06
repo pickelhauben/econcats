@@ -155,6 +155,7 @@ const tabs = [
   .sf .rd-gloss dt { font-weight: 600; }
   .sf .rd-gloss dd { margin: 2px 0 0; color: var(--muted); font-size: 16px; }
   .sf .rd-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 14px; }
+  @media (min-width: 768px) { .sf .rd-cards.sf-c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .sf .rd-card { background: var(--white); border: 1px solid var(--rule); border-radius: 6px; padding: 16px; font-size: 15px; }
   .sf .rd-card h4 { font-family: var(--sans); font-size: 16px; font-weight: 600; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; justify-content: space-between; }
   .sf .rd-card p { margin: 0 0 8px; }
