@@ -1,85 +1,140 @@
 ---
 import ModelShell from '../../../components/model/ModelShell.astro';
+
+/* v5.1 run of Russia and the USSR, 1913 to 2012 (only wars, the Bolshevik program and the oil price scripted).
+   Each row: insiders' belief, outsiders' belief, cohesion. From Lawrence Zhang's model code (model-v5/v5.js, hist2.js). */
+const SU: number[][] = [[0.6,0.56,0.57],[0.54,0.45,0.48],[0.53,0.41,0.45],[0.52,0.38,0.42],[0.53,0.35,0.4],[0.5,0.45,0.25],[0.51,0.43,0.46],[0.51,0.41,0.45],[0.52,0.4,0.44],[0.53,0.38,0.44],[0.53,0.38,0.43],[0.54,0.37,0.43],[0.55,0.36,0.43],[0.55,0.35,0.42],[0.56,0.35,0.42],[0.56,0.34,0.42],[0.6,0.36,0.44],[0.63,0.39,0.46],[0.66,0.42,0.5],[0.68,0.46,0.54],[0.71,0.51,0.57],[0.73,0.55,0.61],[0.75,0.58,0.64],[0.77,0.62,0.67],[0.79,0.65,0.7],[0.81,0.68,0.72],[0.82,0.7,0.74],[0.84,0.73,0.76],[0.76,0.58,0.64],[0.76,0.57,0.64],[0.76,0.57,0.63],[0.76,0.57,0.64],[0.78,0.6,0.67],[0.8,0.64,0.69],[0.82,0.67,0.72],[0.83,0.69,0.74],[0.84,0.71,0.76],[0.86,0.73,0.77],[0.87,0.75,0.79],[0.88,0.76,0.8],[0.63,0.62,0.62],[0.66,0.63,0.64],[0.69,0.64,0.66],[0.71,0.65,0.67],[0.73,0.66,0.68],[0.75,0.66,0.69],[0.77,0.66,0.69],[0.77,0.65,0.69],[0.78,0.64,0.68],[0.78,0.63,0.68],[0.79,0.62,0.67],[0.79,0.61,0.67],[0.79,0.59,0.66],[0.79,0.58,0.65],[0.78,0.56,0.63],[0.78,0.55,0.62],[0.78,0.53,0.61],[0.77,0.51,0.59],[0.77,0.49,0.58],[0.76,0.48,0.57],[0.75,0.46,0.55],[0.75,0.45,0.54],[0.74,0.43,0.53],[0.74,0.42,0.52],[0.73,0.4,0.51],[0.72,0.39,0.49],[0.71,0.36,0.47],[0.7,0.34,0.46],[0.68,0.33,0.44],[0.67,0.31,0.43],[0.66,0.3,0.41],[0.65,0.28,0.4],[0.63,0.28,0.41],[0.58,0.22,0.36],[0.56,0.21,0.34],[0.5,0.45,0.33],[0.51,0.42,0.46],[0.52,0.4,0.45],[0.53,0.38,0.45],[0.56,0.43,0.49],[0.6,0.47,0.53],[0.63,0.52,0.57],[0.66,0.55,0.6],[0.69,0.59,0.63],[0.71,0.62,0.66],[0.74,0.65,0.69],[0.76,0.67,0.71],[0.78,0.68,0.72],[0.79,0.68,0.73],[0.81,0.68,0.74],[0.82,0.67,0.74],[0.83,0.66,0.73],[0.83,0.64,0.73],[0.83,0.63,0.72],[0.83,0.61,0.71],[0.83,0.59,0.69],[0.82,0.57,0.68],[0.82,0.55,0.67],[0.81,0.52,0.65],[0.8,0.5,0.63]];
+const W = 640, H = 300, L = 36, R = 12, T = 14, B = 30;
+const X = (i: number) => L + (i / (SU.length - 1)) * (W - L - R);
+const Y = (v: number) => T + (1 - v) * (H - T - B);
+const line = (k: number) => SU.map((r, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(r[k]).toFixed(1)).join(' ');
+const breaks = [1918, 1988];
+const ticks = [1920, 1940, 1960, 1980, 2000];
+
+/* What each case does on its own in v5.1: only outside pressures are scripted. */
+const cases = [
+  { name: 'United States (today\'s mix)', from: 0, to: 200, rel: true, ev: [[125, 'r', 'Inquiry gains a share of education']], hist: 'Stable, with repeated renegotiation', fit: 'Good' },
+  { name: 'Stuart England', from: 1600, to: 1800, ev: [[1646, 'r', 'Community gains a voice in meaning'], [1690, 'r', 'The market gains a share of new knowledge'], [1730, 'r', 'The market gains a share of health']], hist: 'Civil War 1642; Glorious Revolution 1688', fit: 'Misses both revolutions' },
+  { name: 'Old Regime France', from: 1715, to: 1835, ev: [[1764, 'r', 'Force gains a share of new knowledge'], [1772, 'v', 'Revolution: the state takes welfare, pensions, schools and health from church and family; the market takes production']], hist: 'Revolution in 1789', fit: 'Content right, 17 years early' },
+  { name: 'Tokugawa Japan after Perry', from: 1820, to: 1913, ev: [[1853, 'o', 'Perry arrives (scripted)'], [1882, 'r', 'Command gains a share of welfare'], [1898, 'v', 'Revolution: the state takes pensions, schools and health; the market takes production']], hist: 'Meiji Restoration, 1868', fit: 'Content right, 30 years late' },
+  { name: 'Russia and the USSR', from: 1913, to: 2012, ev: [[1918, 'c', 'Settlement breaks (depth 0.81)'], [1981, 'r', 'Inquiry gains a share of education'], [1988, 'c', 'Settlement breaks (depth 0.57); the army stays paid and loyal, so no revolution']], hist: '1917 revolution inside a collapse; breakdown in 1991', fit: 'Fair: breaks three years early' },
+  { name: 'Rome', from: -27, to: 622, ev: [[251, 'v', 'Revolution'], [280, 'u', 'Uprising put down'], [293, 'v', 'Revolution'], [338, 'v', 'Revolution'], [402, 'u', 'Uprising put down'], [415, 'u', 'Uprising put down'], [428, 'u', 'Uprising put down'], [440, 'c', 'Shallow break (depth 0.20)'], [473, 'v', 'Family, community and narrative take daily care']], hist: 'Crisis of the Third Century; the West falls 406 to 476', fit: 'Worse than v5 without revolutions, which broke in 406' },
+];
+const KIND: Record<string, string> = { r: 'Renegotiation', v: 'Revolution', u: 'Uprising', c: 'Collapse', o: 'Outside shock' };
+const yr = (y: number, rel = false) => (rel ? 'year ' + y : y < 0 ? -y + ' BC' : y < 1000 ? y + ' AD' : String(y));
 ---
 <ModelShell
-  title="The Societal Structure Model: Voice, Growth and Resilience"
-  description="A model of what social order costs and who pays for it: economic voice sets how fast a society grows, political voice sets how far it falls. By Lawrence Zhang."
+  title="The Societal Structure Model: Society as Settlement"
+  description="Lawrence Zhang's model of society as a settlement among orders: open settlements renegotiate, closed ones revolt or break, and the people they shut out lose faith first. Latest version (v5.1), in progress."
   active="idea"
 >
 <script is:inline>
-  /* Old links to sections that moved to the other two pages. */
-  (function () { var m = { '#try': '/try', '#read': '/how-it-works', '#terms': '/how-it-works#terms', '#factors': '/how-it-works#factors', '#weights': '/how-it-works#weights' }; var t = m[location.hash]; if (t) location.replace('/research/societal-structure-model' + t); })();
+  /* Old links to sections that moved. */
+  (function () { var m = { '#try': '/try', '#read': '/how-it-works', '#terms': '/v3#terms', '#factors': '/v3#factors', '#weights': '/v3#weights', '#data': '/v3' }; var t = m[location.hash]; if (t) location.replace('/research/societal-structure-model' + t); })();
 </script>
+<div class="mf">
 <section class="page-intro wrap sf-intro">
-    <p class="eyebrow">Research · Model</p>
-    <h1>The Societal Structure Model. <em>Who pays for order?</em></h1>
-    <p class="sf-claim">Economic voice sets how fast a society grows. Political voice sets how far it falls.</p>
-    <p class="sf-by">Lawrence Zhang · Economics Student Association, University of Arizona · November 2026, updated December 2026</p>
-    <p class="lede">A model of what social order costs and who pays for it, from the Economics Student Association at the University of Arizona. Its economic core is borrowed from standard growth economics; its parameters are partly fitted to growth since 1970, to about a thousand crises since 1972, and to how autocracies survive, and partly chosen by hand.</p>
-    <div class="hero">
-<div><div class="fig" id="fig" role="img" aria-label="Simulated output over time for four societies; a large mistake strikes at the midpoint; the two with narrow political voice collapse"><svg id="s"></svg></div>
-<p class="small">Model simulation, illustrative parameters. Each line is one society. A large mistake cuts productivity by 35% at the marked point. The shape is the claim, not the numbers.</p></div>
-<div><ul class="key" id="key"></ul>
-<p>Before the mistake, the two societies with wide economic voice pull ahead. After it, the two that can hear objections correct course. The two that cannot hear objections fall into a legitimacy spiral: the promise outruns what people receive, belief erodes, friction rises and order collapses.</p></div>
-</div>
-  </section>
+  <p class="eyebrow">Research · Model · v5.1</p>
+  <h1>The Societal Structure Model. <em>Society as a settlement</em></h1>
+  <p class="sf-claim">Open settlements renegotiate. Closed ones revolt or break, and the people they shut out lose faith first.</p>
+  <p class="sf-by">Lawrence Zhang · Economics Student Association, University of Arizona · December 2026 · <span class="rd-tag c">In progress</span></p>
+  <p class="lede">A society is a settlement among orders: family, community, market, state, army, faith, guild and academy, each grown from a human instinct. Each simulated year the settlement produces output, belief and new ideas, and those results reshape it. The model asks what happens when it no longer works for the people inside it.</p>
+  <div class="hero">
+    <div>
+      <div class="fig mf-fig"><svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="mf-fig-t">
+        <title id="mf-fig-t">Belief in the Soviet settlement, insiders and outsiders, 1913 to 2012, in the model. Outsiders lose faith decades before insiders, and the settlement breaks in 1918 and 1988.</title>
+        {[0, 0.25, 0.5, 0.75, 1].map((v) => <g><line class="mf-grid" x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} /><text class="mf-ax" x={L - 6} y={Y(v) + 4} text-anchor="end">{v.toFixed(v ? 2 : 0)}</text></g>)}
+        {ticks.map((t) => <text class="mf-ax" x={X(t - 1913)} y={H - 10} text-anchor="middle">{t}</text>)}
+        {breaks.map((b) => <g><line class="mf-brk" x1={X(b - 1913)} x2={X(b - 1913)} y1={T} y2={H - B} /><text class="mf-ax mf-brkt" x={X(b - 1913) + 4} y={T + 10}>breaks {b}</text></g>)}
+        <path class="mf-in" d={line(0)} />
+        <path class="mf-out" d={line(1)} />
+      </svg></div>
+      <p class="small">Model run of Russia and the USSR (v5.1). Only wars, the Bolshevik program and the oil price are put in by hand; the breaks come from the model. Belief runs from 0 to 1.</p>
+    </div>
+    <div>
+      <ul class="key"><li><span class="sw" style="background:var(--esa-green)"></span>Insiders: those with a say in the orders that decide</li><li><span class="sw" style="background:#B5482A"></span>Outsiders: those who live under those decisions without a say</li></ul>
+      <p>The excluded lose faith first. By 1987, the year before the break, outsiders' belief in the model is 0.21 while insiders' is still 0.56. The model is told only that outsiders react one and a half times as strongly; the gap of decades comes out of the run.</p>
+      <p>The settlement breaks instead of being overthrown because the army stays paid and loyal. In France, where war debt left the army unpaid, the same kind of pressure ends in revolution.</p>
+    </div>
+  </div>
+</section>
 
-<section class="sf-band tint"><div class="wrap">
-<h2>What the data says</h2>
-<div class="cols">
-<div><div class="stat" style="color:var(--car)">+0.8</div><p>points of growth a year for one standard deviation more <strong>economic voice</strong> (private credit and trade openness), 87 countries, 1996 to 2023, after starting income.</p></div>
-<div><div class="stat" style="color:var(--pru)">≈ 0</div><p>effect of <strong>political voice</strong> (free expression, electoral democracy) on average growth once economic voice is counted.</p></div>
-<div><div class="stat" style="color:var(--pru)">+3.6</div><p>points a year shallower worst five-year stretch for one standard deviation more <strong>political voice</strong>, 145 countries, 1970 to 2019. Year-to-year volatility is 2.2 points lower.</p></div>
-</div></div></section>
-
-<section class="sf-band"><div class="wrap sf-w860">
-<h2>The model in one minute</h2>
-<video src="/research/societal-structure-model/model.mp4" controls preload="metadata" playsinline></video>
-<p class="small">63 seconds, no sound. Four societies run through the final model, then the same large mistake hits all four: the two that can hear objections recover, the two that cannot collapse. Made from the final model, November 2026.</p>
+<section class="sf-band tint" id="findings"><div class="wrap sf-w1000">
+  <h2>What the latest model finds</h2>
+  <div class="rd-cards sf-c2 mf-find">
+    <div class="rd-card"><h4>Who runs what, and who is let in, drive output</h4><p>Which order runs each function, and how closed its gates are, matter far more than how heavy any one order is. Moving one function to an order that fits it badly costs up to 19 points of output; adding weight to one order moves it by at most 6.</p></div>
+    <div class="rd-card"><h4>Renegotiation is why open societies don't revolt</h4><p>The pressure that piles up in Old Regime France leaks out every year in the United States run. A society corrects itself by renegotiating its settlement.</p></div>
+    <div class="rd-card"><h4>Revolutions change who runs what, not who exists</h4><p>In every case the challengers take over functions they run better, then close their own gates again, as the Terror and Napoleon did after 1789.</p></div>
+    <div class="rd-card"><h4>The army decides between revolution and breakdown</h4><p>Pressure in the late USSR was higher than in France, but a paid army held it until the settlement broke instead.</p></div>
+    <div class="rd-card"><h4>Collapse breaks the settlement, not the people</h4><p>Designed layers fail first; people fall back on family, community, force and narrative, and a new settlement forms. Rome in the West breaks in 406 and justice falls to lords, welfare and learning to the church.</p></div>
+    <div class="rd-card"><h4>New ideas come from open borders between orders</h4><p>Meiji Japan's opening lifts growth from about 0.4% to about 2.4% a year in the model; without the Restoration it stays near 0.5%.</p></div>
+  </div>
 </div></section>
 
-<section class="sf-band tint"><div class="wrap sf-w1000">
-<h2>What the full model finds</h2>
-<p>Ten societies run through the final model. A system that forces saving can match or beat an open one on output. What it cannot match is what its people consume, how large a mistake it survives, and how much of their lives they govern themselves. How much a state taxes changes little by itself; what it does with the money changes a lot. Repression is what hollows out the repressing reformer, not running short of resources: it behaves the same when resources renew.</p>
-<table class="stack"><thead><tr><th>Society</th><th>Output</th><th>Consumption</th><th>Largest political mistake survived</th><th>Largest economic crisis survived</th><th>Sovereignty</th></tr></thead><tbody id="final"></tbody></table>
-<p class="small" style="margin-top:14px">Illustrative units after 120 periods. A floor is the largest shock, as a share of output, the society absorbs without order collapsing. Sovereignty (0 to 1) averages the share of saving people chose, genuine political voice, freedom from coercion, output not taken as rent, and freedom to leave. Consumption here is private: under higher taxes the rest comes back as schooling, roads and order. The orderings hold across every robustness check; the exact numbers do not.</p>
+<section class="sf-band" id="cases"><div class="wrap sf-w1000">
+  <h2>Six societies, left to run</h2>
+  <p>Each society starts from a judged mix of orders. Only outside pressures are scripted: wars, debt, harvests, plague, invasions and Perry's ships. Every renegotiation, revolution and collapse below comes from the model.</p>
+  <ul class="mf-legend" aria-label="Key">{['r', 'v', 'u', 'c'].map((k) => <li><i class={'mf-d mf-' + k}></i>{KIND[k]}</li>)}</ul>
+  <ol class="mf-tl">
+    {cases.map((c) => (
+      <li>
+        <div class="mf-tl-h"><strong>{c.name}</strong><span>{c.rel ? '200 simulated years' : yr(c.from) + ' to ' + yr(c.to)}</span></div>
+        <div class="mf-tl-bar">{c.ev.map(([y, k, n]) => <i class={'mf-d mf-' + k} style={`left:${(((y as number) - c.from) / (c.to - c.from)) * 100}%`} title={`${yr(y as number, c.rel)}: ${n}`}></i>)}</div>
+        <ul class="mf-tl-ev">{c.ev.filter(([, k]) => k !== 'u').map(([y, k, n]) => <li><b>{c.rel ? 'Year ' + y : yr(y as number)}</b> {n}{k !== 'o' && n.indexOf(KIND[k as string]) !== 0 ? <span class="mf-k"> · {KIND[k as string].toLowerCase()}</span> : null}</li>)}{c.ev.some(([, k]) => k === 'u') && <li>Four uprisings put down between 280 and 428</li>}</ul>
+        <p class="mf-tl-f"><span>History: {c.hist}.</span> <span class="mf-fit">{c.fit}</span></p>
+      </li>
+    ))}
+  </ol>
+  <p class="small">Consistency checks, not predictions: the revolution parameters were tuned on France, Japan and the USSR, and the starting mixes and event years are judgment. The model without revolutions (v5) does better on Rome: the West breaks in 406 (depth 0.82) and the functions fall back as they did, though the church ends up too weak and the army too strong.</p>
 </div></section>
 
-<section class="sf-band"><div class="wrap sf-w860">
-<h2>Plague, war and what we leave behind</h2>
-<p>The final model also counts people, wars and a resource base that is finite but not fixed. The same pathogen kills 40% of a society with no medicine, 20% with 1918 medicine and 4% with modern medicine; a 1918-sized toll costs about 4% of output in the first year, close to the 6% the typical country lost. What happens after a plague depends on voice. Where workers can be heard, scarce labour bargains rent down and incomes end higher, as in Western Europe after the Black Death. Where they cannot, lords tighten their grip and incomes end lower, as in the second serfdom east of the Elbe.</p>
-<p>A war destroys capital, infrastructure and people and diverts output while it lasts: output falls by nearly two-fifths and is still 7% below its peaceful path twenty years on. Belief rallies at first, then falls furthest where saving was forced.</p>
-<p>Extraction can be borrowed from the future. Pulling resources out fast makes the first generation about 14% richer and the generation a century later about 37% poorer than steady extraction would. Reinvesting resource rents in other capital and cleaning up pollution roughly halve that later loss; they do not erase it. Every cost assigned a zero is a cost exported, to the environment and to the unborn.</p>
-<h2 style="margin-top:32px">Between societies</h2>
-<p>Openness spreads ideas, capital and people. In data on 455 country-decades since 1970, doubling a country's trade share goes with 0.7 more points of growth a year, foreign investment speeds catch-up more the further behind a country is, and people move toward richer countries at about 0.15% of the population a year per log point of income gap. In the model, three societies that halve their openness lose a third to a half of their consumption and fight four times as many wars, because less trade means less to lose by fighting. A nationalist narrative, which grows where voice is narrow and results fall short, closes borders, raises arms spending and makes war likelier, and the nationalist society pays most of the cost itself.</p>
-<p>COVID-19 is the clearest test of a shared threat. The OECD countries that aimed to eliminate the virus (Australia, Iceland, Japan, New Zealand, South Korea) had about no excess deaths in 2020–21 against about 2,000 per million elsewhere, lost 4.6 points of GDP against 8.6, and spent fewer weeks under strict measures, as Oliu-Barton and colleagues reported in The Lancet. A model fitted to those outcomes says giving up output early to stamp a virus out costs less than half as much as living with it, and saves nearly every life. One society that does nothing pays the least in output, loses a hundred times more lives, and raises every cooperator's cost by half, since they must keep their borders closed longer.</p>
+<section class="sf-band tint" id="how"><div class="wrap sf-w1000">
+  <h2>How the model is built</h2>
+  <div class="rd-two">
+    <div>
+      <div class="mf-core">
+        <p><strong>Order</strong>: a natural, instinct-driven coordination between people, scaled up into a sustaining logic, with its own built-in decision-making and incentive system.</p>
+        <p><strong>Organization</strong>: a group of people applying the logic of one order, or a mixture of orders.</p>
+        <p><strong>Society</strong>: a stable settlement among organizations formed from different orders.</p>
+        <p class="mf-chain">instinct <span>&rarr;</span> order <span>&rarr;</span> organization <span>&rarr;</span> settlement <span>&rarr;</span> society</p>
+      </div>
+      <p class="small">Lawrence Zhang's definitions, December 2026.</p>
+    </div>
+    <div>
+      <p>Every year, each order produces through the functions it runs, insiders and outsiders judge the result, and power drifts toward orders that run functions well. The heaviest order slowly captures more, and gates creep closed as orders grow. That builds pressure, which a settlement handles in one of three ways:</p>
+      <div class="mf-paths">
+        <div><b>Renegotiation</b>Open incumbents give ground each year. Pressure leaks out.</div>
+        <div><b>Revolution</b>Pressure passes what the incumbents and their army can hold. Challengers take the functions they run better.</div>
+        <div><b>Collapse</b>Cohesion falls below 0.30. People fall back on their natural orders and rebuild.</div>
+      </div>
+      <p style="margin-top:14px"><a href="/research/societal-structure-model/how-it-works">How it works, step by step &rarr;</a></p>
+    </div>
+  </div>
 </div></section>
 
-<section class="sf-band tint"><div class="wrap sf-w960">
-<h2>History as a check</h2>
-<p>Of sixteen well-known cases, twelve fit the model, three fit in part, and one, China after 1978, contradicted the first version. The final model explains China's speed through catch-up from far behind the frontier and forced saving; with those included, its growth beyond prediction falls from about 4 points a year to under 2.</p>
-<table class="stack"><thead><tr><th>Case</th><th>Model reading</th><th>Fit</th></tr></thead><tbody id="hist"></tbody></table>
+<section class="sf-band" id="trust"><div class="wrap sf-w860">
+  <h2>How far to trust it</h2>
+  <p>This is unfinished work, shared on purpose. Every number in the order layer is a judgment: the weights, how well each order fits each function, the gates, the thresholds and the starting mixes. The historical runs were tuned on the same cases they are checked against, and the historical figures are from memory and not yet checked against sources. The model has no population, runs one society at a time, and gives orders no wealth of their own. Read the results as what follows from the framework's logic, not as measured effects.</p>
+</div></section>
+
+<section class="sf-band tint" id="history"><div class="wrap sf-w1000">
+  <h2>How the model got here</h2>
+  <ol class="mf-hist">
+    <li><b>v3 · November 2026</b><span>Society as one stack of layers, tested against cross-country data: economic voice sets how fast a society grows, political voice sets how far it falls. <a href="/research/societal-structure-model/v3">The first model</a></span></li>
+    <li><b>Framework · December 2026</b><span>Who lives inside the layers: eight orders, their instinct seeds, and the treaties between them. <a href="/research/societal-structure-model/society">Who is in the system</a></span></li>
+    <li><b>v4</b><span>The v3 engine, with its levers computed from the mix of orders. <a href="/research/societal-structure-model/how-it-works#v4">Details</a></span></li>
+    <li><b>v5 and v5.1</b><span>Rebuilt from the ground up as a settlement in motion, with collapse and rebuild, then renegotiation and revolution. This page.</span></li>
+  </ol>
 </div></section>
 
 <section class="sf-band"><div class="wrap sf-w1000">
-<h2>Latest findings: who is in the system <span class="rd-tag c">In progress</span></h2>
-<p>The findings above come from the model as it stood in November 2026 (v3), which treats society as one stack of layers. Since December 2026 the model is being rebuilt on a working framework of who lives inside those layers. Its definitions, in Lawrence's words: an <strong>order</strong> is a natural, instinct-driven coordination between people, scaled up into a sustaining logic with its own decision-making and incentives; an <strong>organization</strong> is a group applying the logic of one order or a mix; a <strong>society</strong> is a stable settlement among organizations formed from different orders. Eight orders are used: family, community, market, state, army (force), faith (narrative), guild and academy (inquiry).</p>
-<div class="rd-cards sf-c2">
-<div class="rd-card"><h4>Who runs what matters most</h4><p>In v4, moving one function to an order that fits it badly costs up to 19 points of output; adding weight to any one order moves output by at most 6. Closed gates cost the party-state, theocratic and medieval mixes 44 to 49 points.</p></div>
-<div class="rd-card"><h4>Collapse breaks the settlement, not the people</h4><p>In v5, Rome in the West breaks in 406 AD and its functions fall back to force, family and the church; the USSR breaks in 1991, less deeply, as shadow groups grow and the church returns.</p></div>
-<div class="rd-card"><h4>The rear rank breaks first</h4><p>Before 1991, the excluded lose faith in the Soviet settlement long before insiders do (0.17 against 0.54 in 1988). The model produces the gap without being told to.</p></div>
-<div class="rd-card"><h4>Open societies renegotiate; closed ones revolt</h4><p>In v5.1 the United States renegotiates for 200 years without a revolution. Old Regime France revolts with the right content but 17 years early, Japan after Perry 30 years late, and Stuart England never revolts at all.</p></div>
-</div>
-<p class="small" style="margin-top:14px">Every number in the order layer is a judgment, the historical runs were tuned on the same cases, and the historical figures are from memory, not yet checked against sources. These are consistency checks, not predictions.</p>
-<p><a href="/research/societal-structure-model/society">The orders, the treaties and the new model, in full &rarr;</a></p>
+  <h2>Go further</h2>
+  <div class="sf-next">
+    <a href="/research/societal-structure-model/society"><strong>Who is in the system &rarr;</strong><span>The eight orders, the treaties between them, captured functions and gates to power.</span></a>
+    <a href="/research/societal-structure-model/how-it-works"><strong>How it works &rarr;</strong><span>The yearly loop, the three paths, the step between (v4), and what is judgment.</span></a>
+    <a href="/research/societal-structure-model/v3"><strong>The first model (v3) &rarr;</strong><span>The data, the one-minute video, ten societies and sixteen historical cases.</span></a>
+    <a href="/research/societal-structure-model/try"><strong>Try v3 &rarr;</strong><span>Run a society in your browser, change how it is governed, and hit it with a shock.</span></a>
+  </div>
 </div></section>
-
-<section class="sf-band tint"><div class="wrap sf-w1000">
-<h2>Go further</h2>
-<div class="sf-next">
-<a href="/research/societal-structure-model/try"><strong>Try the model &rarr;</strong><span>Run a society in your browser, change how it is governed, and hit it with a shock.</span></a>
-<a href="/research/societal-structure-model/how-it-works"><strong>How it works &rarr;</strong><span>Key terms, why each factor is in the model, how strong each one is, the tests and the limits.</span></a>
-<a href="/research/societal-structure-model/society"><strong>Who is in the system &rarr;</strong><span>Society as a settlement between eight orders: the working framework behind the model.</span></a>
 </div>
-</div></section>
 </ModelShell>

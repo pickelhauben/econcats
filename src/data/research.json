@@ -51,16 +51,16 @@
     },
     {
       "id": "societal-structure-model",
-      "title": "The Societal Structure Model: Voice, Growth and Resilience",
+      "title": "The Societal Structure Model: Society as a Settlement",
       "author": "Lawrence Zhang",
-      "stage": "Ready to share",
+      "stage": "In progress",
       "lenses": [
         "Growth economics",
         "Political economy",
         "Economic history"
       ],
-      "question": "What does social order cost, and who pays for it?",
-      "claim": "Economic voice sets how fast a society grows. Political voice sets how far it falls after a large mistake.",
+      "question": "What happens when a society's settlement among its orders stops working for the people inside it?",
+      "claim": "Open settlements renegotiate. Closed ones revolt or break, and the people they shut out lose faith first. The first, data-tested version found that economic voice sets how fast a society grows and political voice sets how far it falls.",
       "link": "/research/societal-structure-model",
       "published": true
     },
