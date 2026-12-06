@@ -112,12 +112,14 @@ import ModelShell from '../../../components/model/ModelShell.astro';
 
 <section class="sf-band" id="judgment"><div class="wrap sf-w860">
   <h2>What is judgment, and the limits</h2>
-  <p>Everything in the order layer is judgment: seed strengths, designed reach, fragility, how well each order fits each function, settlement types, the starting mixes, and the year each historical event is placed. Unlike the first model, none of it is estimated from data yet.</p>
+  <p>Everything in the order layer is judgment: seed strengths, designed reach, fragility, how well each order fits each function, settlement types, the starting mixes, and the year each historical event is placed. Unlike the first model, none of it is estimated from data yet; only the command gate has been checked against data (V-Dem), which left the results unchanged.</p>
   <ul class="rd-kinds">
     <li><strong>Tuned on the test cases.</strong> The thresholds (collapse at 0.30, function fallback at 0.45, outsiders' 1.5 times reaction) and the revolution parameters were set while running the same historical cases they are checked against.</li>
     <li><strong>History is scripted.</strong> Wars, plagues and harvests are put in by hand. The model explains how a settlement responds to them, not why they happened.</li>
     <li><strong>No population.</strong> Output is a society-level index, so it compares with total GDP, not GDP per person.</li>
     <li><strong>One society at a time.</strong> Other societies enter only as a threat and as a frontier to catch up to. One channel per order between societies is the natural next step (v6).</li>
+    <li><strong>Weak on unseen cases.</strong> With every parameter frozen, it got 1 of 5 cases it had never seen. War debt tips societies over too early, closed rulers never bargain, and the excluded never organize as a challenger. <a href="/research/societal-structure-model#tested">The test</a></li>
+    <li><strong>The gate mixes two things.</strong> Who chooses the rulers, and who can join an order, should be separate gates.</li>
     <li><strong>Orders have no wealth of their own.</strong> Power follows functions, which underrates orders like the medieval church that held land.</li>
   </ul>
   <p>Still open: community's decision rule, and where guild ends and inquiry begins.</p>

@@ -17,15 +17,15 @@ const cases = [
   { name: 'Stuart England', from: 1600, to: 1800, ev: [[1646, 'r', 'Community gains a voice in meaning'], [1690, 'r', 'The market gains a share of new knowledge'], [1730, 'r', 'The market gains a share of health']], hist: 'Civil War 1642; Glorious Revolution 1688', fit: 'Misses both revolutions' },
   { name: 'Old Regime France', from: 1715, to: 1835, ev: [[1764, 'r', 'Force gains a share of new knowledge'], [1772, 'v', 'Revolution: the state takes welfare, pensions, schools and health from church and family; the market takes production']], hist: 'Revolution in 1789', fit: 'Content right, 17 years early' },
   { name: 'Tokugawa Japan after Perry', from: 1820, to: 1913, ev: [[1853, 'o', 'Perry arrives (scripted)'], [1882, 'r', 'Command gains a share of welfare'], [1898, 'v', 'Revolution: the state takes pensions, schools and health; the market takes production']], hist: 'Meiji Restoration, 1868', fit: 'Content right, 30 years late' },
-  { name: 'Russia and the USSR', from: 1913, to: 2012, ev: [[1918, 'c', 'Settlement breaks (depth 0.81)'], [1981, 'r', 'Inquiry gains a share of education'], [1988, 'c', 'Settlement breaks (depth 0.57); the army stays paid and loyal, so no revolution']], hist: '1917 revolution inside a collapse; breakdown in 1991', fit: 'Fair: breaks three years early' },
-  { name: 'Rome', from: -27, to: 622, ev: [[251, 'v', 'Revolution'], [280, 'u', 'Uprising put down'], [293, 'v', 'Revolution'], [338, 'v', 'Revolution'], [402, 'u', 'Uprising put down'], [415, 'u', 'Uprising put down'], [428, 'u', 'Uprising put down'], [440, 'c', 'Shallow break (depth 0.20)'], [473, 'v', 'Family, community and narrative take daily care']], hist: 'Crisis of the Third Century; the West falls 406 to 476', fit: 'Worse than v5 without revolutions, which broke in 406' },
+  { name: 'Russia and the USSR', from: 1913, to: 2012, ev: [[1918, 'c', 'Settlement breaks, deeply'], [1981, 'r', 'Inquiry gains a share of education'], [1988, 'c', 'Settlement breaks; the army stays paid and loyal, so no revolution']], hist: '1917 revolution inside a collapse; breakdown in 1991', fit: 'Fair: breaks three years early' },
+  { name: 'Rome', from: -27, to: 622, ev: [[251, 'v', 'Revolution'], [280, 'u', 'Uprising put down'], [293, 'v', 'Revolution'], [338, 'v', 'Revolution'], [402, 'u', 'Uprising put down'], [415, 'u', 'Uprising put down'], [428, 'u', 'Uprising put down'], [440, 'c', 'Shallow break'], [473, 'v', 'Family, community and narrative take daily care']], hist: 'Crisis of the Third Century; the West falls 406 to 476', fit: 'Worse than v5 without revolutions, which broke in 406' },
 ];
 const KIND: Record<string, string> = { r: 'Renegotiation', v: 'Revolution', u: 'Uprising', c: 'Collapse', o: 'Outside shock' };
 const yr = (y: number, rel = false) => (rel ? 'year ' + y : y < 0 ? -y + ' BC' : y < 1000 ? y + ' AD' : String(y));
 ---
 <ModelShell
   title="The Societal Structure Model: Society as Settlement"
-  description="Lawrence Zhang's model of society as a settlement among orders: open settlements renegotiate, closed ones revolt or break, and the people they shut out lose faith first. Latest version (v5.1), in progress."
+  description="Lawrence Zhang's model of society as a settlement among orders. Its one robust finding: the people a settlement shuts out lose faith years before its insiders. On five cases it never saw, it got one right. Latest version (v5.1), in progress."
   active="idea"
 >
 <script is:inline>
@@ -36,7 +36,7 @@ const yr = (y: number, rel = false) => (rel ? 'year ' + y : y < 0 ? -y + ' BC' :
 <section class="page-intro wrap sf-intro">
   <p class="eyebrow">Research · Model · v5.1</p>
   <h1>The Societal Structure Model. <em>Society as a settlement</em></h1>
-  <p class="sf-claim">Open settlements renegotiate. Closed ones revolt or break, and the people they shut out lose faith first.</p>
+  <p class="sf-claim">The people a settlement shuts out lose faith years before its insiders do. That gap is the one result that holds. The rest is weakly tested: on five cases the model never saw, it got one right.</p>
   <p class="sf-by">Lawrence Zhang · Economics Student Association, University of Arizona · December 2026 · <span class="rd-tag c">In progress</span></p>
   <p class="lede">A society is a settlement among eight orders, each grown from a human instinct: family, community, market, command, force, narrative, guild and inquiry. The state is not one of them but a composite of command, force and narrative. Each simulated year the settlement produces output, belief and new ideas, and those results reshape it. The model asks what happens when it no longer works for the people inside it.</p>
   <div class="hero">
@@ -53,7 +53,8 @@ const yr = (y: number, rel = false) => (rel ? 'year ' + y : y < 0 ? -y + ' BC' :
     </div>
     <div>
       <ul class="key"><li><span class="sw" style="background:var(--esa-green)"></span>Insiders: those with a say in the orders that decide</li><li><span class="sw" style="background:#B5482A"></span>Outsiders: those who live under those decisions without a say</li></ul>
-      <p>The excluded lose faith first. By 1987, the year before the break, outsiders' belief in the model is 0.21 while insiders' is still 0.56. The model is told only that outsiders react one and a half times as strongly; the gap of decades comes out of the run.</p>
+      <p>The excluded lose faith first. By 1987, the year before the break, outsiders' belief in the model is well under half of insiders'. The model is told that outsiders react more strongly; that the gap opens decades ahead is not scripted, and comes out of the run.</p>
+      <p>The same gap was wide before the real events in three cases the model never saw: Iran in 1979, Mexico in 1910 and Qing China in 1911. In Mexico it peaked twelve years early, so it signals strain, not timing.</p>
       <p>The settlement breaks instead of being overthrown because the army stays paid and loyal. In France, where war debt left the army unpaid, the same kind of pressure ends in revolution.</p>
     </div>
   </div>
@@ -61,14 +62,21 @@ const yr = (y: number, rel = false) => (rel ? 'year ' + y : y < 0 ? -y + ' BC' :
 
 <section class="sf-band tint" id="findings"><div class="wrap sf-w1000">
   <h2>What the latest model finds</h2>
-  <div class="rd-cards sf-c2 mf-find">
-    <div class="rd-card"><h4>Who runs what, and who is let in, drive output</h4><p>Which order runs each function, and how closed its gates are, matter far more than how heavy any one order is. Moving one function to an order that fits it badly costs up to 19 points of output; adding weight to one order moves it by at most 6.</p></div>
-    <div class="rd-card"><h4>Renegotiation is why open societies don't revolt</h4><p>The pressure that piles up in Old Regime France leaks out every year in the United States run. A society corrects itself by renegotiating its settlement.</p></div>
-    <div class="rd-card"><h4>Revolutions change who runs what, not who exists</h4><p>In every case the challengers take over functions they run better, then close their own gates again, as the Terror and Napoleon did after 1789.</p></div>
-    <div class="rd-card"><h4>The army decides between revolution and breakdown</h4><p>Pressure in the late USSR was higher than in France, but a paid army held it until the settlement broke instead.</p></div>
-    <div class="rd-card"><h4>Collapse breaks the settlement, not the people</h4><p>Designed layers fail first; people fall back on family, community, force and narrative, and a new settlement forms. Rome in the West breaks in 406 and justice falls to lords, welfare and learning to the church.</p></div>
-    <div class="rd-card"><h4>New ideas come from open borders between orders</h4><p>Meiji Japan's opening lifts growth from about 0.4% to about 2.4% a year in the model; without the Restoration it stays near 0.5%.</p></div>
-  </div>
+  <p>Each finding is marked <span class="rd-tag e">Emerged</span> when the model produced it without being told, or <span class="rd-tag b">Built in</span> when it follows from a rule written into the model. The last column says whether it survives when every judged value is moved by 20% at once.</p>
+  <table class="stack mf-ftab">
+    <thead><tr><th>Finding</th><th>Emerged or built in</th><th>Holds under &plusmn;20%</th></tr></thead>
+    <tbody>
+      <tr class="mf-lead"><td data-l="Finding"><strong>The excluded lose faith years before insiders, ahead of breakdowns</strong></td><td data-l="Source"><span class="rd-tag c">Partly built in</span> Outsiders are set to react more strongly. That the gap opens years ahead is not scripted.</td><td data-l="Holds">Always</td></tr>
+      <tr><td data-l="Finding">Opening up raises growth: Meiji Japan grows about 2 percent a year after 1868, against about half a percent without the Restoration</td><td data-l="Source"><span class="rd-tag e">Emerged</span> From new ideas at open borders and catching up; the opening itself is scripted.</td><td data-l="Holds">Always</td></tr>
+      <tr><td data-l="Finding">Open societies renegotiate instead of revolting (the United States)</td><td data-l="Source"><span class="rd-tag e">Emerged</span></td><td data-l="Holds">Always</td></tr>
+      <tr><td data-l="Finding">Collapse breaks the settlement, not the people, and goes deeper under outside pressure (Rome deeper than the USSR)</td><td data-l="Source"><span class="rd-tag b">Built in</span> The collapse rule. The relative depths emerged.</td><td data-l="Holds">Most of the time</td></tr>
+      <tr><td data-l="Finding">The USSR breaks around 1991</td><td data-l="Source"><span class="rd-tag e">Emerged</span> But tuned on this case.</td><td data-l="Holds">About a third of the time</td></tr>
+      <tr><td data-l="Finding">A revolution moves functions, not people: in France the state takes schools and welfare, the market takes production</td><td data-l="Source"><span class="rd-tag e">Emerged</span> On content. The timing is tuned and fragile.</td><td data-l="Holds">About a quarter of the time</td></tr>
+      <tr><td data-l="Finding">After a collapse, force takes justice and narrative takes welfare and schools</td><td data-l="Source"><span class="rd-tag b">Built in</span> The fallback rule names who may take what; fit decides the rest.</td><td data-l="Holds">About a fifth of the time</td></tr>
+      <tr><td data-l="Finding">Who runs what, and who is let in, matter more to output than how heavy any one order is</td><td data-l="Source"><span class="rd-tag e">Emerged</span> In v4, carried into v5.</td><td data-l="Holds">Not retested</td></tr>
+    </tbody>
+  </table>
+  <p class="small">The army decides between revolution and breakdown in the runs: pressure in the late USSR was higher than in France, but a paid army held it until the settlement broke instead. Like the timing of each revolution, that depends on judged values.</p>
 </div></section>
 
 <section class="sf-band" id="cases"><div class="wrap sf-w1000">
@@ -85,7 +93,7 @@ const yr = (y: number, rel = false) => (rel ? 'year ' + y : y < 0 ? -y + ' BC' :
       </li>
     ))}
   </ol>
-  <p class="small">Consistency checks, not predictions: the revolution parameters were tuned on France, Japan and the USSR, and the starting mixes and event years are judgment. The model without revolutions (v5) does better on Rome: the West breaks in 406 (depth 0.82) and the functions fall back as they did, though the church ends up too weak and the army too strong.</p>
+  <p class="small">Consistency checks, not predictions: the revolution parameters were tuned on France, Japan and the USSR, and the starting mixes and event years are judgment. The model without revolutions (v5) does better on Rome: the West breaks in 406, deeply, and the functions fall back as they did, though the church ends up too weak and the army too strong.</p>
 </div></section>
 
 <section class="sf-band tint" id="how"><div class="wrap sf-w1000">
@@ -105,16 +113,64 @@ const yr = (y: number, rel = false) => (rel ? 'year ' + y : y < 0 ? -y + ' BC' :
       <div class="mf-paths">
         <div><b>Renegotiation</b>Open incumbents give ground each year. Pressure leaks out.</div>
         <div><b>Revolution</b>Pressure passes what the incumbents and their army can hold. Challengers take the functions they run better.</div>
-        <div><b>Collapse</b>Cohesion falls below 0.30. People fall back on their natural orders and rebuild.</div>
+        <div><b>Collapse</b>Cohesion falls below a set floor. People fall back on their natural orders and rebuild.</div>
       </div>
       <p style="margin-top:14px"><a href="/research/societal-structure-model/how-it-works">How it works, step by step &rarr;</a></p>
     </div>
   </div>
 </div></section>
 
+<section class="sf-band" id="tested"><div class="wrap sf-w1000">
+  <h2>Tested on cases it never saw: 1 of 5</h2>
+  <p>Lawrence set a harder test. Every parameter was frozen first (6 December 2026, 23:41 UTC), the predictions and the rules for a hit were written down, and then the model ran five cases it had never seen. Only outside pressures and the rulers' own earlier policies were put in by hand; the tested event never was. It predicted 3 of 5 and got 1.</p>
+  <table class="stack mf-oos">
+    <thead><tr><th>Case</th><th>Hit if</th><th>Predicted</th><th>What the model did</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Case"><strong>Qing China</strong>, from 1880</td><td data-l="Hit if">Revolution or breakdown, 1905 to 1915</td><td data-l="Predicted">Hit</td><td data-l="Model">Revolution in 1901, the year of the Boxer indemnity</td><td data-l="Result"><span class="rd-tag c">Miss</span> Ten years early</td></tr>
+      <tr><td data-l="Case"><strong>Porfirian Mexico</strong>, from 1876</td><td data-l="Hit if">Revolution or breakdown, 1905 to 1915</td><td data-l="Predicted">Miss</td><td data-l="Model">One renegotiation in 1906; no revolution</td><td data-l="Result"><span class="rd-tag c">Miss</span> As predicted</td></tr>
+      <tr><td data-l="Case"><strong>Pahlavi Iran</strong>, from 1953</td><td data-l="Hit if">Revolution or breakdown, 1975 to 1983</td><td data-l="Predicted">Miss</td><td data-l="Model">Breakdown in 1977</td><td data-l="Result"><span class="rd-tag e">Hit</span> On timing, but a breakdown, and the clergy don't take power</td></tr>
+      <tr><td data-l="Case"><strong>Communist Poland</strong>, from 1956</td><td data-l="Hit if">Renegotiation or revolution, 1980 to 1992, and no breakdown</td><td data-l="Predicted">Hit</td><td data-l="Model">Breakdowns in 1972 and 1993; nothing negotiated in the 1980s</td><td data-l="Result"><span class="rd-tag c">Miss</span></td></tr>
+      <tr><td data-l="Case"><strong>Britain</strong>, from 1780</td><td data-l="Hit if">Renegotiation 1815 to 1835 (the Reform Act), no revolution or breakdown</td><td data-l="Predicted">Hit</td><td data-l="Model">Revolution in 1807, during the French wars</td><td data-l="Result"><span class="rd-tag c">Miss</span> Britain never had one</td></tr>
+    </tbody>
+  </table>
+  <div class="rd-cards sf-c2 mf-find">
+    <div class="rd-card"><h4>War debt tips it over too early</h4><p>Qing China and Britain both break when war debt peaks, years before the real event. Britain's debt was larger than France's but trusted and serviced; the model has no idea of credit standing.</p></div>
+    <div class="rd-card"><h4>It can't produce a negotiated transition</h4><p>Poland needed rulers who bargained with a strong, organized challenger (Solidarity and the church). In the model, closed rulers give almost nothing, so pressure ends in a breakdown.</p></div>
+    <div class="rd-card"><h4>Mass rural revolution is missing</h4><p>Mexico's revolution came from dispossessed villages. In the model, the excluded only lose faith; they never organize as a challenger.</p></div>
+    <div class="rd-card"><h4>The insider and outsider gap held</h4><p>It was wide before every real event: widest in Iran in 1976, Mexico in 1898 and Qing China in 1900. It shows strain building, not when it breaks.</p></div>
+  </div>
+  <p>On this evidence, the model describes what changes in a revolution (which functions move to whom) better than when one happens.</p>
+
+  <h3>One variable anchored in data</h3>
+  <p>The judged "gate" of the command order, how closed it is, was replaced each year by V-Dem's electoral democracy index (via Our World in Data). The score stayed at 1 of 5, because the judged gates were already close to the data for these cases. The test exposed a flaw instead: for Meiji Japan the judged gate opened in 1868 but V-Dem's did not, because the Restoration opened careers and schools, not elections. The model's gate mixes two things that should be split: who chooses the rulers, and who can join an order.</p>
+
+  <h3>Every judged value moved by 20%</h3>
+  <p>72 judged values were moved 20% each way, one at a time and then all at once at random.</p>
+  <table class="stack mf-sens">
+    <thead><tr><th>Finding</th><th>Holds, one at a time</th><th>Holds, all at once</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Finding">USSR: outsiders lose faith well before insiders</td><td data-l="One at a time">100%</td><td data-l="All at once">100%</td></tr>
+      <tr><td data-l="Finding">Meiji's opening adds at least a point of growth</td><td data-l="One at a time">100%</td><td data-l="All at once">100%</td></tr>
+      <tr><td data-l="Finding">United States: no revolution or breakdown in 200 years</td><td data-l="One at a time">100%</td><td data-l="All at once">100%</td></tr>
+      <tr><td data-l="Finding">Rome breaks between 380 and 480, deeper than the USSR</td><td data-l="One at a time">99%</td><td data-l="All at once">74%</td></tr>
+      <tr><td data-l="Finding">USSR breaks between 1985 and 1995</td><td data-l="One at a time">88%</td><td data-l="All at once">36%</td></tr>
+      <tr><td data-l="Finding">France revolts between 1760 and 1800</td><td data-l="One at a time">97%</td><td data-l="All at once">25%</td></tr>
+      <tr><td data-l="Finding">After Rome breaks, force runs justice and narrative runs welfare</td><td data-l="One at a time">93%</td><td data-l="All at once">19%</td></tr>
+    </tbody>
+  </table>
+  <p class="small">The timing of particular breaks and revolutions depends on the judged values; the gap between insiders and outsiders does not. France's revolution hangs on the tax settings: every 20% change to tax capacity removes it.</p>
+</div></section>
+
+<section class="sf-band tint" id="related"><div class="wrap sf-w860">
+  <h2>Related work</h2>
+  <p>Three bodies of work cover parts of this ground. Theda Skocpol (<em>States and Social Revolutions</em>, 1979) explains revolutions by states breaking under international pressure where farming structures let peasants revolt. Jack Goldstone (<em>Revolution and Rebellion in the Early Modern World</em>, 1991) traces them to population growth that strains state finances, sets elites against each other and makes the masses easier to mobilize. Douglass North, John Wallis and Barry Weingast (<em>Violence and Social Orders</em>, 2009) describe limited-access orders, where the elites who control violence share rents, and the narrow path to open access.</p>
+  <p>This model shares their fiscal strain, international pressure and closed access with rents. It adds two things they don't model: the timing gap between insiders' and outsiders' belief, which is its most robust result, and a specific order in which functions fall back after a collapse, which is partly built in and fragile, so it is a proposal to test rather than a result.</p>
+  <p class="small">Summaries of these books are from memory and have not yet been checked against the texts.</p>
+</div></section>
+
 <section class="sf-band" id="trust"><div class="wrap sf-w860">
   <h2>How far to trust it</h2>
-  <p>This is unfinished work, shared on purpose. Every number in the order layer is a judgment: the weights, how well each order fits each function, the gates, the thresholds and the starting mixes. The historical runs were tuned on the same cases they are checked against, and the historical figures are from memory and not yet checked against sources. The model has no population, runs one society at a time, and gives orders no wealth of their own. Read the results as what follows from the framework's logic, not as measured effects.</p>
+  <p>This is unfinished work, shared on purpose, and it is weakly validated: 1 of 5 on unseen cases, with only the insider and outsider gap robust. Every number in the order layer is a judgment: the weights, how well each order fits each function, the gates, the thresholds and the starting mixes. The six runs above were tuned on the same cases they are checked against, and the historical figures are from memory and not yet checked against sources. The model has no population, runs one society at a time, and gives orders no wealth of their own. Read the results as what follows from the framework's logic, not as measured effects.</p>
 </div></section>
 
 <section class="sf-band tint" id="history"><div class="wrap sf-w1000">
@@ -137,4 +193,12 @@ const yr = (y: number, rel = false) => (rel ? 'year ' + y : y < 0 ? -y + ' BC' :
   </div>
 </div></section>
 </div>
+<style>
+  .mf .mf-ftab, .mf .mf-oos, .mf .mf-sens { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 15px; }
+  .mf .mf-ftab th, .mf .mf-oos th, .mf .mf-sens th { text-align: left; font-size: 13px; color: var(--muted); font-weight: 600; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--rule); }
+  @media (min-width: 601px) { .mf .mf-ftab td, .mf .mf-oos td, .mf .mf-sens td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; } }
+  .mf .mf-ftab .rd-tag, .mf .mf-oos .rd-tag { margin-right: 4px; }
+  .mf .mf-lead td { background: rgba(141,196,160,.18); }
+  .mf h3 { margin-top: 32px; }
+</style>
 </ModelShell>
