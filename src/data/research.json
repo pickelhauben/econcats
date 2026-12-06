@@ -45,7 +45,7 @@
         "Game design"
       ],
       "question": "Can a game simulate and map one person's decision-making and preferences, and where does that stop working?",
-      "claim": "Revealed preference theory in practice, through a live browser game that reads nine leadership tendencies from costly in-game choices. Scripted players separate cleanly; whether real people do, and where context, play and stakes get in the way, is the open question.",
+      "claim": "Revealed preference theory in practice, through a live browser game, now on two worlds, that reads nine leadership tendencies from costly in-game choices. Scripted players separate cleanly; whether real people do, and where context, play and stakes get in the way, is the open question. Opt-in data collection is planned, pending human-subjects review.",
       "link": "/research/light-the-far-side",
       "published": true
     },
