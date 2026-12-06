@@ -1,0 +1,362 @@
+---
+import ModelShell from '../../../components/model/ModelShell.astro';
+---
+<ModelShell
+  title="Society as Settlement: Who Is in the System"
+  description="The Blut und Wille framework behind the Societal Structure Model: society as the settlement among eight orders, the inverted pyramid of five layers, the treaties between orders, gates to power, and alignment without fusion. By Lawrence Zhang."
+  active="society"
+>
+<div class="ss">
+<section class="page-intro wrap sf-intro sf-sub">
+  <p class="eyebrow">The Societal Structure Model · Working framework</p>
+  <h1>Society as settlement. <em>Who is in the system?</em></h1>
+  <p class="sf-claim">Society is the coordination among eight rival orders, each built around its own center. It holds when those centers pull one way without fusing.</p>
+  <p class="lede">The model treats society as a vertical stack of layers. This framework adds who lives inside those layers: family, community, market, state, army, faith, guild and academy. Each order grows from a human instinct, coordinates and communicates in its own way, and where orders meet they settle treaties that institutions hold in place. Since December 2026 a new version of the model, v5, is built directly on this framework, and its results are at the end of this page.</p>
+  <p class="sf-by">Lawrence Zhang · Blut und Wille working framework · December 2026 · <span class="ss-flag">In progress</span></p>
+  <p class="small">This is unfinished work, shared on purpose. Historical examples and figures were written from memory and not checked against sources; claims marked <span class="ss-flag">contested</span> are debated among historians. Every weight, strength and threshold in the order models is a judgment, and the historical runs were tuned on the same cases they are checked against.</p>
+</section>
+
+<section class="sf-band tint" id="pyramid"><div class="wrap sf-w1000">
+  <h2>The model: an inverted pyramid of five layers</h2>
+  <p>Society is built from the bottom up and widens as it rises. Individuals form organizations, organizations belong to orders and their institutions, the orders settle into one society, and societies combine into larger entities. Each layer has its own mechanisms (how it coordinates and how it communicates) and its own functions (what it does that the layers below cannot).</p>
+  <div class="ss-pyr">
+    <div id="ss-pyr" role="group" aria-label="Layers of society, widest at the top"></div>
+    <p class="ss-phint" id="ss-phint">Select a layer to see its mechanisms, functions, and how it holds or fails.</p>
+    <div class="ss-pdet" id="ss-pdet" hidden aria-live="polite"></div>
+  </div>
+  <div class="ss-flows">
+    <div><b>Upward</b>Surplus (taxes, dues, profit), ideas and voice rise from individuals to the top.</div>
+    <div><b>Downward</b>Rules, stories and protection descend from the top to individuals.</div>
+    <div><b>Outward</b>Costs a layer cannot pay are pushed outside: to outsiders, the excluded, nature and the future.</div>
+    <div><b>Power narrows as it widens</b>Each step up covers more people but is decided by fewer of them. That is where the gates sit.</div>
+  </div>
+</div></section>
+
+
+<section class="sf-band" id="definitions"><div class="wrap sf-w1000">
+  <h2>Definitions</h2>
+  <div class="ss-core">
+    <p><strong>Order</strong>: a natural, instinct-driven coordination between people, scaled up into a sustaining logic, with its own built-in decision-making and incentive system.</p>
+    <p><strong>Organization</strong>: a group of people applying the logic of one order, or a mixture of orders.</p>
+    <p><strong>Society</strong>: a stable state of compromise, or settlement, among organizations formed from different orders.</p>
+    <p class="ss-chain">instinct <span>&rarr;</span> order <span>&rarr;</span> organization <span>&rarr;</span> settlement <span>&rarr;</span> society <span>&rarr;</span> multi-society entity</p>
+  </div>
+  <p>You never see an order directly; you see organizations. A hospital, a parish or a firm has a building, a budget and members, and the order is the logic it runs on. Tell which order an organization belongs to by asking what it rewards, how it decides, and how it justifies itself. Most answer with more than one: a hospital runs on guild (doctors license doctors), exchange (billing) and the state (public rules).</p>
+  <p>As a working check, an order passes five tests: its own center, its own decision rule, its own currency of reward, its own claim to legitimacy, and a way to reproduce itself. Anything that fails is an institution, a mechanism, an organization or a mix.</p>
+
+  <details class="ss-more">
+    <summary>Every term, with what it is not</summary>
+    <div class="sf-scroll"><table class="stack"><thead><tr><th>Term</th><th>Definition</th><th>What it is not</th><th>Example</th></tr></thead><tbody>
+      <tr><td>Center</td><td>What an order organizes around and tries to maximize or protect</td><td>Its method: two orders can both use command for different ends</td><td>Exchange value, territory, the mission, the sacred, the commons, blood, craft, truth</td></tr>
+      <tr><td>Institution</td><td>Lasting machinery an order builds to run its rule, or two orders build to hold a settlement</td><td>An order: it has no center of its own</td><td>Law and courts; the stock exchange; a concordat</td></tr>
+      <tr><td>Coordination mechanism</td><td>How an order decides and allocates</td><td>Owned by one order: any order can borrow it</td><td>Price, command, vote, kin duty, peer judgment</td></tr>
+      <tr><td>Communication mechanism</td><td>How an order tells members and outsiders why it deserves to decide</td><td>An order: media, art and platforms are channels and arenas</td><td>Advertising, proclamation, ritual, gossip, journals</td></tr>
+      <tr><td>Function</td><td>A task every society needs done, which some order must own</td><td>Fixed: functions move between orders, and that is how settlements change</td><td>Protection, justice, production, credit, education, care, meaning</td></tr>
+      <tr><td>Gate</td><td>The rule that decides who gets a say inside an order</td><td>Membership: many belong to the market, few decide in it</td><td>Capital, citizenship, rank, ordination, license, credential</td></tr>
+      <tr><td>Settlement</td><td>The terms two orders keep at their shared border, held by an institution</td><td>Peace: it can be subordination or capture</td><td>Church and state separation; collective bargaining</td></tr>
+      <tr><td>Composite order</td><td>An order that has captured functions far from its center and runs them as one bundle</td><td>A new order: it can be unbundled</td><td>The medieval church; a party-state</td></tr>
+      <tr><td>Shadow organization</td><td>A group that forms around a need the recognized orders ignore or forbid, and takes over the function once strong</td><td>An order: it borrows other orders' centers (money, kin, force)</td><td>The Sicilian Mafia; cartels; black markets under rationing</td></tr>
+      <tr><td>Ideology</td><td>A preferred weighting of the orders, and a claim about who should own which functions</td><td>An order: it is a program for the settlement</td><td>Liberalism weights the market; socialism the state and guild</td></tr>
+      <tr><td>Alignment</td><td>The orders' centers pulling the same way while staying distinct</td><td>Fusion</td><td>A job that supports the family; a law the faithful accept</td></tr>
+    </tbody></table></div>
+    <p class="small">Borderline rulings: law is an institution; media and art are mechanisms; organized crime is a shadow organization; platforms are not yet an order; a nation is a multi-society entity, not an order. Still open: whether the army is an order or the state's instrument, whether community has a real decision rule, where guild ends and academy begins, and whether art has a center of its own.</p>
+  </details>
+
+  <h3 class="rd-h3">A second axis: scale</h3>
+  <p>Orders run side by side inside one society. Scale is a separate axis: settlements stack from band to village, region, nation and empire, and each step up needs a story wide enough to cover the settlements beneath it. A nation is a multi-society entity, and nationalism is narrative working at that scale, borrowing family language (fatherland, brothers). It holds where the settlements beneath it are close enough for one story to fit, and cracks where they are not, as with Catalonia in Spain and Quebec in Canada.</p>
+  <details class="ss-more">
+    <summary>Scale, and how societies deal with each other order by order</summary>
+    <div class="rd-two">
+      <div class="sf-scroll"><table><thead><tr><th>Scale</th><th>Size</th><th>What holds it</th></tr></thead><tbody>
+        <tr><td>Band</td><td>Dozens</td><td>Kin and reputation</td></tr>
+        <tr><td>Village</td><td>Hundreds</td><td>Community norms, a local cult, elders</td></tr>
+        <tr><td>Region</td><td>Thousands to millions</td><td>Lords or local government, markets, a dialect</td></tr>
+        <tr><td>Nation</td><td>Millions</td><td>A state, one national story</td></tr>
+        <tr><td>Empire or union</td><td>Tens to hundreds of millions</td><td>Force or treaty, a universal creed, trade</td></tr>
+      </tbody></table></div>
+      <div>
+        <p>International organizations see only one channel: the UN and most treaties deal with states. Much of what passes between societies goes order to order and skips the state: trade and multinational firms, alliances, churches and movements across borders, diasporas and remittances, professional bodies, and shared research such as CERN.</p>
+        <p>Empires often let each society keep its own mix in return for tribute and peace. The Ottoman millet system let religious communities run their own family law, schools and courts.</p>
+      </div>
+    </div>
+  </details>
+</div></section>
+
+<section class="sf-band tint" id="orders"><div class="wrap sf-w1000">
+  <h2>Eight orders, each grown from an instinct</h2>
+  <p>Each order has a natural seed, an instinct found in every known human group, and a designed form built on top to reach more people. Family is the most natural; inquiry and the state are mostly designed. The state is best read as a composite of three seeds, command, force and narrative, which became an order of its own once law and taxes gave it a new rule and currency. Three renames are proposed for discussion: <strong>Force</strong> for Army, <strong>Narrative</strong> for Faith, and <strong>Inquiry</strong> for Academy.</p>
+  <p>An order is not only a method such as price, command or ritual. It forms around a <strong>center</strong>: the one thing it treats as most worth serving. The center decides who belongs, what counts as success, what members give up, and what the order will fight to protect. Methods can be borrowed (churches run budgets, firms run hierarchies); the center cannot be swapped without the order becoming something else.</p>
+  <div class="ss-orders" id="ss-orders" role="group" aria-label="The eight orders"></div>
+  <p class="small">Select an order for its instinct, its center, how it coordinates and communicates, its gate to power, and what its settlements cost.</p>
+  <div class="ss-pdet ss-odet" id="ss-odet" hidden aria-live="polite"></div>
+
+  <div class="rd-two" style="margin-top:36px">
+    <div>
+      <h3 class="rd-h3" style="margin-top:0">Three pieces, kept apart</h3>
+      <ul class="rd-kinds">
+        <li><strong>Order.</strong> A group of people organized around a center: exchange value, territory, the mission, the sacred, the commons, blood, craft, truth.</li>
+        <li><strong>Coordination mechanism.</strong> How it decides and allocates: price, command, vote, norm, kin obligation, bargaining, peer judgment.</li>
+        <li><strong>Communication mechanism.</strong> How it speaks and claims the right to decide: advertising, law, parades, ritual, gossip, family stories, certificates, journals. Each medium favors certain kinds of power (Innis 1951).</li>
+      </ul>
+      <p>An order can borrow either kind of mechanism from another; it cannot swap its center. Media is therefore not a ninth order. It is these channels, extended and amplified into a shared arena (Habermas's public sphere, 1962). Platforms are the newest bundle: they own the arena, sell attention and judge what is true, so they act as a market, a channel and a partial academy at once.</p>
+    </div>
+    <div>
+      <h3 class="rd-h3" style="margin-top:0">Why the center is the key variable</h3>
+      <ul class="rd-kinds">
+        <li><strong>Conflicts are about centers.</strong> When market meets family, the fight is whether a person's time belongs to exchange value or to kin. Most treaties decide which center a person, a resource or a function belongs to.</li>
+        <li><strong>Orders sharing a sector fight hardest.</strong> Faith and academy both claim to explain the world and certify what is true; state and army share force; market and guild share livelihoods.</li>
+        <li><strong>Each person is pulled by several centers.</strong> How a person weights them is their identity; how a society weights them is its mix. An ideology is a proposed weighting.</li>
+        <li><strong>Family is the first order.</strong> The others recruit strangers by borrowing its language: fatherland, brothers in arms, the guild's brotherhood. When larger orders fail, loyalty falls back to kin.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="sf-band" id="treaties"><div class="wrap sf-w1000">
+  <h2>Where orders meet: 36 settlements</h2>
+  <p>Every pair of orders has reached some settlement: 28 borders between different orders, and 8 ways an order deals with its own kind. Each settlement takes one of four forms.</p>
+  <ul class="ss-tkey">
+    <li class="t-sep"><i></i><span><strong>Separation</strong>: each keeps a domain, with a wall between.</span></li>
+    <li class="t-sub"><i></i><span><strong>Subordination</strong>: one accepts the other's final authority, for pay or honor.</span></li>
+    <li class="t-bar"><i></i><span><strong>Bargaining</strong>: a standing negotiation, renewed again and again.</span></li>
+    <li class="t-abs"><i></i><span><strong>Capture</strong>: one takes over the other's functions, or they fuse.</span></li>
+  </ul>
+  <div class="sf-scroll ss-scroll"><div class="ss-grid" id="ss-grid" role="group" aria-label="Treaty table: select a cell"></div></div>
+  <div class="ss-tdet" id="ss-tdet" aria-live="polite"></div>
+</div></section>
+
+<section class="sf-band tint" id="captured"><div class="wrap sf-w1000">
+  <h2>Functions are captured, not lost</h2>
+  <p>Orders are seldom destroyed. A society that pushes an order aside takes away its power, but usually keeps its functions under a new owner. The church's charity, schools and hospitals became the welfare state, public schools and public hospitals; its ritual partly became civil religion (Bellah 1967). Guild apprenticeships became vocational schools and licensing. The clan's role as insurer became pensions. Even full suppression rarely lasts: a second economy ran through the whole Soviet period, and the Orthodox Church revived after 1991.</p>
+  <p>So societies change their weights rather than switch from one form to another, and the treaties record what each order gave up. Real societies are mixtures; pure market or pure theocratic societies exist only as reference points, the way Weber used ideal types. No one can compute the best mix: there are too many orders, domains and conditions. The mix is found by trial, imitation and the failure of what does not work (Hayek 1988).</p>
+
+  <p><strong>Shadow organizations fill the gaps.</strong> Wherever the orders leave a need unmet or shut people out, someone organizes to fill it: the Mafia in Sicily, cartels, black markets under rationing. If the gap persists, that group takes over the function, and the next settlement has to absorb it, suppress it or license it.</p>
+  <details class="ss-more">
+    <summary>Follow one function across eight centuries</summary>
+    <p class="small">A broad sketch of Western Europe and its offshoots; dates are examples, and other regions took different paths.</p>
+    <div class="sf-scroll"><table class="stack"><thead><tr><th>Function</th><th>c. 1200</th><th>c. 1700</th><th>c. 1900</th><th>Today, rich democracies</th></tr></thead><tbody>
+      <tr><td>Protection</td><td>Lords and retinues, town militias</td><td>Mercenaries giving way to standing royal armies</td><td>Conscript national army, professional police</td><td>Professional army and police; private security</td></tr>
+      <tr><td>Justice</td><td>Lords' courts, church courts, village custom</td><td>Royal courts; church courts keep marriage and morals</td><td>State courts</td><td>State courts, plus private arbitration</td></tr>
+      <tr><td>Poor relief</td><td>Family, church alms, monasteries, guild funds</td><td>Parish relief (English Poor Law 1601), family</td><td>Charity, mutual societies, unions; first social insurance (Germany 1883)</td><td>Welfare state, with the family still giving most care</td></tr>
+      <tr><td>Old age</td><td>Family, guild</td><td>Family</td><td>Mutual societies; first state pensions (Germany 1889)</td><td>State and private pensions</td></tr>
+      <tr><td>Education</td><td>Family, church schools, apprenticeship</td><td>Church and family; universities</td><td>Compulsory state schooling (Prussia 1763, England 1880)</td><td>State schools and universities; credentials sold in markets</td></tr>
+      <tr><td>Marriage law</td><td>Church</td><td>Church, with growing state control</td><td>State civil marriage (France 1792)</td><td>State</td></tr>
+      <tr><td>Production</td><td>Household, manor, guild</td><td>Household, merchants, weakening guilds</td><td>Firms and factories</td><td>Firms</td></tr>
+      <tr><td>New knowledge</td><td>Monasteries, church-founded universities</td><td>Universities, learned academies (Royal Society 1660)</td><td>Universities, first industrial labs</td><td>Universities, corporate R&amp;D, state grants</td></tr>
+      <tr><td>Meaning</td><td>Church</td><td>Church and crown</td><td>Nation, class and party ideologies</td><td>Nation and constitution; faith for part of the population</td></tr>
+    </tbody></table></div>
+    <p class="small">The family and the church held most functions in 1200. The state and the market captured most of them by 2000, but the family never gave up daily care, and the church kept meaning for many people.</p>
+  </details>
+
+  <details class="ss-more">
+    <summary>Composite orders: the medieval church was a bundle</summary>
+    <p>Some of the strongest institutions in history were bundles of several orders held together by one center. Around the sacred, the Latin Church c. 1200 held teaching, community, much of the law, welfare, land <span class="ss-flag">share uncertain</span>, a state (the Papal States) and soldiers (the military orders). Each function backed the others.</p>
+    <ul class="rd-kinds">
+      <li><strong>Unbundling is how a composite order declines.</strong> The church lost truth to the academy; teaching, law and welfare to the state; land to the market; force to the army. It kept the sector nobody else filled as well: community gathered around meaning (Putnam and Campbell 2010).</li>
+      <li><strong>Bundling is how an order becomes dominant.</strong> The modern state absorbed the army, schooling, welfare and much of the law. A party-state that also owns ideology is the fullest modern bundle.</li>
+      <li><strong>The test.</strong> List which sectors an institution holds, and you know both its strength and where it can be cut apart.</li>
+    </ul>
+  </details>
+</div></section>
+
+<section class="sf-band" id="gates"><div class="wrap sf-w1000">
+  <h2>Gates to power, and who is shut out</h2>
+  <p>Membership is not power. Most orders let many people in but keep decisions for a few, and the more powerful the order, the tighter the gate. Marginalization here means living under an order's choices without any say in them. Michels called the tendency the iron law of oligarchy (1911); Tilly called the result opportunity hoarding (1998). Each order's gate is in its panel above.</p>
+  <div class="rd-two">
+    <ul class="rd-kinds">
+      <li><strong>Gates stack.</strong> Someone shut out of one order can often get voice through another: a poor worker through a union, a non-citizen through a church. Marginalization is being shut out of most gates at once.</li>
+      <li><strong>Insiders trade access.</strong> Money buys political access, office opens boards, credentials open professions. The insiders of different orders form one elite: a limited access order (North, Wallis and Weingast 2009).</li>
+      <li><strong>Interests close in over time.</strong> Stable societies collect narrow groups that capture decisions until a shock breaks them up (Olson 1982).</li>
+    </ul>
+    <ul class="rd-kinds">
+      <li><strong>The marginalized are the rear rank.</strong> Those shut out of decisions see least of the settlement working for them, so their belief fails first, as the rear rank breaks before the front.</li>
+      <li><strong>The rear-rank rule.</strong> Collapse starts with the groups that see the least of the settlement's benefits, not with those who lose most. To test on revolutions and army mutinies (Russia and France, 1917).</li>
+      <li><strong>A test of every treaty.</strong> A settlement can widen access (unions gaining a seat, the vote extended) or seal it (money buying office). Widening should raise cohesion; sealing should raise output for insiders while belief drains away at the edges.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sf-band tint" id="alignment"><div class="wrap sf-w1000">
+  <h2>The goal: alignment without fusion</h2>
+  <p class="sf-lede">Alignment is the orders' centers pointing the same way, so that serving one also serves the others: a job that supports the family, a law the faithful can accept, research the market can use. Fusion is one bundle swallowing every center. A totalitarian state looks perfectly aligned, but nothing is left to check it, which matches the model's result that the best level of belief is below total.</p>
+  <div class="rd-two">
+    <div>
+      <h3 class="rd-h3" style="margin-top:0">Working definitions</h3>
+      <ol class="rd-tasks">
+        <li><strong>Building blocks.</strong> The units of society are orders, not individuals and not single organizations. A lone firm or parish is a piece of an order.</li>
+        <li><strong>Society</strong> is the standing settlement among orders that share people and territory. Some coordinating force always arises, but it is not automatic: it has to be built into institutions (constitutions, concordats, labor law, courts, markets with rules).</li>
+        <li><strong>Cohesion</strong> is the share of people who expect the settlement to keep working for them: a prediction, like a soldier's about the battle.</li>
+        <li><strong>Integrity</strong> is how well an order's rule fits what it governs. Command where knowledge is scattered (Soviet planning) or contracts where loyalty is needed (mercenaries) breaks it.</li>
+        <li><strong>Crisis</strong> is one order breaking a treaty and extending its rule across a border: money buying office, the army taking the state, the state dissolving the family or the commons.</li>
+      </ol>
+    </div>
+    <div>
+      <h3 class="rd-h3" style="margin-top:0">Hypotheses to test</h3>
+      <ul class="rd-kinds">
+        <li><strong>Rear rank.</strong> Belief collapses first where visibility of the settlement is lowest, not where loss is largest.</li>
+        <li><strong>Overreach.</strong> The order that wins a period pushes past its fitting conditions, and the backlash (Polanyi's double movement) comes from the orders it crossed.</li>
+        <li><strong>Layering beats purity.</strong> The most durable societies run markets between firms, command inside them, trust within teams and a shared identity over all.</li>
+        <li><strong>Education is recruitment.</strong> Every order wants to shape the young. Who controls schooling shows who leads the settlement.</li>
+        <li><strong>Nationalism joins centers.</strong> It ties territory to blood and the sacred ("holy soil"), which is why it is so strong and so dangerous: three centers feel like one.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="sf-band" id="model"><div class="wrap sf-w1000">
+  <h2>The model rebuilt on orders</h2>
+  <p>The framework has now been turned into two working versions of the Societal Structure Model. Both are in progress, and the model on the other tabs (v3) is unchanged. Every number in the order layer is a judgment, not an estimate: weights, gates, fits, thresholds and the starting mixes. Read the results as what follows from the framework's logic, not as measured effects.</p>
+
+  <h3 class="rd-h3">v4: a society as a mix of orders</h3>
+  <p>v4 keeps the whole v3 engine and computes its levers (rent, political and economic voice, manipulation, divergence, transmission cost) from four inputs: each order's weight, who owns each of 12 functions, how closed each order's gate is, and the settlement at each border. The US mix reproduces v3 exactly. Every society starts with the same technology and capital, so differences come from structure alone.</p>
+  <div class="rd-cards ss-c2">
+    <div class="rd-card"><h4>Who runs what matters most</h4><p>Moving one function to an order that fits it badly costs up to 19 points of output (production run by the state). Adding 10 points of weight to any one order moves output by at most 6.</p></div>
+    <div class="rd-card"><h4>Gates are the largest channel</h4><p>Open gates gain Sweden's mix 21 points; closed gates cost the party-state, theocratic and medieval mixes 44 to 49 points through lower voice and higher rent.</p></div>
+    <div class="rd-card"><h4>Fusing meaning and justice costs belief</h4><p>The party-state mix has the highest output (125, US = 100) but lower consumption (88), and belief falls to 0.24, below the crisis line, because one closed order holds both meaning and justice.</p></div>
+    <div class="rd-card"><h4>Bargaining is costly but keeps every center alive</h4><p>Friction between orders costs nothing well inside a structure's size limit, and decides the limit itself. Bargained settlements cost Sweden and Germany about 40% of their maximum size.</p></div>
+  </div>
+  <details class="ss-more">
+    <summary>Six societies in v4</summary>
+    <div class="sf-scroll"><table class="stack"><thead><tr><th>Mix</th><th>Output</th><th>Consumption</th><th>Belief</th><th>Rent</th></tr></thead><tbody>
+      <tr><td>Liberal market (US)</td><td>100</td><td>100</td><td>0.69</td><td>0.15</td></tr>
+      <tr><td>Social democracy (Sweden)</td><td>97</td><td>101</td><td>0.67</td><td>0.11</td></tr>
+      <tr><td>Coordinated market (Germany)</td><td>94</td><td>94</td><td>0.68</td><td>0.14</td></tr>
+      <tr><td>Party-state (China)</td><td>125</td><td>88</td><td>0.24</td><td>0.14</td></tr>
+      <tr><td>Theocratic republic (Iran)</td><td>57</td><td>31</td><td>0.38</td><td>0.48</td></tr>
+      <tr><td>Medieval (Europe c. 1200)</td><td>24</td><td>16</td><td>0.68</td><td>0.47</td></tr>
+    </tbody></table></div>
+    <p class="small">Year 120, output and consumption scaled so the US mix is 100. The weights and owners are rough judgments of each mix, not measurements; the World Values Survey and V-Dem could replace them later.</p>
+  </details>
+
+  <h3 class="rd-h3">v5: the settlement in motion</h3>
+  <p>v5 is a new model built from the ground up on the chain instinct, order, organization, settlement, society. Each simulated year the settlement produces output, legitimacy, innovation and cohesion, and those outputs reshape it: power drifts toward orders that run valuable functions well, the heaviest order slowly captures functions it does not own, gates creep closed as orders grow, and every instinct keeps regenerating its order. Insiders and outsiders judge the settlement separately, and outsiders react one and a half times as strongly: the rear-rank thesis, built in.</p>
+  <div class="ss-paths">
+    <div><b>Renegotiation</b>Open incumbents give ground every year: gates open a little, and a challenger gets a share of a function it fits better. Pressure leaks out.</div>
+    <div><b>Revolution</b>Pressure builds from the excluded, a rival narrative and fiscal stress (the state can tax only what the privileged allow). When it passes what the incumbents and their army can hold, challengers take the functions they run better.</div>
+    <div><b>Collapse</b>Cohesion falls below 0.30. Designed layers fail first; weight and functions fall back to family, community, force and narrative; a new settlement forms with new weights. Nobody disappears.</div>
+  </div>
+  <div class="rd-cards ss-c2" style="margin-top:20px">
+    <div class="rd-card"><h4>Collapse breaks the settlement, not the people</h4><p>How deep depends on how far cohesion falls and on outside pressure: in the model Rome in the West breaks deeper (0.82) than the USSR in 1991 (0.53).</p></div>
+    <div class="rd-card"><h4>The rear rank breaks first</h4><p>By 1988 in the USSR run, outsiders' belief is 0.17 while insiders' is still 0.54. The model produces the gap without being told to.</p></div>
+    <div class="rd-card"><h4>Renegotiation is why open societies don't revolt</h4><p>The pressure that piles up in Old Regime France leaks out each year in the United States run. Revolutions change who runs what, not who exists, and the new holders then close their own gates.</p></div>
+    <div class="rd-card"><h4>New ideas come from open borders between orders</h4><p>Meiji Japan's opening lifts growth from about 0.4% to about 2.4% a year in the model; without the Restoration it stays near 0.5%.</p></div>
+  </div>
+  <details class="ss-more">
+    <summary>Historical test cases</summary>
+    <div class="sf-scroll"><table class="stack"><thead><tr><th>Case</th><th>What the model shows</th><th>History</th><th>Match</th></tr></thead><tbody>
+      <tr><td>Rome, 27 BC to 622 AD</td><td>With plague, invasions, Diocletian and Christianity scripted in, the settlement breaks in 406 (depth 0.82); justice falls to force, welfare and learning to narrative, production to family. Without the shocks it never breaks.</td><td>The West falls between 406 and 476; lords' courts; the church runs charity and learning.</td><td>Good on timing and on who owns what; weak on the new weights (narrative too low, force too high)</td></tr>
+      <tr><td>Meiji Japan, 1820 to 1913</td><td>Growth about 0.4% a year before 1868 and about 2.4% after; 0.5% without the Restoration.</td><td>Total GDP growth 1870 to 1913 about 2.4% a year.</td><td>Good on total growth; the model has no population</td></tr>
+      <tr><td>Russia and the USSR, 1913 to 2012</td><td>Breaks in 1918; growth about 4.5% a year 1928 to 1970, then about 0.9%; breaks again in 1991 (depth 0.53), the shadow share jumps to about half and narrative's weight rises.</td><td>Fast early growth, stagnation, collapse in 1991, a deep 1990s slump, oligarchs and organized crime, an Orthodox revival.</td><td>Good on the pattern</td></tr>
+      <tr><td>Old Regime France (v5.1)</td><td>War debt unsettles the army; revolution in 1772. The state takes welfare, schooling and health from church and family; the market takes production.</td><td>Revolution in 1789; schools and welfare secularized; guilds abolished.</td><td>Content right, 17 years early</td></tr>
+      <tr><td>Tokugawa Japan after Perry (v5.1)</td><td>A revolution in 1898 with much the same content as the Restoration.</td><td>Meiji Restoration, 1868.</td><td>Content right, 30 years late</td></tr>
+      <tr><td>United States (v5.1)</td><td>No revolution; renegotiation instead.</td><td>Stable, with repeated renegotiation.</td><td>Good</td></tr>
+      <tr><td>Stuart England (v5.1)</td><td>Three renegotiations, no revolution.</td><td>Civil War 1642; Glorious Revolution 1688.</td><td>Misses both</td></tr>
+    </tbody></table></div>
+    <p class="small">These are consistency checks, not out-of-sample tests: the thresholds were tuned on these cases, the reforms, wars and plagues are scripted by hand, and the historical figures are approximate, from memory of Maddison's estimates, and not checked against a source.</p>
+  </details>
+
+  <h3 class="rd-h3">Limits, and what comes next</h3>
+  <ul class="rd-kinds">
+    <li><strong>No population.</strong> Output is a society-level index, so it compares with total GDP, not GDP per person.</li>
+    <li><strong>One society at a time.</strong> Other societies enter only as a threat and as a frontier to catch up to. One channel per order between societies is the natural next step.</li>
+    <li><strong>Orders have no wealth of their own.</strong> Power follows functions, which underrates orders like the medieval church that held land.</li>
+    <li><strong>History is scripted.</strong> The model explains how a settlement responds to wars and reforms, not why they happened.</li>
+  </ul>
+</div></section>
+
+<section class="sf-band tint" id="sources"><div class="wrap sf-w860">
+  <h2>Sources</h2>
+  <p class="small">Coase (1937); Hayek (1945, 1988); Polanyi, <i>The Great Transformation</i> (1944); Hirschman, <i>Exit, Voice, and Loyalty</i> (1970); Walzer, <i>Spheres of Justice</i> (1983); Ostrom, <i>Governing the Commons</i> (1990); North, Wallis and Weingast, <i>Violence and Social Orders</i> (2009); Weber (1919); Michels (1911); Olson (1982); Tilly (1990, 1998); Acemoglu and Robinson (2012); Scott, <i>Seeing Like a State</i> (1998); Fukuyama (2011); Huntington (1957); Shils and Janowitz (1948); Iannaccone (1994); Merton (1942); Banfield (1958); Ogilvie (2019); Henrich (2020); Hamilton (1964); Putnam and Campbell (2010); Innis (1951); Habermas (1962); Bellah (1967); Durkheim (1897); Mauss (1925); Boehm, <i>Hierarchy in the Forest</i> (1999); Wrangham and Peterson (1996); Boyer (2001); Henrich (2016); Mercier and Sperber, <i>The Enigma of Reason</i> (2017); Maddison's historical GDP estimates for the model's test cases.</p>
+  <p class="small">Written from memory without a full source check. Verify dates before quoting.</p>
+  <div class="sf-next" style="margin-top:24px">
+    <a href="/research/societal-structure-model"><strong>&larr; Idea and findings</strong><span>The claim, the data and what the full model finds.</span></a>
+    <a href="/research/societal-structure-model/how-it-works"><strong>How it works &rarr;</strong><span>Key terms, equations, and how strong each factor is.</span></a>
+  </div>
+</div></section>
+</div>
+<script is:inline src="/research/societal-structure-model/society.js"></script>
+</ModelShell>
+
+<style is:global>
+  .ss { --terra: #B5482A; --brown: #6B4A2F; --ochre: #8A6110; }
+  .ss .ss-flag { display: inline-block; font-size: 12px; font-weight: 600; color: #8A4B00; border: 1px solid currentColor; border-radius: 999px; padding: 0 7px; white-space: nowrap; }
+  .ss .sf-scroll { overflow-x: auto; }
+  .ss details.ss-more { border-top: 1px solid var(--rule); padding: 6px 0; margin-top: 18px; }
+  .ss details.ss-more summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: 10px; list-style: none; }
+  .ss details.ss-more summary::-webkit-details-marker { display: none; }
+  .ss details.ss-more summary::before { content: '+'; width: 1em; color: var(--esa-green); font-size: 20px; }
+  .ss details.ss-more[open] summary::before { content: '\2212'; }
+  .ss details.ss-more summary:focus-visible { outline: 2px solid var(--esa-green); outline-offset: 2px; }
+
+  /* Pyramid */
+  .ss-pyr { max-width: 820px; margin: 24px auto 0; }
+  #ss-pyr { display: flex; flex-direction: column; }
+  .ss-trap { color: #F6F2EA; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 76px; border: 0; width: 100%; font: inherit; cursor: pointer; margin-top: -1px; }
+  .ss-trap b { font: 600 clamp(15px, 2.2vw, 22px)/1.15 var(--serif); }
+  .ss-trap span { font-size: 12px; opacity: .8; margin-top: 2px; }
+  .ss-trap:hover { filter: brightness(1.15); }
+  .ss-trap:focus-visible { outline: 3px solid var(--mint); outline-offset: -3px; }
+  .ss-trap[aria-expanded=true] { filter: brightness(1.25); box-shadow: inset 0 -4px 0 var(--mint); }
+  .ss-phint { text-align: center; color: var(--muted); font-size: 14px; margin: 12px 0 0; }
+  .ss-pdet { background: var(--white); border: 1px solid var(--rule); border-left: 4px solid var(--c, var(--esa-green)); border-radius: 6px; padding: 16px 18px; margin-top: 14px; }
+  .ss-pdet h3 { font-size: 24px; margin: 0 0 4px; }
+  .ss-pdet ul { margin: 2px 0 6px; padding-left: 18px; font-size: 15px; }
+  .ss-pdet p { font-size: 15px; }
+  .ss-k { font-weight: 600; font-size: 13px; color: var(--muted); display: block; margin-top: 12px; }
+  .ss-pdg { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 4px 18px; }
+  .ss-mks { list-style: none; padding: 0 !important; margin: 4px 0 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .ss-mk { font: 500 13.5px/1.3 var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 7px 12px; min-height: 36px; cursor: pointer; text-align: left; }
+  .ss-mk:hover { border-color: var(--esa-green); }
+  .ss-mk:focus-visible { outline: 2px solid var(--esa-green); outline-offset: 2px; }
+  .ss-mk[aria-pressed=true] { background: var(--esa-green); color: var(--white); border-color: var(--esa-green); }
+  .ss-mdet { background: var(--paper); border-radius: 6px; padding: 10px 14px; margin-top: 8px; }
+  .ss-mdet h4 { margin: 0; font-size: 16px; }
+  .ss-flows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; margin-top: 24px; }
+  .ss-flows div { background: var(--white); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; font-size: 15px; }
+  .ss-flows b { display: block; margin-bottom: 2px; }
+
+  /* Orders */
+  .ss-orders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
+  @media (min-width: 768px) { .ss-orders { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .ss-ord { text-align: left; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-top: 3px solid var(--esa-green); border-radius: 6px; padding: 12px; min-height: 92px; cursor: pointer; }
+  .ss-ord b { display: block; font: 600 20px/1.1 var(--serif); margin-bottom: 4px; }
+  .ss-ord span { font-size: 13.5px; color: var(--muted); line-height: 1.35; display: block; }
+  .ss-ord:hover { border-color: var(--esa-green); }
+  .ss-ord:focus-visible { outline: 2px solid var(--esa-green); outline-offset: 2px; }
+  .ss-ord[aria-pressed=true] { background: var(--esa-green); }
+  .ss-ord[aria-pressed=true] b, .ss-ord[aria-pressed=true] span { color: var(--white); }
+  .ss-cen { font-style: italic; color: var(--muted); }
+  .ss-odet dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin: 4px 0; font-size: 15px; }
+  .ss-odet dt { font-weight: 600; margin-top: 6px; }
+  .ss-odet dd { margin: 0; }
+
+  /* Treaties */
+  .ss .t-sep { --c: var(--esa-green); } .ss .t-sub { --c: var(--brown); } .ss .t-bar { --c: var(--terra); } .ss .t-abs { --c: var(--ochre); } .ss .t-self { --c: var(--muted); }
+  .ss-tkey { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 6px; font-size: 15px; }
+  @media (min-width: 768px) { .ss-tkey { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; } }
+  .ss-tkey li { display: flex; gap: 8px; align-items: baseline; }
+  .ss-tkey i { flex: none; width: 14px; height: 14px; border-radius: 3px; background: var(--c); transform: translateY(2px); }
+  .ss-grid { display: grid; grid-template-columns: 84px repeat(8, minmax(80px, 1fr)); gap: 3px; min-width: 780px; }
+  .ss-gh { font-weight: 600; font-size: 13px; display: flex; align-items: end; padding: 4px; }
+  .ss-gr { font-weight: 600; font-size: 13px; display: flex; align-items: center; padding: 4px; }
+  .ss-cell { border: 0; font: 500 12.5px/1.25 var(--sans); color: var(--ink); text-align: left; padding: 8px 7px; min-height: 64px; border-radius: 4px; cursor: pointer; background: color-mix(in srgb, var(--c) 14%, var(--white)); border-top: 3px solid var(--c); }
+  .ss-cell.t-self { border-top-style: dotted; }
+  .ss-cell:hover { background: color-mix(in srgb, var(--c) 28%, var(--white)); }
+  .ss-cell:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .ss-cell[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .ss-tdet { background: var(--white); border-left: 4px solid var(--c); border-radius: 6px; padding: 16px 18px; margin-top: 14px; min-height: 150px; }
+  .ss-tdet h3 { font-size: 24px; margin: 0 0 4px; }
+
+  @media (min-width: 768px) { .ss .ss-c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* Definitions and model paths */
+  .ss-core { background: var(--paper); border-left: 4px solid var(--esa-green); border-radius: 6px; padding: 18px 20px; margin: 8px 0 22px; }
+  .ss-core p { margin: 0 0 10px; }
+  .ss-chain { font-size: 14px; color: var(--muted); margin: 6px 0 0 !important; }
+  .ss-chain span { color: var(--esa-green); padding: 0 2px; }
+  .ss-paths { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 16px; }
+  @media (min-width: 768px) { .ss-paths { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .ss-paths div { background: var(--paper); border-top: 3px solid var(--esa-green); border-radius: 6px; padding: 14px 16px; font-size: 15px; }
+  .ss-paths div:nth-child(2) { border-top-color: var(--terra); }
+  .ss-paths div:nth-child(3) { border-top-color: var(--brown); }
+  .ss-paths b { display: block; font-family: var(--serif); font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+</style>
