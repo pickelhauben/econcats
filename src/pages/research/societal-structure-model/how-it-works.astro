@@ -16,7 +16,7 @@ import ModelShell from '../../../components/model/ModelShell.astro';
 <h2>Key terms</h2>
 <dl class="rd-gloss">
 <div><dt>Surplus</dt><dd>What a society produces beyond what people need to live. It is what pays for order.</dd></div>
-<div><dt>Order</dt><dd>The coordination that keeps a society working: shared rules, enforcement, keeping the peace.</dd></div>
+<div><dt>Social order</dt><dd>The coordination that keeps a society working: shared rules, enforcement, keeping the peace. The newer versions below use “order” in a narrower sense.</dd></div>
 <div><dt>Friction</dt><dd>The cost of coordinating: getting messages through, and people wanting different things.</dd></div>
 <div><dt>Belief (shared story)</dt><dd>A story people share about the society. It cuts friction until results fall short of the promise.</dd></div>
 <div><dt>Economic voice</dt><dd>The share of people whose ideas reach markets: who can start a firm, get credit and trade.</dd></div>
@@ -33,6 +33,21 @@ import ModelShell from '../../../components/model/ModelShell.astro';
 <div><dt>Nesting</dt><dd>Most decisions settled in small local units, with only a thin layer at the top (Ostrom).</dd></div>
 </dl>
 
+<h3 class="rd-h3" id="terms-orders">Terms in the newer versions (v4 and v5) <span class="rd-tag c">In progress</span></h3>
+<p class="small">Lawrence Zhang's working definitions, December 2026. They come from the <a href="/research/societal-structure-model/society#definitions">Society as Settlement</a> framework and are still being refined.</p>
+<dl class="rd-gloss">
+<div><dt>Order</dt><dd>A natural, instinct-driven coordination between people, scaled up into a sustaining logic, with its own built-in decision-making and incentive system. Eight are used: family, community, market (exchange), state, army (force), faith (narrative), guild and academy (inquiry).</dd></div>
+<div><dt>Organization</dt><dd>A group of people applying the logic of one order, or a mix of orders. Orders are invisible; organizations are what you see.</dd></div>
+<div><dt>Society</dt><dd>A stable settlement, a compromise, among organizations formed from different orders. Nations, realms and empires are multi-society entities.</dd></div>
+<div><dt>Function</dt><dd>A task every society needs done (protection, justice, production, care, meaning). Functions move between orders; that is how settlements change.</dd></div>
+<div><dt>Gate</dt><dd>The rule that decides who gets a say inside an order. Being shut out of most gates at once is marginalization.</dd></div>
+<div><dt>Cohesion</dt><dd>How strongly people still back the settlement. Insiders and outsiders judge it separately, and outsiders react one and a half times as strongly.</dd></div>
+<div><dt>Renegotiation</dt><dd>The gradual correction of a settlement: gates open a little and challengers take over functions they run better. It lets pressure out.</dd></div>
+<div><dt>Revolution</dt><dd>An internal force that changes the settlement: pressure from the excluded, a rival narrative and fiscal stress overpowers the incumbents and their army.</dd></div>
+<div><dt>Collapse</dt><dd>The settlement breaks when cohesion falls below 0.30. Designed layers fail first; people fall back on family, community, force and narrative and build a new settlement.</dd></div>
+<div><dt>Shadow organization</dt><dd>A group that forms around a need the recognized orders ignore or forbid, and takes over that function once strong. Organized crime is the usual example.</dd></div>
+</dl>
+
 </div></section>
 
 <section class="sf-band"><div class="wrap sf-w860">
@@ -41,6 +56,22 @@ import ModelShell from '../../../components/model/ModelShell.astro';
 <div class="eq">Margin per person: m = (1 − r)·α·A·(R/N)<sup>a</sup> − (τ + δ·D·(1 − b))·ln N<br>Tipping point: order collapses below C* = σ / m<br>Innovation: A grows by φ · h<sub>e</sub> · ln N / (1 + 5τ) each period<br>Correction: a shock fades at a rate set by political voice h<sub>p</sub></div>
 <p class="small">r rent · α allocation efficiency · A technology · R fixed resources · N people · τ transmission cost · D divergence · b shared belief · h<sub>e</sub> economic voice · h<sub>p</sub> political voice</p>
 <p>Underneath sits a standard economic core: capital, educated labor and resources (the augmented Solow model), saving chosen as in the Ramsey model or forced by the state, taxes that raise prices and fund schooling and infrastructure, technology that grows by catching up to the world frontier and, near it, by creative destruction, and rent that creeps up with stability. Crises come in two kinds, economic and political, and land on different people: a stock crash hits owners, a broad recession hits everyone, and belief erodes by how many people fall short of what they expected. Those in power can concede or repress.</p><p>The first version used one variable for “ideas heard” and claimed it drove growth. Free expression did not predict growth, and China grew fastest with narrow political voice, so the variable was split in two. The split passed the tests that the single variable failed.</p>
+</div></section>
+
+<section class="sf-band" id="orders"><div class="wrap sf-w860">
+<h2>The newer versions: building the model on orders <span class="rd-tag c">In progress</span></h2>
+<p>The model above (v3) treats society as one stack of layers. Two newer versions, both unfinished, put the orders inside it.</p>
+<p><strong>v4</strong> keeps the v3 engine and computes its levers (rent, both kinds of voice, manipulation, disagreement and the cost of passing messages) from the mix of orders: each order's weight, who owns each of 12 functions, how closed each gate is, and the settlement at each border. The US mix reproduces v3 exactly.</p>
+<p><strong>v5</strong> is rebuilt from the ground up on the chain instinct, order, organization, settlement, society. Each simulated year:</p>
+<ul class="rd-kinds">
+<li>Each order's output depends on how well its rule fits the functions it runs, minus the rent its gate keepers take.</li>
+<li>Insiders and outsiders update their belief in the settlement; outsiders react 1.5 times as strongly (the rear rank breaks first).</li>
+<li>Power drifts toward orders that run valuable functions well, the heaviest order slowly captures functions it does not own, and gates creep closed as orders grow.</li>
+<li>Innovation comes from open borders between orders; shadow organizations grow where needs go unmet.</li>
+<li>Pressure builds from the excluded, a rival narrative and war debt the privileged won't let the state tax (v5.1). Open societies let it out through renegotiation; closed ones revolt once it passes what the incumbents and a paid army can hold.</li>
+<li>If cohesion falls below 0.30, the settlement collapses and weight and functions fall back to the natural seeds.</li>
+</ul>
+<p class="small">Every strength in the order layer is <span class="rd-tag c">Chosen</span>: weights, fits, gates, thresholds and starting mixes are judgments, and the historical runs were tuned on the same cases they are checked against. Results and test cases are on <a href="/research/societal-structure-model/society#model">Who is in the system</a>.</p>
 </div></section>
 
 <section class="sf-band tint" id="factors"><div class="wrap sf-w1000">
@@ -101,6 +132,7 @@ import ModelShell from '../../../components/model/ModelShell.astro';
 <section class="sf-band"><div class="wrap sf-w860">
 <h2>Limits</h2>
 <p>The model explains at most about a fifth of the differences in growth across countries out of sample, which is typical for growth models but modest. Several parameters are still chosen rather than estimated, the sovereignty index is constructed rather than measured, and historical readings are made with hindsight. It is a way to organize the question, not a verdict on any system.</p>
+<p>The newer order-based versions add their own limits: they have no population, they run one society at a time, orders hold no wealth of their own, and wars, reforms and plagues are scripted by hand. Their historical numbers are from memory and not yet checked against sources.</p>
 <p class="small">Data: World Bank Worldwide Governance Indicators, World Development Indicators and Global Financial Development (banking crises); V-Dem, UCDP conflict data, Maddison Project, Penn World Table, trust surveys and harmonized learning outcomes via Our World in Data.</p>
 </div></section>
 </ModelShell>
