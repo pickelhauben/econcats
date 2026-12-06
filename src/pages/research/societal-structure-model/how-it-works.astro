@@ -1,0 +1,138 @@
+---
+import ModelShell from '../../../components/model/ModelShell.astro';
+---
+<ModelShell
+  title="How the Societal Structure Model Works"
+  description="Key terms, the equations, why each factor is in the Societal Structure Model, how strong each one is, the tests and the limits."
+  active="how"
+>
+<section class="page-intro wrap sf-intro sf-sub">
+    <p class="eyebrow">The Societal Structure Model</p>
+    <h1>How the model works</h1>
+    <p class="lede">What the words mean, how the model is built, why each factor is in it, and how strong each one is. Judging a system is much easier once you know which parts rest on data and which were set by hand.</p>
+  </section>
+
+<section class="sf-band tint" id="terms"><div class="wrap sf-w1000">
+<h2>Key terms</h2>
+<dl class="rd-gloss">
+<div><dt>Surplus</dt><dd>What a society produces beyond what people need to live. It is what pays for order.</dd></div>
+<div><dt>Social order</dt><dd>The coordination that keeps a society working: shared rules, enforcement, keeping the peace. The newer versions below use “order” in a narrower sense.</dd></div>
+<div><dt>Friction</dt><dd>The cost of coordinating: getting messages through, and people wanting different things.</dd></div>
+<div><dt>Belief (shared story)</dt><dd>A story people share about the society. It cuts friction until results fall short of the promise.</dd></div>
+<div><dt>Economic voice</dt><dd>The share of people whose ideas reach markets: who can start a firm, get credit and trade.</dd></div>
+<div><dt>Political voice</dt><dd>The share of people whose objections reach those who decide: free press, courts, elections.</dd></div>
+<div><dt>Rent</dt><dd>What those in power take for themselves instead of putting to use.</dd></div>
+<div><dt>Leakage</dt><dd>Tax money that ends up as rent instead of schools, roads or order.</dd></div>
+<div><dt>Manipulation</dt><dd>The share of the political signal that is manufactured: propaganda, captured media.</dd></div>
+<div><dt>Correction</dt><dd>Catching and reversing mistakes. Markets catch economic ones; only political voice catches political ones.</dd></div>
+<div><dt>Catch-up and innovation</dt><dd>Poor countries grow by copying what works elsewhere; rich ones need new ideas.</dd></div>
+<div><dt>Forced saving</dt><dd>The state makes the economy invest more of its output than people would choose.</dd></div>
+<div><dt>Shock</dt><dd>Anything that hits the society: a policy mistake, a crisis, a pandemic, a war.</dd></div>
+<div><dt>Floor</dt><dd>The largest shock, as a share of a year's output, a society survives without order collapsing.</dd></div>
+<div><dt>Exported costs</dt><dd>Costs pushed onto neighbors, nature or the future instead of being paid now.</dd></div>
+<div><dt>Nesting</dt><dd>Most decisions settled in small local units, with only a thin layer at the top (Ostrom).</dd></div>
+</dl>
+
+<h3 class="rd-h3" id="terms-orders">Terms in the newer versions (v4 and v5) <span class="rd-tag c">In progress</span></h3>
+<p class="small">Lawrence Zhang's working definitions, December 2026. They come from the <a href="/research/societal-structure-model/society#definitions">Society as Settlement</a> framework and are still being refined.</p>
+<dl class="rd-gloss">
+<div><dt>Order</dt><dd>A natural, instinct-driven coordination between people, scaled up into a sustaining logic, with its own built-in decision-making and incentive system. Eight are used: family, community, market (exchange), state, army (force), faith (narrative), guild and academy (inquiry).</dd></div>
+<div><dt>Organization</dt><dd>A group of people applying the logic of one order, or a mix of orders. Orders are invisible; organizations are what you see.</dd></div>
+<div><dt>Society</dt><dd>A stable settlement, a compromise, among organizations formed from different orders. Nations, realms and empires are multi-society entities.</dd></div>
+<div><dt>Function</dt><dd>A task every society needs done (protection, justice, production, care, meaning). Functions move between orders; that is how settlements change.</dd></div>
+<div><dt>Gate</dt><dd>The rule that decides who gets a say inside an order. Being shut out of most gates at once is marginalization.</dd></div>
+<div><dt>Cohesion</dt><dd>How strongly people still back the settlement. Insiders and outsiders judge it separately, and outsiders react one and a half times as strongly.</dd></div>
+<div><dt>Renegotiation</dt><dd>The gradual correction of a settlement: gates open a little and challengers take over functions they run better. It lets pressure out.</dd></div>
+<div><dt>Revolution</dt><dd>An internal force that changes the settlement: pressure from the excluded, a rival narrative and fiscal stress overpowers the incumbents and their army.</dd></div>
+<div><dt>Collapse</dt><dd>The settlement breaks when cohesion falls below 0.30. Designed layers fail first; people fall back on family, community, force and narrative and build a new settlement.</dd></div>
+<div><dt>Shadow organization</dt><dd>A group that forms around a need the recognized orders ignore or forbid, and takes over that function once strong. Organized crime is the usual example.</dd></div>
+</dl>
+
+</div></section>
+
+<section class="sf-band"><div class="wrap sf-w860">
+<h2>The model</h2>
+<p>A society is a stack: resources, production, allocation, coordination and belief. Each layer pays for its order from the layer below. Production grows with headcount; friction grows faster, because each new member adds links to everyone already there. Shared belief absorbs divergence and makes rules cheap to keep.</p>
+<div class="eq">Margin per person: m = (1 − r)·α·A·(R/N)<sup>a</sup> − (τ + δ·D·(1 − b))·ln N<br>Tipping point: order collapses below C* = σ / m<br>Innovation: A grows by φ · h<sub>e</sub> · ln N / (1 + 5τ) each period<br>Correction: a shock fades at a rate set by political voice h<sub>p</sub></div>
+<p class="small">r rent · α allocation efficiency · A technology · R fixed resources · N people · τ transmission cost · D divergence · b shared belief · h<sub>e</sub> economic voice · h<sub>p</sub> political voice</p>
+<p>Underneath sits a standard economic core: capital, educated labor and resources (the augmented Solow model), saving chosen as in the Ramsey model or forced by the state, taxes that raise prices and fund schooling and infrastructure, technology that grows by catching up to the world frontier and, near it, by creative destruction, and rent that creeps up with stability. Crises come in two kinds, economic and political, and land on different people: a stock crash hits owners, a broad recession hits everyone, and belief erodes by how many people fall short of what they expected. Those in power can concede or repress.</p><p>The first version used one variable for “ideas heard” and claimed it drove growth. Free expression did not predict growth, and China grew fastest with narrow political voice, so the variable was split in two. The split passed the tests that the single variable failed.</p>
+</div></section>
+
+<section class="sf-band" id="orders"><div class="wrap sf-w860">
+<h2>The newer versions: building the model on orders <span class="rd-tag c">In progress</span></h2>
+<p>The model above (v3) treats society as one stack of layers. Two newer versions, both unfinished, put the orders inside it.</p>
+<p><strong>v4</strong> keeps the v3 engine and computes its levers (rent, both kinds of voice, manipulation, disagreement and the cost of passing messages) from the mix of orders: each order's weight, who owns each of 12 functions, how closed each gate is, and the settlement at each border. The US mix reproduces v3 exactly.</p>
+<p><strong>v5</strong> is rebuilt from the ground up on the chain instinct, order, organization, settlement, society. Each simulated year:</p>
+<ul class="rd-kinds">
+<li>Each order's output depends on how well its rule fits the functions it runs, minus the rent its gate keepers take.</li>
+<li>Insiders and outsiders update their belief in the settlement; outsiders react 1.5 times as strongly (the rear rank breaks first).</li>
+<li>Power drifts toward orders that run valuable functions well, the heaviest order slowly captures functions it does not own, and gates creep closed as orders grow.</li>
+<li>Innovation comes from open borders between orders; shadow organizations grow where needs go unmet.</li>
+<li>Pressure builds from the excluded, a rival narrative and war debt the privileged won't let the state tax (v5.1). Open societies let it out through renegotiation; closed ones revolt once it passes what the incumbents and a paid army can hold.</li>
+<li>If cohesion falls below 0.30, the settlement collapses and weight and functions fall back to the natural seeds.</li>
+</ul>
+<p class="small">Every strength in the order layer is <span class="rd-tag c">Chosen</span>: weights, fits, gates, thresholds and starting mixes are judgments, and the historical runs were tuned on the same cases they are checked against. Results and test cases are on <a href="/research/societal-structure-model/society#model">Who is in the system</a>.</p>
+</div></section>
+
+<section class="sf-band tint" id="factors"><div class="wrap sf-w1000">
+<h2>Why each factor is in the model, and how strong it is</h2>
+<p>Each card says why the factor is there and where its strength comes from. The tag shows whether that strength was estimated from data, borrowed from standard economics, or chosen by hand.</p>
+<div class="rd-cards">
+<article class="rd-card"><h4>Capital, schooling and resources <span class="rd-tag b">Borrowed</span></h4><p><b>Why:</b> standard growth accounting (Mankiw, Romer and Weil 1992; Hall and Jones 1999). Output needs machines, skilled people and land.</p><p><b>How strong:</b> borrowed from that research. Capital earns about a third of output; each year of schooling raises a worker's output by about 10%.</p></article>
+<article class="rd-card"><h4>Catch-up and innovation <span class="rd-tag e">Estimated</span></h4><p><b>Why:</b> poor countries grow by copying what exists; near the frontier, growth needs new ideas (Acemoglu, Aghion and Zilibotti 2006).</p><p><b>How strong:</b> estimated on 73 countries (1970 to 1995), then tested on 1995 to 2019. Each log point behind the frontier adds about 1 point of growth a year.</p></article>
+<article class="rd-card"><h4>Economic voice and allocation <span class="rd-tag e">Estimated</span></h4><p><b>Why:</b> who can bring ideas to markets decides how well capital and labor are used. Misallocation costs China and India 30 to 60% of productivity (Hsieh and Klenow 2009).</p><p><b>How strong:</b> part of the same estimated growth equation.</p></article>
+<article class="rd-card"><h4>Saving <span class="rd-tag b">Borrowed</span></h4><p><b>Why:</b> people weigh consuming today against more later (the Ramsey model); a state can force more saving.</p><p><b>How strong:</b> follows the model's saving rule (return on capital against impatience). The forced rate is set for each system.</p></article>
+<article class="rd-card"><h4>Rent <span class="rd-tag c">Chosen</span></h4><p><b>Why:</b> those in power take a share, and organized interests capture more over time (Acemoglu and Robinson; Olson 1982).</p><p><b>How strong:</b> chosen, not estimated. Rent drifts up toward a ceiling; honest political voice and new firms push it back.</p></article>
+<article class="rd-card"><h4>Taxes and public spending <span class="rd-tag m">Mixed</span></h4><p><b>Why:</b> taxes cost output but fund schools, roads and order (Barro 1990; Harberger).</p><p><b>How strong:</b> checked on 71 countries. The tax level alone predicts nothing (+0.02); government effectiveness does (+0.77). Leakage and the return to public spending are chosen.</p></article>
+<article class="rd-card"><h4>Political voice and correction <span class="rd-tag e">Estimated</span></h4><p><b>Why:</b> only political voice catches political mistakes (a famine policy, a war, a captured regulator); markets catch economic ones.</p><p><b>How strong:</b> fitted to crises since 1970. After a broad crisis, high-voice countries fall 9.3% below trend and recover to 6.0% below; low-voice countries fall 16.5% and stay 11.6% below.</p></article>
+<article class="rd-card"><h4>Belief, friction and the size limit <span class="rd-tag e">Estimated</span></h4><p><b>Why:</b> Ostrom. Groups coordinate cheaply when rules are local and people share a story. Disagreement is the cost technology can't remove.</p><p><b>How strong:</b> calibrated on 173 countries so that 95% fit inside their own size limit. Being over the limit tracks political instability (−0.63), an independent check.</p></article>
+<article class="rd-card"><h4>Repression <span class="rd-tag e">Estimated</span></h4><p><b>Why:</b> in a crisis, rulers either give ground or use force.</p><p><b>How strong:</b> estimated from 454 crises in autocracies (1972 to 2016). The more repressive half failed 21% of the time against 30%, but its risk of crisis stayed as high.</p></article>
+<article class="rd-card"><h4>Trade, migration and war <span class="rd-tag m">Mixed</span></h4><p><b>Why:</b> ideas travel with trade, people move toward better lives, and war destroys capital.</p><p><b>How strong:</b> estimated from cross-country data. Doubling trade adds 0.7 points of growth a year. War damage is chosen.</p></article>
+<article class="rd-card"><h4>Manipulation and nationalism <span class="rd-tag c">Chosen</span></h4><p><b>Why:</b> a faked voice does the opposite of a real one.</p><p><b>How strong:</b> chosen. Not yet tested against data.</p></article>
+</div>
+
+</div></section>
+
+<section class="sf-band" id="weights"><div class="wrap sf-w1000">
+<h2>How much each factor counts</h2>
+<div class="rd-two">
+<div>
+<p><strong>There is no single weight per factor.</strong> The model is not a scorecard that adds up points. Factors are linked by equations, and each link has its own strength: about 150 of them in all. Each strength is one of three kinds.</p>
+<ul class="rd-kinds">
+<li><span class="rd-tag e">Estimated from data</span> growth (catch-up and innovation), the crisis loop, repression, the size limit, trade, migration, the base rate of war, pandemics.</li>
+<li><span class="rd-tag b">Borrowed from standard economics</span> capital's share, the return to schooling, how people save, what taxes cost.</li>
+<li><span class="rd-tag c">Chosen, for illustration</span> rent drift, leakage, returns to public spending, manipulation, nationalism, war damage, the penalty for mistakes.</li>
+</ul>
+<p><strong>To judge a system,</strong> ask which factors it changes, and whether those factors' strengths are estimated or chosen. Trust the first kind more.</p>
+</div>
+<div>
+<p><strong>Which factors move results most.</strong> Each factor is moved 10% up and down, and we measure how much the largest society one structure can hold changes. This test covers the size limit only, not output or the floors.</p>
+<ul class="rd-bars">
+<li><span>Productivity and allocation</span><i style="--w:100%"></i><b>~24%</b></li>
+<li><span>Disagreement (divergence of goals)</span><i style="--w:42%"></i><b>~10%</b></li>
+<li><span>Cost of hearing each voice</span><i style="--w:33%"></i><b>~8%</b></li>
+<li><span>Belief</span><i style="--w:25%"></i><b>~6%</b></li>
+<li><span>Rent</span><i style="--w:25%"></i><b>~6%</b></li>
+<li><span>Cost of passing messages</span><i style="--w:21%"></i><b>~5%</b></li>
+<li><span>Effort people hold back</span><i style="--w:17%"></i><b>~4%</b></li>
+<li><span>Who decides, on its own</span><i style="--w:13%"></i><b>~3%</b></li>
+<li><span>Enforcement cost</span><i style="--w:4%"></i><b>~1%</b></li>
+</ul>
+<p class="small">Compare orderings, not decimals. Out of sample, the growth equation explains at most about a fifth of growth differences between countries.</p>
+</div>
+</div>
+</div></section>
+
+<section class="sf-band tint"><div class="wrap sf-w960">
+<h2>The tests</h2>
+<table class="stack"><thead><tr><th>Claim</th><th>Test</th><th>Result</th></tr></thead><tbody id="tests"></tbody></table>
+<p class="small" style="margin-top:14px">Effects are per standard deviation, from ordinary least squares with starting income controlled. Cross-country regressions are associations; rich countries can also afford good institutions.</p>
+</div></section>
+
+<section class="sf-band"><div class="wrap sf-w860">
+<h2>Limits</h2>
+<p>The model explains at most about a fifth of the differences in growth across countries out of sample, which is typical for growth models but modest. Several parameters are still chosen rather than estimated, the sovereignty index is constructed rather than measured, and historical readings are made with hindsight. It is a way to organize the question, not a verdict on any system.</p>
+<p>The newer order-based versions add their own limits: they have no population, they run one society at a time, orders hold no wealth of their own, and wars, reforms and plagues are scripted by hand. Their historical numbers are from memory and not yet checked against sources.</p>
+<p class="small">Data: World Bank Worldwide Governance Indicators, World Development Indicators and Global Financial Development (banking crises); V-Dem, UCDP conflict data, Maddison Project, Penn World Table, trust surveys and harmonized learning outcomes via Our World in Data.</p>
+</div></section>
+</ModelShell>

@@ -68,7 +68,7 @@ Events dated today or later appear under **Coming up**; older ones move to **Pas
 | `link` | Optional page link, e.g. `/alumni` |
 | `featured` | `TRUE` to show it on the home page (pick three) |
 
-The ODE project's detail section (`id` = `ode`) has fixed text on the page; only its card and status come from the sheet.
+ODE is not a project row: the Arizona Beta chapter (history, eligibility, applications) is written into its card on the About page, under Our heritage. Don't add an `ode` row here.
 
 ### `board`
 

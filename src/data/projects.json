@@ -1,15 +1,5 @@
 [
   {
-    "id": "ode",
-    "title": "ODE Arizona Beta",
-    "status": "Growing",
-    "pillar": "Access",
-    "summary": "Growing the honor society chapter we reactivated in 2026, with a new cohort every year.",
-    "lead_role": "VP of ODE",
-    "link": "",
-    "featured": true
-  },
-  {
     "id": "exam-reviews",
     "title": "Exam reviews",
     "status": "Active",
@@ -57,7 +47,7 @@
     "summary": "A campus map and directory of University of Arizona events, clubs and resources, so students can see what's happening and where. Built by EconCats members.",
     "lead_role": "Director of Innovative Technology",
     "link": "https://wildcat-world-staging.onrender.com/world.html",
-    "featured": false
+    "featured": true
   },
   {
     "id": "phaphor",

@@ -1,0 +1,58 @@
+---
+// Research: finished member research, models and theorems (ResearchSection). Used to live at /work#research.
+import Layout from '../../layouts/Layout.astro';
+import ResearchSection from '../../components/sections/ResearchSection.astro';
+import { featuredResearch, modelsInProgress } from '../../lib/content';
+
+const featured = featuredResearch();
+const models = modelsInProgress();
+---
+<Layout title="Research" description="Finished papers, case studies, models and theorems by members of the Economics Student Association, plus a few projects still in progress, clearly marked.">
+  <section class="page-intro wrap" id="research">
+    <p class="eyebrow">Research</p>
+    <h1>What we're <em>studying.</em></h1>
+    <p class="lede">Finished papers, case studies, models and theorems by our members, plus a few projects still in progress, clearly marked. Economics is something you do, not only something you take.</p>
+    <nav class="jump" aria-label="On this page">
+      <a href="#lens">How we read models</a>
+      {featured.length > 0 && <a href="#featured">Featured research</a>}
+      {models.length > 0 && <a href="#models">Models and theorems</a>}
+      <a href="#member-research">Member projects</a>
+      <a href="#submit">Share your work</a>
+    </nav>
+  </section>
+
+  <!-- How we read models: the lens for everything on this page -->
+  <section class="section tint lens" id="lens" aria-labelledby="lens-title">
+    <div class="wrap lens-grid">
+      <div>
+        <p class="eyebrow">How we read models</p>
+        <h2 id="lens-title">A model is <em>a map.</em></h2>
+      </div>
+      <div class="lens-body">
+        <p>Something being on a map doesn't make it the place. But if the map is good, there is a real place it describes. Economic models work the same way: each one is a map of the economy, drawn for one purpose at one scale, and it leaves things out so that it can be useful. A purely computational result can misread its subject when we forget that.</p>
+        <p>So before we trust a model, including the ones on this page, we ask three questions:</p>
+        <ol class="questions">
+          <li>What question is it built to answer?</li>
+          <li>What did it leave out to answer that?</li>
+          <li>Do the things it left out matter for the question in front of us?</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <ResearchSection intro={false} />
+</Layout>
+
+<style>
+  .lens h2 { margin-top: 16px; }
+  .lens-grid { display: grid; gap: 24px; }
+  .lens-body p { margin: 0 0 16px; max-width: 36em; }
+  .questions { list-style: none; counter-reset: q; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--rule); max-width: 36em; }
+  .questions li {
+    counter-increment: q; display: grid; grid-template-columns: 40px 1fr; align-items: baseline;
+    padding: 16px 0; border-bottom: 1px solid var(--rule);
+    font-family: var(--serif); font-size: clamp(19px, 2vw, 22px); line-height: 1.3;
+  }
+  .questions li::before { content: counter(q, decimal-leading-zero); font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .1em; color: var(--esa-green); }
+  @media (min-width: 900px) { .lens-grid { grid-template-columns: 1fr 1.4fr; gap: 80px; } }
+</style>

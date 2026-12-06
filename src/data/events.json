@@ -233,14 +233,17 @@
   },
   {
     "date": "2026-12-04",
-    "time": "11:30 AM check-in",
-    "title": "Eller Economic Outlook Luncheon",
+    "time": "",
+    "title": "44th Annual Eller Economic Outlook Luncheon",
     "type": "Speaker",
-    "pillar": "Access",
-    "location": "The Westin La Paloma Resort & Spa",
-    "summary": "ESA members join Eller's 44th Economic Outlook Luncheon, where Jennifer Pullen (Economic and Business Research Center) and Gus Faucher, chief economist at PNC, give the outlook for the U.S., Arizona and Tucson. Check-in opens at 11:30 AM and the program runs until 1:30 PM. Updates go out in the ESA Discord.",
+    "pillar": "Grow",
+    "location": "Westin La Paloma Resort",
+    "summary": "EconCats attended Eller's 44th annual Economic Outlook Luncheon, where Jennifer Pullen and Gus Faucher shared what lies ahead for the U.S., Arizona and Tucson economies. Thank you to Dr. Justin Jarvis for making it possible, and to Eller Undergrad for hosting.",
     "recap": "",
-    "photos": [],
-    "photo_alts": ""
+    "photos": [
+      "fall-2026/economic-outlook-luncheon-group.jpg",
+      "fall-2026/economic-outlook-luncheon-selfie.jpg"
+    ],
+    "photo_alts": "EconCats in business attire on a stone terrace at the Economic Outlook Luncheon, making a hand sign, with mountains behind them | Four EconCats in suits taking a selfie in the luncheon venue's lobby"
   }
 ]
