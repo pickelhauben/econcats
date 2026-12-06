@@ -11,7 +11,7 @@ import ModelShell from '../../../components/model/ModelShell.astro';
   <p class="eyebrow">The Societal Structure Model · Working framework</p>
   <h1>Society as settlement. <em>Who is in the system?</em></h1>
   <p class="sf-claim">Society is the coordination among eight rival orders, each built around its own center. It holds when those centers pull one way without fusing.</p>
-  <p class="lede">The first model treated society as a vertical stack of layers. This framework adds who lives inside those layers: family, community, market, state, army, faith, guild and academy. Each order grows from a human instinct, coordinates and communicates in its own way, and where orders meet they settle treaties that institutions hold in place. The latest version of the model is built directly on this framework; its findings are on the <a href="/research/societal-structure-model">front page</a>.</p>
+  <p class="lede">The first model treated society as a vertical stack of layers. This framework adds who lives inside those layers: eight orders, family, community, market, command, force, narrative, guild and inquiry. Each order grows from a human instinct, coordinates and communicates in its own way, and where orders meet they settle treaties that institutions hold in place. The latest version of the model is built directly on this framework; its findings are on the <a href="/research/societal-structure-model">front page</a>.</p>
   <p class="sf-by">Lawrence Zhang · Blut und Wille working framework · December 2026 · <span class="ss-flag">In progress</span></p>
   <p class="small">This is unfinished work, shared on purpose. Historical examples and figures were written from memory and not checked against sources; claims marked <span class="ss-flag">contested</span> are debated among historians. Every weight, strength and threshold in the order models is a judgment, and the historical runs were tuned on the same cases they are checked against.</p>
 </section>
@@ -41,8 +41,24 @@ import ModelShell from '../../../components/model/ModelShell.astro';
     <p><strong>Society</strong>: a stable state of compromise, or settlement, among organizations formed from different orders.</p>
     <p class="ss-chain">instinct <span>&rarr;</span> order <span>&rarr;</span> organization <span>&rarr;</span> settlement <span>&rarr;</span> society <span>&rarr;</span> multi-society entity</p>
   </div>
-  <p>You never see an order directly; you see organizations. A hospital, a parish or a firm has a building, a budget and members, and the order is the logic it runs on. Tell which order an organization belongs to by asking what it rewards, how it decides, and how it justifies itself. Most answer with more than one: a hospital runs on guild (doctors license doctors), exchange (billing) and the state (public rules).</p>
+  <p>You never see an order directly; you see organizations. A hospital, a parish or a firm has a building, a budget and members, and the order is the logic it runs on. Tell which order an organization belongs to by asking what it rewards, how it decides, and how it justifies itself. Most answer with more than one: a hospital runs on guild (doctors license doctors), the market (billing) and command (public rules).</p>
   <p>As a working check, an order passes five tests: its own center, its own decision rule, its own currency of reward, its own claim to legitimacy, and a way to reproduce itself. Anything that fails is an institution, a mechanism, an organization or a mix.</p>
+
+  <h3 class="rd-h3" id="not-orders">What is an order, and what is built by one</h3>
+  <p>Orders build machinery to run their logic: institutions (lasting rules and bodies) and mechanisms (ways to decide or to communicate). Those tools can grow large and visible without becoming orders themselves. <strong>The mixture rule:</strong> a mixture of orders becomes an order of its own only when it adds a new decision rule and its own currency. The state and inquiry passed that test; most mixtures do not.</p>
+  <div class="sf-scroll"><table class="stack ss-rulings"><thead><tr><th>What</th><th>Ruling</th><th>Why</th></tr></thead><tbody>
+    <tr><td>The state</td><td>A composite of command, force and narrative</td><td>Its parts are three orders; law and taxes gave the bundle a rule and currency of its own, so it acts as one, but it is not a base order</td></tr>
+    <tr><td>The army</td><td>Part of force</td><td>Force is the order (violence used or defended against); armies, police and militias are its organizations</td></tr>
+    <tr><td>Inquiry (academy)</td><td>An order, by the mixture rule</td><td>Narrative plus guild plus method, until it added its own rule (claims must survive tests) and currency (recognition)</td></tr>
+    <tr><td>Law</td><td>An institution</td><td>Manufactured machinery: built by command, or by two orders to hold a settlement</td></tr>
+    <tr><td>Art</td><td>A mechanism, mixed with guild</td><td>Communication plus competition for attention; whether art has a center of its own is still open</td></tr>
+    <tr><td>Media and communication</td><td>Mechanisms</td><td>Channels every order uses; media is those channels amplified into a shared arena</td></tr>
+    <tr><td>Platforms</td><td>Not yet an order</td><td>They own the arena, sell attention and judge what is true, but have no center of their own yet</td></tr>
+    <tr><td>Nation</td><td>A multi-society entity</td><td>An artificial combination of several societies, held together mostly by a shared narrative</td></tr>
+    <tr><td>Organized crime</td><td>A shadow organization</td><td>Forms around a need the recognized orders ignore or forbid, and takes over that function once strong; what counts as crime differs by society</td></tr>
+    <tr><td>Schools of thought in economics</td><td>A guild and inquiry mix</td><td>Organizations, not an order</td></tr>
+  </tbody></table></div>
+  <p class="small">Lawrence Zhang's rulings, December 2026. Still open: whether community has a real decision rule, and where guild ends and inquiry begins.</p>
 
   <details class="ss-more">
     <summary>Every term, with what it is not</summary>
@@ -59,7 +75,6 @@ import ModelShell from '../../../components/model/ModelShell.astro';
       <tr><td>Ideology</td><td>A preferred weighting of the orders, and a claim about who should own which functions</td><td>An order: it is a program for the settlement</td><td>Liberalism weights the market; socialism the state and guild</td></tr>
       <tr><td>Alignment</td><td>The orders' centers pulling the same way while staying distinct</td><td>Fusion</td><td>A job that supports the family; a law the faithful accept</td></tr>
     </tbody></table></div>
-    <p class="small">Borderline rulings: law is an institution; media and art are mechanisms; organized crime is a shadow organization; platforms are not yet an order; a nation is a multi-society entity, not an order. Still open: whether the army is an order or the state's instrument, whether community has a real decision rule, where guild ends and academy begins, and whether art has a center of its own.</p>
   </details>
 
   <h3 class="rd-h3">A second axis: scale</h3>
@@ -84,7 +99,7 @@ import ModelShell from '../../../components/model/ModelShell.astro';
 
 <section class="sf-band tint" id="orders"><div class="wrap sf-w1000">
   <h2>Eight orders, each grown from an instinct</h2>
-  <p>Each order has a natural seed, an instinct found in every known human group, and a designed form built on top to reach more people. Family is the most natural; inquiry and the state are mostly designed. The state is best read as a composite of three seeds, command, force and narrative, which became an order of its own once law and taxes gave it a new rule and currency. Three renames are proposed for discussion: <strong>Force</strong> for Army, <strong>Narrative</strong> for Faith, and <strong>Inquiry</strong> for Academy.</p>
+  <p>Each order has a natural seed, an instinct found in every known human group, and a designed form built on top to reach more people. Family is the most natural; inquiry is mostly designed. Earlier versions of this framework listed the state, the army, faith and the academy; they are now <strong>command</strong>, <strong>force</strong>, <strong>narrative</strong> and <strong>inquiry</strong>, each traced to its instinct. The state is not a base order but a composite of command, force and narrative, and the army is one of force's organizations.</p>
   <p>An order is not only a method such as price, command or ritual. It forms around a <strong>center</strong>: the one thing it treats as most worth serving. The center decides who belongs, what counts as success, what members give up, and what the order will fight to protect. Methods can be borrowed (churches run budgets, firms run hierarchies); the center cannot be swapped without the order becoming something else.</p>
   <div class="ss-orders" id="ss-orders" role="group" aria-label="The eight orders"></div>
   <p class="small">Select an order for its instinct, its center, how it coordinates and communicates, its gate to power, and what its settlements cost.</p>
@@ -98,13 +113,13 @@ import ModelShell from '../../../components/model/ModelShell.astro';
         <li><strong>Coordination mechanism.</strong> How it decides and allocates: price, command, vote, norm, kin obligation, bargaining, peer judgment.</li>
         <li><strong>Communication mechanism.</strong> How it speaks and claims the right to decide: advertising, law, parades, ritual, gossip, family stories, certificates, journals. Each medium favors certain kinds of power (Innis 1951).</li>
       </ul>
-      <p>An order can borrow either kind of mechanism from another; it cannot swap its center. Media is therefore not a ninth order. It is these channels, extended and amplified into a shared arena (Habermas's public sphere, 1962). Platforms are the newest bundle: they own the arena, sell attention and judge what is true, so they act as a market, a channel and a partial academy at once.</p>
+      <p>An order can borrow either kind of mechanism from another; it cannot swap its center. Media is therefore a mechanism, not a ninth order. It is these channels, extended and amplified into a shared arena (Habermas's public sphere, 1962). Platforms are the newest bundle: they own the arena, sell attention and judge what is true, so they act as a market, a channel and a partial academy at once.</p>
     </div>
     <div>
       <h3 class="rd-h3" style="margin-top:0">Why the center is the key variable</h3>
       <ul class="rd-kinds">
         <li><strong>Conflicts are about centers.</strong> When market meets family, the fight is whether a person's time belongs to exchange value or to kin. Most treaties decide which center a person, a resource or a function belongs to.</li>
-        <li><strong>Orders sharing a sector fight hardest.</strong> Faith and academy both claim to explain the world and certify what is true; state and army share force; market and guild share livelihoods.</li>
+        <li><strong>Orders sharing a sector fight hardest.</strong> Narrative and inquiry both claim to explain the world and certify what is true; command and force share the use of coercion; market and guild share livelihoods.</li>
         <li><strong>Each person is pulled by several centers.</strong> How a person weights them is their identity; how a society weights them is its mix. An ideology is a proposed weighting.</li>
         <li><strong>Family is the first order.</strong> The others recruit strangers by borrowing its language: fatherland, brothers in arms, the guild's brotherhood. When larger orders fail, loyalty falls back to kin.</li>
       </ul>
@@ -152,7 +167,7 @@ import ModelShell from '../../../components/model/ModelShell.astro';
     <summary>Composite orders: the medieval church was a bundle</summary>
     <p>Some of the strongest institutions in history were bundles of several orders held together by one center. Around the sacred, the Latin Church c. 1200 held teaching, community, much of the law, welfare, land <span class="ss-flag">share uncertain</span>, a state (the Papal States) and soldiers (the military orders). Each function backed the others.</p>
     <ul class="rd-kinds">
-      <li><strong>Unbundling is how a composite order declines.</strong> The church lost truth to the academy; teaching, law and welfare to the state; land to the market; force to the army. It kept the sector nobody else filled as well: community gathered around meaning (Putnam and Campbell 2010).</li>
+      <li><strong>Unbundling is how a composite order declines.</strong> The church lost truth to inquiry; teaching, law and welfare to the state; land to the market; arms to force. It kept the sector nobody else filled as well: community gathered around meaning (Putnam and Campbell 2010).</li>
       <li><strong>Bundling is how an order becomes dominant.</strong> The modern state absorbed the army, schooling, welfare and much of the law. A party-state that also owns ideology is the fullest modern bundle.</li>
       <li><strong>The test.</strong> List which sectors an institution holds, and you know both its strength and where it can be cut apart.</li>
     </ul>
@@ -229,6 +244,8 @@ import ModelShell from '../../../components/model/ModelShell.astro';
   .ss { --terra: #B5482A; --brown: #6B4A2F; --ochre: #8A6110; }
   .ss .ss-flag { display: inline-block; font-size: 12px; font-weight: 600; color: #8A4B00; border: 1px solid currentColor; border-radius: 999px; padding: 0 7px; white-space: nowrap; }
   .ss .sf-scroll { overflow-x: auto; }
+  .ss .ss-rulings td:first-child { font-weight: 600; white-space: nowrap; }
+  @media (max-width: 600px) { .ss .ss-rulings td:first-child { white-space: normal; } }
   .ss details.ss-more { border-top: 1px solid var(--rule); padding: 6px 0; margin-top: 18px; }
   .ss details.ss-more summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: 10px; list-style: none; }
   .ss details.ss-more summary::-webkit-details-marker { display: none; }
