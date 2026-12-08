@@ -35,6 +35,21 @@
   ],
   "models": [
     {
+      "id": "cube",
+      "title": "CuBe: the shipping container for mining",
+      "author": "Lawrence Zhang and team eCUnomists",
+      "stage": "In progress",
+      "lenses": [
+        "Transport economics",
+        "Industrial organization",
+        "Mining"
+      ],
+      "question": "What if mining had its own shipping container: one standard pod and one shared cable corridor for a whole district?",
+      "claim": "In a four-mine Arizona model, a shared pod corridor cuts the cost of moving rock from $43M to $6M a year and uses 93% less land, but costs $573M to build against $198M for roads. Miners' Choice Award at the SME Tucson Shark Pit, 2026; looking for a partner for a 2028 pilot.",
+      "link": "/research/cube",
+      "published": true
+    },
+    {
       "id": "light-the-far-side",
       "title": "Light the Far Side: can a game reveal how you choose?",
       "author": "Lawrence Zhang",

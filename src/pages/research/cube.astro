@@ -1,0 +1,191 @@
+---
+// CuBe: a standardized pod and cable corridor for mining logistics (team eCUnomists, SME Shark Pit, Dec 2026).
+// Numbers come from the team's four-mine model (2024 USD); the live digital twin is the source of truth.
+import Layout from '../../layouts/Layout.astro';
+import CopyEmail from '../../components/CopyEmail.astro';
+
+const twin = 'https://cube-industrial-twin.vercel.app';
+---
+<Layout
+  title="CuBe: the shipping container for mining"
+  description="CuBe is a standardized, sealed pod that rides a cable corridor from mines to a shared processing hub. In a four-mine Arizona model it cuts operating costs from $43M to $6M a year and uses 93% less land. Miners' Choice Award, SME Tucson Shark Pit 2026."
+>
+<div class="sf cb">
+  <section class="page-intro wrap sf-intro">
+    <p class="sf-back"><a href="/research#models">&larr; All research</a></p>
+    <p class="eyebrow">Research · Mining logistics</p>
+    <h1>CuBe. <em>What if mining had its own shipping container?</em></h1>
+    <p class="sf-claim">A standardized, sealed pod that rides a cable corridor from several mines to one shared processing hub. In our four-mine model it cuts the cost of moving rock from $43M to $6M a year and uses 93% less land.</p>
+    <p class="sf-by">Lawrence Zhang and team eCUnomists · University of Arizona · Digital twin by Gaurav Singh · <span class="cb-award">Miners' Choice Award, SME Tucson Shark Pit 2026</span></p>
+    <p class="lede">CuBe is a concept backed by an economic model, not a finished engineering design. This page explains the idea, shows every number and what it assumes, says plainly where the case is weak, and ends with what we are looking for: a partner for a 2028 pilot.</p>
+    <p class="cb-cta">
+      <a class="btn primary" href={twin} target="_blank" rel="noopener noreferrer">Open the live digital twin <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+      <a class="btn" href="#pilot">The pilot we want to run</a>
+    </p>
+  </section>
+
+<section class="sf-band tint" id="pod"><div class="wrap sf-w960">
+<h2>Follow one pod</h2>
+<p class="sf-lede">A conceptual simulation, sped up: one sealed pod from the mine to its destination.</p>
+<figure class="cb-video">
+  <video controls muted playsinline preload="metadata" poster="/research/cube/cube-pod-poster.jpg" aria-describedby="pod-cap">
+    <source src="/research/cube/cube-pod.mp4" type="video/mp4" />
+  </video>
+  <figcaption id="pod-cap">The pod is weighed, filled and sealed at a depot, crosses rough terrain on a cable line, is lifted by a gantry onto a truck frame, then rail, then a ship, and is opened only when it is tipped at the destination. 38 seconds, no sound.</figcaption>
+</figure>
+</div></section>
+
+<section class="sf-band" id="problem"><div class="wrap sf-w860">
+<h2>The problem: moving rock is expensive</h2>
+<p>The energy transition runs on copper. Every wind turbine, grid upgrade and electric vehicle needs more of it, and much of the United States' copper comes from Arizona. Yet getting ore from the mine to the mill still works much as it has for a century: each mine cuts its own haul roads and runs its own fleet of diesel trucks.</p>
+<p>That has a price. Across the four Arizona mines we modeled, conventional spur roads take about 290 acres of land and cost about $43M a year to run, just to move rock. Every mine pays it separately, and the cargo is handled again at each step.</p>
+</div></section>
+
+<section class="sf-band tint" id="idea"><div class="wrap sf-w860">
+<h2>The idea: an economics lens on mining</h2>
+<p>Every industry gets used to the costs it lives with every day. Looking at mining as an economics student, the question was not how to build a better truck, but where the cost actually sits. Much of it sits in handling: loading, unloading and reloading loose material across separate systems that don't share a standard.</p>
+<p>Shipping had the same problem until the container. Once one standard box fit every ship, crane, truck and train, the cost of handling cargo fell and trade was reorganized around it (Marc Levinson tells that story in <em>The Box</em>). CuBe asks what the same move does for mining: one standard pod, one shared corridor, and an entire district connected to one processing hub.</p>
+<ul class="lf-list">
+<li><strong>One standard.</strong> The pod keeps container-style corner castings, so trucks, rail and ships can handle it the way they handle containers.</li>
+<li><strong>One corridor.</strong> A cable line carries pods over terrain where you would otherwise cut a road, so mines share the route instead of each building their own.</li>
+<li><strong>One sealed load.</strong> The pod keeps the same seal and ID from mine to destination: less dust and spillage, no contamination, and a clean chain of custody.</li>
+</ul>
+</div></section>
+
+<section class="sf-band" id="how"><div class="wrap sf-w960">
+<h2>How it works</h2>
+<ol class="cb-steps">
+<li><span class="cb-n">1</span><h3>Weigh, fill, seal</h3><p>At a shared depot each pod is weighed, filled and sealed. It stays sealed until the destination.</p></li>
+<li><span class="cb-n">2</span><h3>Cable over the terrain</h3><p>A cable ropeway carries the sealed pod across ground where a haul road would otherwise go.</p></li>
+<li><span class="cb-n">3</span><h3>Truck and rail</h3><p>A gantry transfers the pod onto a truck frame, then onto rail, the same way a container moves.</p></li>
+<li><span class="cb-n">4</span><h3>Ship, tip, discharge</h3><p>Only at the destination is the pod opened, tipped and emptied.</p></li>
+</ol>
+<table class="stack cb-spec">
+<thead><tr><th>The pod</th><th>Value</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td data-l="The pod">Size</td><td data-l="Value">1.2 × 1.2 × 1.75 m (illustrative)</td><td data-l="Why">Small and light enough for a ropeway; a standard container is too heavy and too large to hang from a cable.</td></tr>
+<tr><td data-l="The pod">Payload</td><td data-l="Value">2.8 tonnes</td><td data-l="Why">Within typical cable ratings. Ten pods make one container load by weight.</td></tr>
+<tr><td data-l="The pod">Line throughput</td><td data-l="Value">180 pods an hour, about 500 tonnes an hour</td><td data-l="Why">Nominal pod line. Bulk ore can move on separate enclosed belts.</td></tr>
+<tr><td data-l="The pod">Handling</td><td data-l="Value">Container-style corner castings</td><td data-l="Why">Existing gantries, truck frames, rail and ships can move it.</td></tr>
+<tr><td data-l="The pod">Wind or outages</td><td data-l="Value">Wind hold</td><td data-l="Why">Pod dispatch stops; the depot's buffer keeps feeding trucks, rail and port.</td></tr>
+</tbody>
+</table>
+</div></section>
+
+<section class="sf-band tint" id="numbers"><div class="wrap sf-w960">
+<h2>The business case</h2>
+<p class="sf-lede">A district of four mines sharing one corridor, compared with each mine building conventional spur roads. All figures are model estimates in 2024 US dollars.</p>
+<div class="cb-stats">
+<div><p class="cb-big">$37M</p><p>lower operating cost a year: $6M instead of $43M</p></div>
+<div><p class="cb-big">93%</p><p>less land disturbed: 21 acres instead of 290</p></div>
+<div><p class="cb-big cb-warn">$573M</p><p>to build the cable corridor, against $198M for spur roads</p></div>
+</div>
+<h3 class="cb-h3">The higher build cost, plainly</h3>
+<p>CuBe costs almost three times as much to build. It wins on running cost, and that takes time to pay back. In our base case the discounted payback is 22 years. If diesel costs rise 2% a year, permitting is faster and cable costs come down 27%, it pays back by 2036. A long payback is the main weakness of the case, and the pilot is meant to test whether those better conditions are realistic.</p>
+<table class="stack cb-t">
+<thead><tr><th>Four-mine district</th><th>CuBe cable corridor</th><th>Conventional spur roads</th></tr></thead>
+<tbody>
+<tr><td data-l="Measure">Capital cost</td><td data-l="CuBe">$573M</td><td data-l="Roads">$198M</td></tr>
+<tr><td data-l="Measure">Operating cost a year</td><td data-l="CuBe">$6M</td><td data-l="Roads">$43M</td></tr>
+<tr><td data-l="Measure">Land disturbed</td><td data-l="CuBe">21 acres</td><td data-l="Roads">290 acres</td></tr>
+<tr><td data-l="Measure">Discounted payback</td><td data-l="CuBe">22 years in the base case; 2036 in the best scenario</td><td data-l="Roads">Baseline</td></tr>
+</tbody>
+</table>
+<figure class="cb-twin">
+  <a href={twin} target="_blank" rel="noopener noreferrer"><img src="/research/cube/cube-twin.jpg" width="1096" height="617" alt="The CuBe digital twin: a 3D model of a mining district with a cable corridor running across hills to a port, next to an operations console with CuBe and Conventional buttons and cost sliders." loading="lazy" /></a>
+  <figcaption>Check every number yourself. The <a href={twin} target="_blank" rel="noopener noreferrer">live digital twin<span class="sr-only"> (opens in a new tab)</span></a> lets you switch between CuBe and conventional roads, trigger a wind hold and change the cost assumptions.</figcaption>
+</figure>
+</div></section>
+
+<section class="sf-band" id="limits"><div class="wrap sf-w860">
+<h2>What we don't know yet</h2>
+<p class="sf-lede">CuBe is at the concept stage. These are the questions a pilot has to answer.</p>
+<div class="lf-lims">
+<article><h3>It isn't engineered</h3><p>The pod's shell is illustrative. Its empty weight and the cable rating it needs have to be validated by engineers, not by an economic model.</p></article>
+<article><h3>What can go in the pod</h3><p>Concentrate is easy to carry in a sealed pod. Freshly blasted ore straight from the pit is not, so how much crushing is needed before loading, and what that costs, is still open.</p></article>
+<article><h3>The payback is long</h3><p>22 years in the base case is a long horizon for any mine. The case depends on diesel prices, permitting time and cable costs moving the right way.</p></article>
+<article><h3>A model, not a site</h3><p>The four-mine district is modeled, not surveyed. Real terrain, real mine plans and real contracts will change the numbers.</p></article>
+</div>
+</div></section>
+
+<section class="sf-band tint" id="shark-pit"><div class="wrap sf-w860">
+<h2>Miners' Choice at the Shark Pit</h2>
+<p>On December 7, 2026, Lawrence Zhang pitched CuBe for team eCUnomists at the Shark Pit of the SME Tucson Conference, hosted by SME Arizona. It won the Miners' Choice Award and $1,000, chosen by people who run mines. It wasn't first place, but the conversations afterwards, with people who build cable systems and run haul routes, sharpened the open questions above.</p>
+</div></section>
+
+<section class="sf-band cb-ask" id="pilot"><div class="wrap sf-w860">
+<h2>The ask: a 2028 pilot</h2>
+<p class="cb-askline">One pod fleet and one automated transfer cell, on an existing Arizona copper haul route. We are looking for an industry partner to host it.</p>
+<p>If you work in mining, cable transport or logistics and want to talk about CuBe, the pilot, or where the model is wrong, write to us. Put "CuBe" in the subject line.</p>
+<p class="cb-mail"><CopyEmail /></p>
+<p class="cb-cta">
+  <a class="btn primary" href={twin} target="_blank" rel="noopener noreferrer">Explore the digital twin <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+</p>
+<p class="small">Figures are from the team's four-mine model in 2024 US dollars. They are model estimates, not certified engineering. The digital twin is the reference for every number on this page.</p>
+</div></section>
+</div>
+
+<style is:global>
+  /* Shared look with the other research pages (.sf, .lf-list, .lf-lims), plus CuBe's own. */
+  .sf { --mut: var(--muted); font-size: 17px; }
+  .sf h1 { font-size: clamp(34px, 5.4vw, 64px); line-height: 1.05; max-width: 20ch; text-wrap: balance; }
+  .sf h1 em { display: block; font-size: 0.5em; line-height: 1.2; margin-top: 10px; }
+  .sf h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin: 0 0 16px; text-wrap: balance; }
+  .sf p { margin: 0 0 14px; }
+  .sf .small { font-size: 14px; color: var(--muted); }
+  .sf-back { font-size: 14px; }
+  .sf-back a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
+  .sf-back a:hover { color: var(--ink); }
+  .sf-claim { font-family: var(--serif); font-size: clamp(19px, 2.2vw, 24px); line-height: 1.35; max-width: 34ch; margin-top: 18px !important; }
+  .sf-by { font-size: 14px; color: var(--muted); margin-top: 20px !important; }
+  .sf-band { padding: 56px 0; border-top: 1px solid var(--rule); }
+  .sf-band.tint { background: var(--paper); }
+  @media (min-width: 768px) { .sf-band { padding: 88px 0; } }
+  .sf-w860 { max-width: 860px; }
+  .sf-w960 { max-width: 960px; }
+  .sf-lede { font-size: 18px; color: var(--muted); max-width: 40em; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .sf table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .sf th, .sf td { text-align: left; padding: 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .sf th { font-weight: 600; border-bottom: 2px solid var(--ink); }
+  @media (max-width: 600px) {
+    .sf .stack thead { display: none; }
+    .sf .stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--rule); }
+    .sf .stack td { display: flow-root; border: 0; padding: 3px 0; padding-inline-start: 8em; }
+    .sf .stack td::before { content: attr(data-l); float: inline-start; width: 7.5em; margin-inline-start: -8em; color: var(--muted); }
+  }
+  .lf-list { padding-left: 22px; }
+  .lf-list li { margin-bottom: 10px; }
+  .lf-lims { display: grid; gap: 16px; margin-top: 24px; }
+  @media (min-width: 720px) { .lf-lims { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .lf-lims article { background: var(--white); border: 1px solid var(--rule); border-top: 3px solid var(--esa-green); border-radius: 6px; padding: 20px; }
+  .lf-lims h3 { font-size: 21px; margin: 0 0 8px; }
+  .lf-lims p { margin: 0; color: var(--muted); font-size: 16px; }
+
+  .cb { --copper: #9E5424; }
+  .cb-award { display: inline-block; font-size: 12px; font-weight: 500; line-height: 1.2; padding: 5px 10px; border-radius: 999px; background: color-mix(in srgb, var(--copper) 16%, var(--white)); color: var(--deep); }
+  .cb-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px !important; }
+  .cb-video { margin: 16px 0 0; }
+  .cb-video video { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--deep); }
+  .cb-video figcaption, .cb-twin figcaption { font-size: 15px; color: var(--muted); margin-top: 10px; max-width: 46em; }
+  .cb-steps { list-style: none; padding: 0; margin: 8px 0 32px; display: grid; gap: 16px; }
+  @media (min-width: 640px) { .cb-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1000px) { .cb-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .cb-steps li { border-top: 3px solid var(--copper); padding-top: 12px; }
+  .cb-n { font-size: 13px; font-weight: 600; letter-spacing: .1em; color: var(--copper); }
+  .cb-steps h3 { font-size: 21px; margin: 4px 0 6px; }
+  .cb-steps p { font-size: 16px; color: var(--muted); margin: 0; }
+  .cb-stats { display: grid; gap: 16px; margin: 8px 0 32px; }
+  @media (min-width: 720px) { .cb-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .cb-stats > div { background: var(--white); border: 1px solid var(--rule); border-radius: 6px; padding: 20px; }
+  .cb-stats p { margin: 0; font-size: 16px; color: var(--muted); }
+  .sf .cb-big { font-family: var(--serif); font-size: clamp(36px, 5vw, 52px); line-height: 1; color: var(--esa-green); margin-bottom: 8px; }
+  .sf .cb-big.cb-warn { color: var(--copper); }
+  .cb-h3 { font-size: 22px; margin: 0 0 8px; }
+  .cb-t { margin: 16px 0 32px; }
+  .cb-twin { margin: 0; }
+  .cb-twin img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--rule); }
+  .cb-askline { font-family: var(--serif); font-size: clamp(22px, 2.6vw, 28px); line-height: 1.3; max-width: 30ch; }
+  .cb-mail { font-size: 18px; }
+</style>
+</Layout>
