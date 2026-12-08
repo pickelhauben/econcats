@@ -1,22 +1,6 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-07",
   "events": [
-    {
-      "id": "asu-seminars:2026-11-30:benjamin-friedrich",
-      "title": "Economics seminar: Benjamin Friedrich",
-      "org": "ASU Department of Economics",
-      "source": "asu-seminars",
-      "date": "2026-11-30",
-      "start": "12:00",
-      "end": "13:15",
-      "city": "Phoenix–Tempe",
-      "venue": "CRTVC 412, ASU Tempe",
-      "type": "Research seminar",
-      "cost": "Free",
-      "students": true,
-      "url": "https://wpcarey.asu.edu/economics-degrees/seminars",
-      "note": "Visiting from Northwestern. Paper: Interdependent Values in Matching Markets: Evidence from Medical Programs in Denmark."
-    },
     {
       "id": "asu-seminars:2026-12-01:aislinn-bohren",
       "title": "Economics seminar: Aislinn Bohren",
@@ -79,21 +63,6 @@
       "url": "https://eller.arizona.edu/events/ellers-economic-outlook-luncheon-presented-pnc-bank"
     },
     {
-      "id": "eller-seminars:economics-seminar-empirical-jonathan-gruber-massachusetts-institute-technology-mit",
-      "title": "Economics Seminar (Empirical): Jonathan Gruber, Massachusetts Institute of Technology (MIT)",
-      "org": "UA Department of Economics, Eller College",
-      "source": "eller-seminars",
-      "date": "2026-12-08",
-      "start": "15:30",
-      "end": "17:00",
-      "city": "Tucson",
-      "venue": "McClelland Hall Rm. 131",
-      "type": "Research seminar",
-      "cost": "Free",
-      "students": true,
-      "url": "https://eller.arizona.edu/events/economics-seminar-empirical-jonathan-gruber-massachusetts-institute-technology-mit"
-    },
-    {
       "id": "asu-seminars:2026-12-09:michael-keane",
       "title": "Economics seminar: Michael Keane",
       "org": "ASU Department of Economics",
@@ -107,7 +76,37 @@
       "cost": "Free",
       "students": true,
       "url": "https://wpcarey.asu.edu/economics-degrees/seminars",
-      "note": "Visiting from Johns Hopkins."
+      "note": "Visiting from Johns Hopkins. Paper: Papert Title: Human Capital and Optimal Taxation."
+    },
+    {
+      "id": "eller-seminars:economics-seminar-empirical-jonathan-gruber-massachusetts-institute-technology-mit",
+      "title": "Economics Seminar (Empirical): Jonathan Gruber, Massachusetts Institute of Technology (MIT)",
+      "org": "UA Department of Economics, Eller College",
+      "source": "eller-seminars",
+      "date": "2026-12-11",
+      "start": "15:30",
+      "end": "17:00",
+      "city": "Tucson",
+      "venue": "McClelland Hall Rm. 131",
+      "type": "Research seminar",
+      "cost": "Free",
+      "students": true,
+      "url": "https://eller.arizona.edu/events/economics-seminar-empirical-jonathan-gruber-massachusetts-institute-technology-mit"
+    },
+    {
+      "id": "eller-seminars:economics-seminar-martin-dufwenberg-purdue-university",
+      "title": "Economics Seminar: Martin Dufwenberg, Purdue University",
+      "org": "UA Department of Economics, Eller College",
+      "source": "eller-seminars",
+      "date": "2026-12-16",
+      "start": "15:30",
+      "end": "17:00",
+      "city": "Tucson",
+      "venue": "McClelland Hall Room 401KK",
+      "type": "Research seminar",
+      "cost": "Free",
+      "students": true,
+      "url": "https://eller.arizona.edu/events/economics-seminar-martin-dufwenberg-purdue-university"
     }
   ],
   "sources": [
@@ -116,8 +115,8 @@
       "name": "UA Economics seminars",
       "url": "https://eller.arizona.edu/event-categories/economics-seminars",
       "ok": true,
-      "count": 2,
-      "lastSuccess": "2026-12-05"
+      "count": 3,
+      "lastSuccess": "2026-12-07"
     },
     {
       "id": "eller-outlook",
@@ -125,15 +124,15 @@
       "url": "https://eller.arizona.edu/event-categories/economic-outlook",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-05"
+      "lastSuccess": "2026-12-07"
     },
     {
       "id": "asu-seminars",
       "name": "ASU Economics seminars",
       "url": "https://wpcarey.asu.edu/economics-degrees/seminars",
       "ok": true,
-      "count": 4,
-      "lastSuccess": "2026-12-05"
+      "count": 3,
+      "lastSuccess": "2026-12-07"
     }
   ]
 }
