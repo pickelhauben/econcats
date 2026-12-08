@@ -32,7 +32,7 @@ Shown on the site in [brackets] until confirmed:
 Do not mention EpicHire anywhere on the site.
 
 ## Stack
-- Astro, static output, deployed on Vercel (not connected yet).
+- Astro, static output, deployed on Vercel (project "econcats", team pathwise7). Every pushed branch gets a preview at `econcats-git-<branch>-pathwise7.vercel.app` (behind Vercel login). **Merging to `main` publishes live.**
 - No UI framework. Plain `.astro` components, one global stylesheet, a small amount of vanilla JS.
 - `draft/` holds the first static HTML mock-up. It's a reference for porting the hero and pillars, not part of the build.
 
@@ -40,6 +40,13 @@ Do not mention EpicHire anywhere on the site.
 - `npm run dev`: dev server at http://localhost:4321
 - `npm run build`: builds to `dist/`
 - `npm run preview`: serves the built site
+
+## How work is done here
+- One branch per change; open a draft PR and give Lawrence the preview link. **Lawrence approves every merge**: never merge to `main` yourself.
+- **Self-review, one review per merge:** run `/code-review` on your own PR and check bugs, security, secrets in the diff, and that it matches what Lawrence asked. Fix what you find and say in the PR that it was self-reviewed. An outside review happens only when Lawrence asks for one on that PR.
+- **Checks:** there is no test suite. While working, check the pages you touched with `npm run dev` at 375px. Before asking for the merge, run `npm run build` once on the finished branch and say in the PR that it passed.
+- Small, named commits. No secrets in the repo; keys live in Vercel environment variables.
+- **When you finish a session, and after every merge, run the `agent-report` skill** (`.claude/skills/agent-report/SKILL.md`; other models follow the same file). It updates the Notion report "econcats.com · Design and Build Report" and posts a row to Agent Handoffs.
 
 ## Brand tokens (from the ESA logo)
 | Token | Hex | Use |
