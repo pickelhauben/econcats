@@ -1,37 +1,6 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "events": [
-    {
-      "id": "asu-seminars:2026-12-01:aislinn-bohren",
-      "title": "Economics seminar: Aislinn Bohren",
-      "org": "ASU Department of Economics",
-      "source": "asu-seminars",
-      "date": "2026-12-01",
-      "start": "12:00",
-      "end": "13:15",
-      "city": "Phoenix–Tempe",
-      "venue": "CRTVC 416, ASU Tempe",
-      "type": "Research seminar",
-      "cost": "Free",
-      "students": true,
-      "url": "https://wpcarey.asu.edu/economics-degrees/seminars",
-      "note": "Visiting from UPenn. Paper: How Social Learning Can Mitigate Confirmation Bias."
-    },
-    {
-      "id": "eller-seminars:economics-seminar-empirical-ali-yurukoglu-stanford-university",
-      "title": "Economics Seminar (Empirical): Ali Yurukoglu, Stanford University",
-      "org": "UA Department of Economics, Eller College",
-      "source": "eller-seminars",
-      "date": "2026-12-01",
-      "start": "15:30",
-      "end": "17:00",
-      "city": "Tucson",
-      "venue": "McClelland Hall Rm. 131",
-      "type": "Research seminar",
-      "cost": "Free",
-      "students": true,
-      "url": "https://eller.arizona.edu/events/economics-seminar-empirical-ali-yurukoglu-stanford-university"
-    },
     {
       "id": "asu-seminars:2026-12-02:peter-hull",
       "title": "Economics seminar: Peter Hull",
@@ -115,8 +84,8 @@
       "name": "UA Economics seminars",
       "url": "https://eller.arizona.edu/event-categories/economics-seminars",
       "ok": true,
-      "count": 3,
-      "lastSuccess": "2026-12-07"
+      "count": 2,
+      "lastSuccess": "2026-12-08"
     },
     {
       "id": "eller-outlook",
@@ -124,15 +93,15 @@
       "url": "https://eller.arizona.edu/event-categories/economic-outlook",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-07"
+      "lastSuccess": "2026-12-08"
     },
     {
       "id": "asu-seminars",
       "name": "ASU Economics seminars",
       "url": "https://wpcarey.asu.edu/economics-degrees/seminars",
       "ok": true,
-      "count": 3,
-      "lastSuccess": "2026-12-07"
+      "count": 2,
+      "lastSuccess": "2026-12-08"
     }
   ]
 }
