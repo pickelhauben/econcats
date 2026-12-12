@@ -125,7 +125,9 @@ const { intro = true } = Astro.props;
               <h3>{r.title}</h3>
               <p class="authors">{hidePlaceholders(r.authors)}</p>
               <p>{r.question}</p>
-              {r.link && <a class="link" href={r.link} target="_blank" rel="noopener noreferrer">Read it <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>}
+              {r.link && (r.link.startsWith('/')
+                ? <a class="link" href={r.link}>Read it <span aria-hidden="true">→</span></a>
+                : <a class="link" href={r.link} target="_blank" rel="noopener noreferrer">Read it <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>)}
             </li>
           ))}
         </ul>
