@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-16",
   "events": [
     {
       "id": "asu-seminars:2026-12-09:michael-keane",
@@ -31,21 +31,6 @@
       "cost": "Free",
       "students": true,
       "url": "https://eller.arizona.edu/events/economics-seminar-empirical-jonathan-gruber-massachusetts-institute-technology-mit"
-    },
-    {
-      "id": "eller-seminars:economics-seminar-martin-dufwenberg-purdue-university",
-      "title": "Economics Seminar: Martin Dufwenberg, Purdue University",
-      "org": "UA Department of Economics, Eller College",
-      "source": "eller-seminars",
-      "date": "2026-12-16",
-      "start": "15:30",
-      "end": "17:00",
-      "city": "Tucson",
-      "venue": "McClelland Hall Room 401KK",
-      "type": "Research seminar",
-      "cost": "Free",
-      "students": true,
-      "url": "https://eller.arizona.edu/events/economics-seminar-martin-dufwenberg-purdue-university"
     },
     {
       "id": "eller-seminars:economics-seminar-empirical-ruoyao-shi-university-california-riverside",
@@ -129,8 +114,8 @@
       "name": "UA Economics seminars",
       "url": "https://eller.arizona.edu/event-categories/economics-seminars",
       "ok": true,
-      "count": 7,
-      "lastSuccess": "2026-12-12"
+      "count": 6,
+      "lastSuccess": "2026-12-16"
     },
     {
       "id": "eller-outlook",
@@ -138,7 +123,7 @@
       "url": "https://eller.arizona.edu/event-categories/economic-outlook",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-12"
+      "lastSuccess": "2026-12-16"
     },
     {
       "id": "asu-seminars",
@@ -146,7 +131,7 @@
       "url": "https://wpcarey.asu.edu/economics-degrees/seminars",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-12"
+      "lastSuccess": "2026-12-16"
     }
   ]
 }
