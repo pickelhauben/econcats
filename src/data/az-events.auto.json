@@ -1,37 +1,6 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "events": [
-    {
-      "id": "asu-seminars:2026-12-09:michael-keane",
-      "title": "Economics seminar: Michael Keane",
-      "org": "ASU Department of Economics",
-      "source": "asu-seminars",
-      "date": "2026-12-09",
-      "start": "12:00",
-      "end": "13:15",
-      "city": "Phoenix–Tempe",
-      "venue": "CRTVC 416, ASU Tempe",
-      "type": "Research seminar",
-      "cost": "Free",
-      "students": true,
-      "url": "https://wpcarey.asu.edu/economics-degrees/seminars",
-      "note": "Visiting from Johns Hopkins. Paper: Papert Title: Human Capital and Optimal Taxation."
-    },
-    {
-      "id": "eller-seminars:economics-seminar-empirical-jonathan-gruber-massachusetts-institute-technology-mit",
-      "title": "Economics Seminar (Empirical): Jonathan Gruber, Massachusetts Institute of Technology (MIT)",
-      "org": "UA Department of Economics, Eller College",
-      "source": "eller-seminars",
-      "date": "2026-12-11",
-      "start": "15:30",
-      "end": "17:00",
-      "city": "Tucson",
-      "venue": "McClelland Hall Rm. 131",
-      "type": "Research seminar",
-      "cost": "Free",
-      "students": true,
-      "url": "https://eller.arizona.edu/events/economics-seminar-empirical-jonathan-gruber-massachusetts-institute-technology-mit"
-    },
     {
       "id": "eller-seminars:economics-seminar-empirical-ruoyao-shi-university-california-riverside",
       "title": "Economics Seminar (Empirical): Ruoyao Shi, University of California-Riverside",
@@ -46,6 +15,21 @@
       "cost": "Free",
       "students": true,
       "url": "https://eller.arizona.edu/events/economics-seminar-empirical-ruoyao-shi-university-california-riverside"
+    },
+    {
+      "id": "eller-seminars:economics-seminar-empirical-mert-demirer-mit-sloan-school-management",
+      "title": "Economics Seminar (Empirical): Mert Demirer, MIT Sloan School of Management",
+      "org": "UA Department of Economics, Eller College",
+      "source": "eller-seminars",
+      "date": "2027-02-09",
+      "start": "15:30",
+      "end": "17:00",
+      "city": "Tucson",
+      "venue": "McClelland Hall Rm. 131",
+      "type": "Research seminar",
+      "cost": "Free",
+      "students": true,
+      "url": "https://eller.arizona.edu/events/economics-seminar-empirical-mert-demirer-mit-sloan-school-management"
     },
     {
       "id": "eller-seminars:economics-seminar-theory-adam-elga-princeton-university",
@@ -63,6 +47,51 @@
       "url": "https://eller.arizona.edu/events/economics-seminar-theory-adam-elga-princeton-university"
     },
     {
+      "id": "eller-seminars:economics-seminar-empirical-quan-le-harvard-business-school",
+      "title": "Economics Seminar (Empirical): Quan Le, Harvard Business School",
+      "org": "UA Department of Economics, Eller College",
+      "source": "eller-seminars",
+      "date": "2027-03-23",
+      "start": "15:30",
+      "end": "17:00",
+      "city": "Tucson",
+      "venue": "McClelland Hall Rm. 131",
+      "type": "Research seminar",
+      "cost": "Free",
+      "students": true,
+      "url": "https://eller.arizona.edu/events/economics-seminar-empirical-quan-le-harvard-business-school"
+    },
+    {
+      "id": "eller-seminars:economics-seminar-empirical-parinitha-sastry-wharton-school-university-pennsylvania",
+      "title": "Economics Seminar (Empirical): Parinitha Sastry, Wharton School of the University of Pennsylvania",
+      "org": "UA Department of Economics, Eller College",
+      "source": "eller-seminars",
+      "date": "2027-03-30",
+      "start": "15:30",
+      "end": "17:00",
+      "city": "Tucson",
+      "venue": "McClelland Hall Rm. 131",
+      "type": "Research seminar",
+      "cost": "Free",
+      "students": true,
+      "url": "https://eller.arizona.edu/events/economics-seminar-empirical-parinitha-sastry-wharton-school-university-pennsylvania"
+    },
+    {
+      "id": "eller-seminars:economics-seminar-empirical-andy-wu-university-melbourne",
+      "title": "Economics Seminar (Empirical): Andy Wu, University of Melbourne",
+      "org": "UA Department of Economics, Eller College",
+      "source": "eller-seminars",
+      "date": "2027-04-06",
+      "start": "15:30",
+      "end": "17:00",
+      "city": "Tucson",
+      "venue": "McClelland Hall Rm. 131",
+      "type": "Research seminar",
+      "cost": "Free",
+      "students": true,
+      "url": "https://eller.arizona.edu/events/economics-seminar-empirical-andy-wu-university-melbourne"
+    },
+    {
       "id": "eller-seminars:economics-seminar-theory-james-best-carnegie-mellon-university",
       "title": "Economics Seminar (Theory): James Best, Carnegie Mellon University",
       "org": "UA Department of Economics, Eller College",
@@ -76,6 +105,21 @@
       "cost": "Free",
       "students": true,
       "url": "https://eller.arizona.edu/events/economics-seminar-theory-james-best-carnegie-mellon-university"
+    },
+    {
+      "id": "eller-seminars:economics-seminar-empirical-meredith-fowlie-university-california-berkeley",
+      "title": "Economics Seminar (Empirical): Meredith Fowlie, University of California-Berkeley",
+      "org": "UA Department of Economics, Eller College",
+      "source": "eller-seminars",
+      "date": "2027-04-20",
+      "start": "15:30",
+      "end": "17:00",
+      "city": "Tucson",
+      "venue": "McClelland Hall Rm. 131",
+      "type": "Research seminar",
+      "cost": "Free",
+      "students": true,
+      "url": "https://eller.arizona.edu/events/economics-seminar-empirical-meredith-fowlie-university-california-berkeley"
     },
     {
       "id": "eller-seminars:economics-seminar-theory-ryan-oprea-university-california-berkeley",
@@ -114,8 +158,8 @@
       "name": "UA Economics seminars",
       "url": "https://eller.arizona.edu/event-categories/economics-seminars",
       "ok": true,
-      "count": 6,
-      "lastSuccess": "2026-12-16"
+      "count": 10,
+      "lastSuccess": "2026-12-17"
     },
     {
       "id": "eller-outlook",
@@ -123,15 +167,15 @@
       "url": "https://eller.arizona.edu/event-categories/economic-outlook",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-16"
+      "lastSuccess": "2026-12-17"
     },
     {
       "id": "asu-seminars",
       "name": "ASU Economics seminars",
       "url": "https://wpcarey.asu.edu/economics-degrees/seminars",
       "ok": true,
-      "count": 1,
-      "lastSuccess": "2026-12-16"
+      "count": 0,
+      "lastSuccess": "2026-12-17"
     }
   ]
 }
