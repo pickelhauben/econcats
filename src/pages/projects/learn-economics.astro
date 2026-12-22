@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import EconCatIllustration from '../../components/EconCatIllustration.astro';
+---
+<Layout title="Learn Economics" description="Interactive economics lessons from the EconCats, beginning with supply, demand, and market equilibrium.">
+<section class="page-intro wrap">
+  <p class="eyebrow"><a href="/projects">Projects</a> / Learn Economics</p>
+  <h1>Professor EconCat's <em>chalkboard.</em></h1>
+  <p class="lede">Economics is about how choices and constraints shape outcomes. Explore one idea at a time.</p>
+</section>
+<section class="section" id="demand">
+ <div class="wrap lesson-grid">
+  <div class="lesson-intro">
+   <div class="professor"><EconCatIllustration professor={true}/></div>
+   <p class="eyebrow">Lesson 01 · Supply and demand</p>
+   <h2>Why did coffee get <em>pricier?</em></h2>
+   <p>More students want coffee. At any given price, buyers want more cups. Demand shifts right; the supply curve stays the same. Change demand below and see how equilibrium responds.</p>
+   <p class="note">An illustrative linear market model, not real campus sales data.</p>
+  </div>
+  <div class="chalkboard">
+   <h3>Market equilibrium</h3>
+   <svg viewBox="0 0 360 246" role="img" aria-labelledby="graph-title graph-desc">
+    <title id="graph-title">Coffee supply and demand</title>
+    <desc id="graph-desc">Supply is fixed. Move the demand slider to see the equilibrium price and quantity change.</desc>
+    <g fill="#E2ECDF" font-size="12" font-family="Inter, system-ui"><text x="17" y="16">Price</text><text x="196" y="239" text-anchor="middle">Quantity</text><text x="15" y="38">14</text><text x="18" y="218">0</text><text x="324" y="229">10</text></g>
+    <path d="M44 28V214H340" stroke="#E2ECDF" fill="none" stroke-width="1.5"/>
+    <path d="M44 188L330 55" stroke="#8DC4A0" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M44 81L330 214" id="demand-line" stroke="#FFD396" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M44 134H158V214" id="eq-guide" stroke="#92A89E" stroke-width="1" stroke-dasharray="5 5" fill="none"/>
+    <circle id="eq-point" cx="158.4" cy="134.3" r="5" fill="#FFD396" stroke="#152d27" stroke-width="2"/>
+    <g fill="#8DC4A0" font-size="12"><text x="293" y="49">Supply</text></g><g fill="#FFD396" font-size="12"><text x="46" y="70" id="demand-label">Demand</text></g>
+   </svg>
+   <label for="demand-shift">Demand <span id="demand-value">10</span></label>
+   <input id="demand-shift" type="range" min="6" max="14" value="10" step="1"/>
+   <output id="market-output" for="demand-shift" aria-live="polite">Equilibrium price: 6 · Quantity: 4</output>
+   <p>Supply: P = 2 + Q<br/>Demand: P = <span id="demand-int">10</span> − Q</p>
+   <p class="takeaway"><strong>Takeaway:</strong> Holding supply constant, higher demand increases both equilibrium price and quantity.</p>
+  </div>
+ </div>
+</section>
+<section class="section"><div class="wrap"><p class="eyebrow">More to explore</p><h2>Next lessons</h2><p class="lede">Consumer preferences, opportunity cost and other topics can follow. Feedback and faculty review will help shape the series.</p><a class="btn" href="/projects">← Back to Projects</a></div></section>
+</Layout>
+<script>
+ const slider = document.querySelector<HTMLInputElement>('#demand-shift');
+ const line = document.querySelector<SVGPathElement>('#demand-line');
+ const dot = document.querySelector<SVGCircleElement>('#eq-point');
+ const guide = document.querySelector<SVGPathElement>('#eq-guide');
+ const label = document.querySelector<SVGTextElement>('#demand-label');
+ const intercept = document.querySelector('#demand-int');
+ const value = document.querySelector('#demand-value');
+ const output = document.querySelector('#market-output');
+ const x = (q: number) => 44 + q * 28.6;
+ const y = (p: number) => 214 - p * (186 / 14);
+ function render() {
+   if (!slider || !line || !dot || !guide || !label || !intercept || !value || !output) return;
+   const a = Number(slider.value), q = (a - 2) / 2, p = 2 + q, endQ = Math.min(10, a);
+   line.setAttribute('d', 'M' + x(0) + ' ' + y(a) + 'L' + x(endQ) + ' ' + y(a-endQ));
+   dot.setAttribute('cx', String(x(q))); dot.setAttribute('cy', String(y(p)));
+   guide.setAttribute('d', 'M44 ' + y(p) + 'H' + x(q) + 'V214');
+   label.setAttribute('y', String(Math.max(16, y(a) - 9)));
+   intercept.textContent = value.textContent = String(a);
+   output.textContent = 'Equilibrium price: ' + p + ' · Quantity: ' + q;
+ }
+ slider?.addEventListener('input', render); render();
+</script>
+<style>
+.lesson-grid{display:grid;gap:32px;align-items:start}.lesson-intro p{max-width:46ch}.professor{width:124px;margin-bottom:20px}.professor :global(svg){display:block;width:100%;height:auto}.note{font-size:.9rem;color:var(--muted)}.chalkboard{min-width:0;background:#1c3430;color:#fffef6;padding:clamp(16px,4vw,30px);border:1px solid #52796d;border-radius:8px}.chalkboard h3{font-family:var(--serif);font-size:clamp(22px,4vw,32px);margin:0 0 16px}.chalkboard svg{width:100%;height:auto;background:#152d27;border-radius:6px}.chalkboard label{display:flex;justify-content:space-between;margin:20px 0 12px;font-weight:600}.chalkboard input{width:100%;min-height:44px;accent-color:#8dc4a0}.chalkboard output{display:block;font-weight:600;line-height:1.5;margin-top:10px}.chalkboard p{color:#e2ecdf;line-height:1.5}.takeaway{border-top:1px solid #668477;padding-top:14px}.chalkboard input:focus-visible{outline:3px solid #ffd396;outline-offset:4px}@media(min-width:900px){.lesson-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px}}
+</style>
