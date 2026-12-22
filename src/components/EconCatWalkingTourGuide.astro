@@ -1,12 +1,8 @@
 ---
 // One instance per page. Uses the site's native Fraunces/Inter stack; no dependencies.
-// Install immediately before the home page's existing Closing call to action.
+// Mounted once in the shared site layout, outside document flow.
 ---
-<section class="mascot-band" aria-labelledby="mascot-title">
-<div class="container mascot-grid">
-<div><p class="eyebrow">Your EconCats tour guide</p><h2 id="mascot-title">Ask the EconCat.</h2><p class="intro">Find your way around the club, or take a minute at the chalkboard.</p></div>
-<div>
-
+<section class="mascot-band" aria-label="EconCat companion">
 <div class="pet-ui">
  <div id="pet-lane" class="pet-lane" data-pet-state="resting">
   <button class="pet-walker" type="button" id="mascot-trigger" aria-label="Ask the EconCat" aria-controls="mascot-board" aria-haspopup="dialog" aria-expanded="false">
@@ -15,8 +11,10 @@
  <ellipse cx="41" cy="70" rx="32" ry="3" fill="#779787" opacity=".35"/>
  <g stroke="#263e35" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
   <path d="M58 60q10 1 13-7c1-3 5-3 6 0q1 10-11 13l-9-1z" fill="#bf7946"/>
-  <path d="M59 46c7 4 9 13 7 18l-3 4h-6l-2-4h-8l-2 4h-7c-4-1-2-5 0-7l1-11z" fill="#d39559"/>
-  <path d="M34 48h16l-1 9-6 5-7-3z" fill="#f8dfb2" stroke="none"/>
+  <path d="M59 46c7 4 9 13 7 18l-3 4h-6l-2-4h-8l-2 4h-7c-4-1-2-5 0-7l1-11z" fill="#375D52"/>
+  <path d="M34 48h16l-1 9-6 5-7-3z" fill="#8DC4A0" stroke="none"/>
+  <path d="M47 54l2.6 4.8 5.4 2-5.4 2L47 68l-2.6-5.2-5.4-2 5.4-2z" fill="#F4EBDD" stroke="none"/>
+  <path d="M47 54v6.8h-8l5.4-2z" fill="#77B49A" stroke="none"/><path d="M47 60.8h8l-5.4 2L47 68z" fill="#1A3A6A" stroke="none"/>
   <path d="M16 31 15 13l-3-7 6 2 16 11q8-2 15 0L63 8l6-3-2 9-3 17q6 7 3 15l-5 7-7-1q-10 8-22 3l-8-4-7 2-5-8q-4-7 3-14z" fill="#dfa568"/>
   <path d="m20 26-1-12 10 8m24 0 10-9-1 13" fill="#edb69a" stroke-width="1.7"/>
   <path d="M16 40q8-6 15 1 11-7 24 0 5-6 11-4 2 9-4 15l-7-1q-11 9-24 3l-6-4-7 1q-4-4-2-11z" fill="#f8dfb2" stroke="none"/>
@@ -29,10 +27,8 @@
 </svg>
   </button>
  </div>
- <button class="pet-park" type="button" id="pet-park" aria-describedby="pet-status" hidden>Stay here</button>
- <p id="pet-status" class="pet-status">Tap or focus the EconCat to pause its walk. Open it for the quick tour.</p>
-
-</div></div>
+ <div class="pet-controls"><button class="pet-park" type="button" id="pet-park" aria-describedby="pet-status" hidden>Stay here</button><button class="pet-hide" type="button" id="pet-hide" aria-controls="pet-lane" aria-expanded="true">Hide pet</button></div>
+ <p id="pet-status" class="sr-only">Tap or focus the EconCat to pause its walk. Open it for the quick tour.</p>
 </div>
 <dialog class="board" id="mascot-board" aria-labelledby="board-title">
 <div class="board-inner">
@@ -106,12 +102,28 @@ if (trigger instanceof HTMLButtonElement && board instanceof HTMLDialogElement) 
   const park = document.querySelector('#pet-park');
   const status = document.querySelector('#pet-status');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const hidePet = document.querySelector('#pet-hide');
   if (lane instanceof HTMLElement && park instanceof HTMLButtonElement && status instanceof HTMLElement) {
     function updatePet(state: string) {
       lane!.dataset.petState = state;
-      park!.hidden = motion.matches;
-      park!.textContent = state === 'walking' ? 'Stay here' : state === 'paused' ? 'Resume the walk' : 'Walk again';
+      park!.hidden = motion.matches || lane!.hidden;
+      park!.textContent = state === 'walking' ? 'Pause' : state === 'paused' ? 'Resume' : 'Walk';
       status!.textContent = motion.matches ? 'The EconCat stays parked when reduced motion is on.' : state === 'walking' ? 'Hover or focus the EconCat to pause its walk.' : 'The EconCat is staying here. Open it for a quick tour.';
+    }
+    function setHidden(hidden: boolean) {
+      lane!.hidden = hidden;
+      updatePet('resting');
+      if (hidePet instanceof HTMLButtonElement) {
+        hidePet.textContent = hidden ? 'Show EconCat' : 'Hide pet';
+        hidePet.setAttribute('aria-expanded', String(!hidden));
+      }
+      try { sessionStorage.setItem('econcat-hidden', String(hidden)); } catch {}
+    }
+    if (hidePet instanceof HTMLButtonElement) {
+      hidePet.addEventListener('click', () => {
+        setHidden(!lane.hidden);
+      });
+      try { if (sessionStorage.getItem('econcat-hidden') === 'true') setHidden(true); } catch {}
     }
     park.addEventListener('click', () => updatePet(lane.dataset.petState === 'walking' ? 'paused' : 'walking'));
     trigger.addEventListener('animationend', (event) => {
@@ -123,7 +135,7 @@ if (trigger instanceof HTMLButtonElement && board instanceof HTMLDialogElement) 
     function startWhenVisible() {
       if (seenLane) return;
       seenLane = true;
-      if (!motion.matches && lane!.dataset.petState === 'resting') updatePet('walking');
+      if (!motion.matches && !lane!.hidden && lane!.dataset.petState === 'resting') updatePet('walking');
     }
     motion.addEventListener('change', () => updatePet('resting'));
     updatePet('resting');
@@ -142,4 +154,20 @@ if (trigger instanceof HTMLButtonElement && board instanceof HTMLDialogElement) 
 <style>
 .mascot-band { --deep:#1c3430; --esa-green:#375d52; --mint:#8dc4a0; --cream:#fffef6; --chalk:#e2ecdf; --new:#ffd396; }
 .container{max-width:70rem;margin:auto}.eyebrow.eyebrow{color:var(--mint);letter-spacing:.11em;text-transform:uppercase;font-size:.815rem;font-weight:700;margin:0 0 16px}h1,h2{font-family:Fraunces,Georgia,serif;letter-spacing:-.02em;line-height:1.08}h1{font-size:clamp(2.9rem,7vw,6rem);margin:0 0 16px}h1 em{color:var(--mint)}p{line-height:1.53}.intro{max-width:55ch}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.actions a{display:inline-flex;min-height:44px;padding:8px 16px;align-items:center;color:var(--deep);background:var(--cream);border:1px solid var(--cream);border-radius:4px;font-weight:700;text-decoration:none}.actions a+a{background:none;color:var(--cream)}.mascot-band{padding:32px 24px 48px}.mascot-band .eyebrow{color:var(--esa-green)}.mascot-grid{display:grid;gap:24px;align-items:center}.mascot-grid h2{margin:0;font-size:clamp(2rem,5vw,3.25rem)}.trigger{ display:flex;align-items:center;text-align:left;gap:16px;width:min(100%,27rem);padding:16px;border-radius:16px;border:1px solid #b2cab5;background:#e7efe4;color:var(--deep);font:inherit;cursor:pointer;min-height:88px}.trigger:hover{background:#dcebdc;border-color:var(--esa-green)}.trigger img,.stand-in{width:72px;height:72px;flex:0 0 72px;object-fit:contain}.trigger strong,.trigger small{display:block}.trigger small{font-size:.8125rem;margin-top:4px;color:#375d52}.open-arrow{margin-left:auto;font-size:1.125rem}.trigger:focus-visible,.close:focus-visible{outline:3px solid #2a6b58;outline-offset:4px}.close:focus-visible{outline-color:var(--new)}.board{width:min(36rem,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:1px solid #68857c;border-radius:16px;background:var(--deep);color:var(--cream);box-shadow:0 16px 45px #0b211c6b;overflow:auto;overscroll-behavior:contain}.board::backdrop{background:#132923b8}.board-inner{padding:clamp(16px,4vw,32px)}.board-head{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}.board-head h2{font-size:clamp(1.6rem,5vw,2.45rem);margin:0}.board-head .eyebrow{margin:0 0 8px}.close{display:grid;place-items:center;border:1px solid #82a595;color:var(--cream);background:transparent;border-radius:8px;font:inherit;font-size:1.5rem;line-height:1;width:44px;height:44px;flex:0 0 44px;cursor:pointer}.close:hover{background:#375d52}.board p{margin:16px 0}.chart{margin:16px 0 0}.chart-diagram{width:100%;height:auto;display:block;background:#152d27;border:1px solid #51746a;border-radius:8px}.diagram-label{font:15px Inter,system-ui,sans-serif}.line-key{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--chalk);font-size:.8125rem;padding-top:8px}.legend{display:inline-block;width:22px;margin-right:6px;border-top:2px solid currentColor;vertical-align:middle}.leg-s{color:#8dc4a0}.leg-a{color:#ffd396}.leg-b{color:#b8cbbf;border-top-style:dashed}.takeaway{line-height:1.5}.board .takeaway{margin-bottom:0;padding-top:12px;border-top:1px solid #648379}.private{font-size:.8125rem;color:#375d52}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}@media(min-width:760px){.mascot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}}@media(prefers-reduced-motion:reduce){.mascot-band,.mascot-band *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-.guide-choices{display:grid;gap:8px;margin-top:24px}.guide-action{min-height:48px;padding:8px 12px;text-align:left;border:1px solid #8cb1a0;border-radius:8px;background:#263f37;color:#fffef6;font:inherit;cursor:pointer}.guide-action.primary{background:#8dc4a0;color:#1c3430;font-weight:700}.guide-action:hover{border-color:#ffd396}.guide-action:focus-visible,.tour-list a:focus-visible{outline:3px solid #ffd396;outline-offset:3px}.tour-list{display:grid;gap:8px;list-style:none;padding:0;margin:16px 0 24px}.tour-list li{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;padding:12px;background:#263f37;border-radius:8px}.tour-num{font-size:.8125rem;font-weight:700;color:#a8d5b9}.tour-list a{color:#fffef6;font-weight:700;text-underline-offset:3px}.tour-list p{margin:4px 0 0;font-size:.91rem;color:#e2ecdf}.view-heading{margin:0;font:700 clamp(1.4rem,4vw,2rem)/1.12 Fraunces,Georgia,serif}.view-heading:focus{outline:none}.board section[hidden]{display:none}.pet-ui{min-width:0}.pet-lane{position:relative;overflow:hidden;padding:0;min-block-size:102px;border:1px solid #b2cab5;border-radius:16px;background:#e7efe4}.pet-lane::before{content:"";position:absolute;inset:78px 16px auto;border-top:1px dashed #81998b;pointer-events:none}.pet-walker{position:absolute;inset-block-start:8px;inset-inline-start:8px;width:84px;height:84px;display:grid;place-items:center;gap:0;padding:0;border:2px solid transparent;background:transparent;border-radius:12px;cursor:pointer;touch-action:manipulation}.pet-walker:hover{background:#dcebdc}.pet-walker:focus-visible,.pet-park:focus-visible{outline:3px solid #24634f;outline-offset:-3px}.pet-walker .stand-in,.pet-walker img{width:64px;height:64px;object-fit:contain;transform-origin:50% 83%;pointer-events:none}.pet-park{margin-top:8px;min-height:44px;padding:8px 12px;border:1px solid #54746a;background:#fffef6;color:#1c3430;border-radius:8px;font:inherit;cursor:pointer}.pet-park:disabled{cursor:default}.pet-status{margin:8px 0 0;color:#375d52;font-size:.8125rem}.pet-lane[data-pet-state=walking] .pet-walker,.pet-lane[data-pet-state=paused] .pet-walker{animation:pet-patrol 6.4s ease-in-out 1 both}.pet-lane[data-pet-state=walking] .stand-in,.pet-lane[data-pet-state=walking] .pet-walker img{animation:pet-steps .42s ease-in-out infinite alternate}.pet-lane[data-pet-state=paused] .pet-walker,.pet-lane:focus-within .pet-walker,.pet-lane:focus-within .pet-walker :is(.stand-in,img),.pet-lane[data-guide-open=true] .pet-walker,.pet-lane[data-guide-open=true] .pet-walker :is(.stand-in,img){animation-play-state:paused}@media(hover:hover){.pet-lane:hover .pet-walker,.pet-lane:hover .pet-walker :is(.stand-in,img){animation-play-state:paused}}@media(prefers-reduced-motion:reduce){.pet-lane .pet-walker,.pet-lane .pet-walker :is(.stand-in,img){animation:none!important}}@keyframes pet-patrol{0%,100%{inset-inline-start:8px}48%,52%{inset-inline-start:calc(100% - 92px)}}@keyframes pet-steps{0%{transform:translateY(0) rotate(-3deg)}100%{transform:translateY(-3px) rotate(3deg)}}</style>
+.guide-choices{display:grid;gap:8px;margin-top:24px}.guide-action{min-height:48px;padding:8px 12px;text-align:left;border:1px solid #8cb1a0;border-radius:8px;background:#263f37;color:#fffef6;font:inherit;cursor:pointer}.guide-action.primary{background:#8dc4a0;color:#1c3430;font-weight:700}.guide-action:hover{border-color:#ffd396}.guide-action:focus-visible,.tour-list a:focus-visible{outline:3px solid #ffd396;outline-offset:3px}.tour-list{display:grid;gap:8px;list-style:none;padding:0;margin:16px 0 24px}.tour-list li{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;padding:12px;background:#263f37;border-radius:8px}.tour-num{font-size:.8125rem;font-weight:700;color:#a8d5b9}.tour-list a{color:#fffef6;font-weight:700;text-underline-offset:3px}.tour-list p{margin:4px 0 0;font-size:.91rem;color:#e2ecdf}.view-heading{margin:0;font:700 clamp(1.4rem,4vw,2rem)/1.12 Fraunces,Georgia,serif}.view-heading:focus{outline:none}.board section[hidden]{display:none}.pet-ui{min-width:0}.pet-lane{position:relative;overflow:hidden;padding:0;min-block-size:102px;border:1px solid #b2cab5;border-radius:16px;background:#e7efe4}.pet-lane::before{content:"";position:absolute;inset:78px 16px auto;border-top:1px dashed #81998b;pointer-events:none}.pet-walker{position:absolute;inset-block-start:8px;inset-inline-start:8px;width:84px;height:84px;display:grid;place-items:center;gap:0;padding:0;border:2px solid transparent;background:transparent;border-radius:12px;cursor:pointer;touch-action:manipulation}.pet-walker:hover{background:#dcebdc}.pet-walker:focus-visible,.pet-park:focus-visible{outline:3px solid #24634f;outline-offset:-3px}.pet-walker .stand-in,.pet-walker img{width:64px;height:64px;object-fit:contain;transform-origin:50% 83%;pointer-events:none}.pet-park{margin-top:8px;min-height:44px;padding:8px 12px;border:1px solid #54746a;background:#fffef6;color:#1c3430;border-radius:8px;font:inherit;cursor:pointer}.pet-park:disabled{cursor:default}.pet-status{margin:8px 0 0;color:#375d52;font-size:.8125rem}.pet-lane[data-pet-state=walking] .pet-walker,.pet-lane[data-pet-state=paused] .pet-walker{animation:pet-patrol 6.4s ease-in-out 1 both}.pet-lane[data-pet-state=walking] .stand-in,.pet-lane[data-pet-state=walking] .pet-walker img{animation:pet-steps .42s ease-in-out infinite alternate}.pet-lane[data-pet-state=paused] .pet-walker,.pet-lane:focus-within .pet-walker,.pet-lane:focus-within .pet-walker :is(.stand-in,img),.pet-lane[data-guide-open=true] .pet-walker,.pet-lane[data-guide-open=true] .pet-walker :is(.stand-in,img){animation-play-state:paused}@media(hover:hover){.pet-lane:hover .pet-walker,.pet-lane:hover .pet-walker :is(.stand-in,img){animation-play-state:paused}}@media(prefers-reduced-motion:reduce){.pet-lane .pet-walker,.pet-lane .pet-walker :is(.stand-in,img){animation:none!important}}@keyframes pet-patrol{0%,100%{inset-inline-start:8px}48%,52%{inset-inline-start:calc(100% - 92px)}}@keyframes pet-steps{0%{transform:translateY(0) rotate(-3deg)}100%{transform:translateY(-3px) rotate(3deg)}}
+/* The pet is now independent of content flow. Only actual controls intercept clicks. */
+.mascot-band { padding:0; }
+.pet-ui { position:fixed; inset-inline:8px; bottom:calc(8px + env(safe-area-inset-bottom,0px)); z-index:40; height:132px; pointer-events:none; }
+.pet-lane { position:absolute; inset:0 0 44px; min-block-size:0; border:0; border-radius:0; background:transparent; overflow:visible; pointer-events:none; }
+.pet-lane::before { display:none; }
+.pet-lane[hidden] { display:none; }
+.pet-walker { inset-block-start:0; inset-inline-start:calc(100% - 84px); pointer-events:auto; background:#fffef6d9; border:1px solid #b2cab5; border-radius:50%; box-shadow:0 4px 14px #1c343024; }
+.pet-walker .stand-in { width:76px; height:76px; }
+.pet-controls { display:flex; position:absolute; inset-inline-end:0; bottom:0; gap:4px; pointer-events:none; }
+.pet-controls button { pointer-events:auto; margin:0; background:#fffef6; color:#1c3430; border:1px solid #54746a; border-radius:8px; min-height:44px; padding:6px 10px; font:600 12px Inter,system-ui,sans-serif; cursor:pointer; }
+.pet-controls button[hidden]{ display:none; }
+.pet-hide:focus-visible{outline:3px solid #24634f; outline-offset:-3px;}
+.pet-lane[data-pet-state=walking] .pet-walker,.pet-lane[data-pet-state=paused] .pet-walker{animation-duration:12s}
+@keyframes pet-patrol{0%,100%{inset-inline-start:calc(100% - 84px)}48%,52%{inset-inline-start:0px}}
+@media(max-width:480px){.pet-ui{height:118px;inset-inline:6px}.pet-lane{bottom:44px}.pet-walker{width:72px;height:72px;inset-inline-start:calc(100% - 72px)}.pet-walker .stand-in{width:64px;height:64px}@keyframes pet-patrol{0%,100%{inset-inline-start:calc(100% - 72px)}48%,52%{inset-inline-start:0px}}}
+</style>
