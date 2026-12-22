@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import EconCatWalkingTourGuide from '../components/EconCatWalkingTourGuide.astro';
 import EventCard from '../components/EventCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Logo from '../components/Logo.astro';
@@ -161,6 +162,8 @@ const orgs: { short: string; name: string; color: string; logo?: string; body: s
       </div>
     </div>
   </section>
+
+  <EconCatWalkingTourGuide />
 
   <!-- 9. Closing call to action -->
   <section class="closing">

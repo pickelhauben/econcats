@@ -1,0 +1,145 @@
+---
+// One instance per page. Uses the site's native Fraunces/Inter stack; no dependencies.
+// Install immediately before the home page's existing Closing call to action.
+---
+<section class="mascot-band" aria-labelledby="mascot-title">
+<div class="container mascot-grid">
+<div><p class="eyebrow">Your EconCats tour guide</p><h2 id="mascot-title">Ask the EconCat.</h2><p class="intro">Find your way around the club, or take a minute at the chalkboard.</p></div>
+<div>
+
+<div class="pet-ui">
+ <div id="pet-lane" class="pet-lane" data-pet-state="resting">
+  <button class="pet-walker" type="button" id="mascot-trigger" aria-label="Ask the EconCat" aria-controls="mascot-board" aria-haspopup="dialog" aria-expanded="false">
+   {/* Draft two: replace only this SVG with approved artwork; keep the button and label. */}
+   <svg class="stand-in" viewBox="0 0 84 76" aria-hidden="true" focusable="false">
+ <ellipse cx="41" cy="70" rx="32" ry="3" fill="#779787" opacity=".35"/>
+ <g stroke="#263e35" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M58 60q10 1 13-7c1-3 5-3 6 0q1 10-11 13l-9-1z" fill="#bf7946"/>
+  <path d="M59 46c7 4 9 13 7 18l-3 4h-6l-2-4h-8l-2 4h-7c-4-1-2-5 0-7l1-11z" fill="#d39559"/>
+  <path d="M34 48h16l-1 9-6 5-7-3z" fill="#f8dfb2" stroke="none"/>
+  <path d="M16 31 15 13l-3-7 6 2 16 11q8-2 15 0L63 8l6-3-2 9-3 17q6 7 3 15l-5 7-7-1q-10 8-22 3l-8-4-7 2-5-8q-4-7 3-14z" fill="#dfa568"/>
+  <path d="m20 26-1-12 10 8m24 0 10-9-1 13" fill="#edb69a" stroke-width="1.7"/>
+  <path d="M16 40q8-6 15 1 11-7 24 0 5-6 11-4 2 9-4 15l-7-1q-11 9-24 3l-6-4-7 1q-4-4-2-11z" fill="#f8dfb2" stroke="none"/>
+  <path d="M17 34q4-4 8-4m31 0q5-1 7 4m-25-13 2 7m5-7-1 7" fill="none" stroke="#925832" stroke-width="2"/>
+  <ellipse cx="30" cy="37" rx="4.8" ry="6.2" fill="#263e35" stroke="none"/><ellipse cx="53" cy="36.5" rx="4.8" ry="6.4" fill="#263e35" stroke="none"/>
+  <g fill="#fffaf0" stroke="none"><circle cx="31.5" cy="34.5" r="1.6"/><circle cx="54.5" cy="34" r="1.6"/></g>
+  <path d="m37 45 8-1-4 4zm4 3v2m0 0q-4 4-7 0m7 0q4 4 7-1" fill="none" stroke-width="1.8"/>
+  <path d="m22 43-4-1m4 5-4 .5m45-5 4-1m-4 5 4 .2" stroke="#925832" stroke-width="1.4"/>
+ </g>
+</svg>
+  </button>
+ </div>
+ <button class="pet-park" type="button" id="pet-park" aria-describedby="pet-status" hidden>Stay here</button>
+ <p id="pet-status" class="pet-status">Tap or focus the EconCat to pause its walk. Open it for the quick tour.</p>
+
+</div></div>
+</div>
+<dialog class="board" id="mascot-board" aria-labelledby="board-title">
+<div class="board-inner">
+<header class="board-head"><div><p class="eyebrow">EconCats · Site guide</p><h2 id="board-title">Where to first?</h2></div><form method="dialog"><button class="close" aria-label="Close EconCats guide" autofocus>×</button></form></header>
+<section data-mascot-view="menu" aria-labelledby="board-title">
+<p>New here? Start with a quick tour. Or stop by the chalkboard for a coffee-sized economics lesson.</p>
+<div class="guide-choices"><button class="guide-action primary" type="button" data-mascot-go="tour">Show me around <span aria-hidden="true">→</span></button><button class="guide-action" type="button" data-mascot-go="lesson">Try an econ lesson</button></div>
+</section>
+<section data-mascot-view="tour" aria-labelledby="tour-title" hidden>
+<h3 class="view-heading" id="tour-title" tabindex="-1">Your quick site tour</h3>
+<p>Three places to start. Open any stop, or close this whenever you're done.</p>
+<ol class="tour-list">
+<li><span class="tour-num" aria-hidden="true">01</span><div><a href="/events#upcoming">See what’s coming up</a><p>Find upcoming meetings, workshops and speaker events.</p></div></li>
+<li><span class="tour-num" aria-hidden="true">02</span><div><a href="/projects">Find projects and academic support</a><p>See where exam reviews, mentorship and other club projects live.</p></div></li>
+<li><span class="tour-num" aria-hidden="true">03</span><div><a href="/join#weekly-email">Get the weekly email</a><p>Find meeting details and get future updates. No application needed to attend a meeting.</p></div></li>
+</ol>
+<button class="guide-action" type="button" data-mascot-go="menu">← Back to guide</button>
+</section>
+<section data-mascot-view="lesson" aria-labelledby="lesson-title" hidden>
+<p class="eyebrow">Lesson 01 · Demand shifts</p><h3 class="view-heading" id="lesson-title" tabindex="-1">Why did coffee get pricier?</h3>
+<p>More students want the same campus coffee. At any given price, they’d buy more cups. That shifts <strong>the whole demand curve right</strong>.</p>
+<figure class="chart">
+<svg class="chart-diagram" viewBox="0 0 364 252" role="img" aria-labelledby="chart-title chart-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="chart-title">Campus coffee: an increase in demand</title>
+<desc id="chart-desc">Price per cup is the vertical axis; cups sold per hour is the horizontal axis. Demand after the change is to the right of demand before. It crosses the same supply curve at a higher price and a higher quantity.</desc>
+<g class="diagram-label" fill="#e2ecdf"><text x="16" y="25">Price per cup</text><text x="203" y="235" text-anchor="middle">Cups per hour</text></g>
+<path d="M51 41V205H346" fill="none" stroke="#e2ecdf" stroke-width="1.5"/>
+<path d="M51 133h132v72M51 115h176v90" fill="none" stroke="#7e988a" stroke-width="1" stroke-dasharray="3 5"/>
+<path d="M51 187 315 79" fill="none" stroke="#8dc4a0" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M51 79 315 187" fill="none" stroke="#b8cbbf" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
+<path d="M51 43 315 151" fill="none" stroke="#ffd396" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M120 93h47m-7-6 7 6-7 6" fill="none" stroke="#ffd396" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="183" cy="133" r="5" fill="#152d27" stroke="#b8cbbf" stroke-width="2.5"/>
+<circle cx="227" cy="115" r="5" fill="#ffd396" stroke="#152d27" stroke-width="2"/>
+<g class="diagram-label" font-weight="700"><text x="274" y="73" fill="#8dc4a0">Supply</text><text x="268" y="143" fill="#ffd396">After</text><text x="244" y="192" fill="#b8cbbf">Before</text></g>
+</svg>
+<figcaption class="line-key"><span><i aria-hidden="true" class="legend leg-s"></i>Supply stays put</span><span><i aria-hidden="true" class="legend leg-b"></i>Demand before</span><span><i aria-hidden="true" class="legend leg-a"></i>Demand after</span><span>Illustration, not campus sales data.</span></figcaption>
+</figure>
+<p class="takeaway"><strong>What changes?</strong> With supply unchanged, the new equilibrium price is higher and more cups are sold. A price change alone would move you along a demand curve, not shift it.</p>
+<p><button class="guide-action" type="button" data-mascot-go="menu">← Back to guide</button></p>
+</section>
+</div>
+</dialog>
+</section>
+<script>const trigger = document.querySelector('#mascot-trigger');
+const board = document.querySelector('#mascot-board');
+if (trigger instanceof HTMLButtonElement && board instanceof HTMLDialogElement) {
+  const views = Array.from(board.querySelectorAll('[data-mascot-view]'));
+  function show(view: string) {
+    for (const panel of views) {
+      if (panel instanceof HTMLElement) panel.hidden = panel.dataset.mascotView !== view;
+    }
+    if (view === 'menu') board?.querySelector<HTMLElement>('[data-mascot-go="tour"]')?.focus();
+    else board?.querySelector<HTMLElement>('#' + view + '-title')?.focus();
+  }
+  for (const control of board.querySelectorAll('[data-mascot-go]')) {
+    if (control instanceof HTMLButtonElement) control.addEventListener('click', () => show(control.dataset.mascotGo ?? 'menu'));
+  }
+  trigger.addEventListener('click', () => {
+    if (!board.open) {
+      board.showModal();
+      show('menu');
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+  });
+  board.addEventListener('close', () => {
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.focus();
+  });
+  const lane = document.querySelector('#pet-lane');
+  const park = document.querySelector('#pet-park');
+  const status = document.querySelector('#pet-status');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (lane instanceof HTMLElement && park instanceof HTMLButtonElement && status instanceof HTMLElement) {
+    function updatePet(state: string) {
+      lane!.dataset.petState = state;
+      park!.hidden = motion.matches;
+      park!.textContent = state === 'walking' ? 'Stay here' : state === 'paused' ? 'Resume the walk' : 'Walk again';
+      status!.textContent = motion.matches ? 'The EconCat stays parked when reduced motion is on.' : state === 'walking' ? 'Hover or focus the EconCat to pause its walk.' : 'The EconCat is staying here. Open it for a quick tour.';
+    }
+    park.addEventListener('click', () => updatePet(lane.dataset.petState === 'walking' ? 'paused' : 'walking'));
+    trigger.addEventListener('animationend', (event) => {
+      if (event.target === trigger && event.animationName === 'pet-patrol') updatePet('resting');
+    });
+    board.addEventListener('close', () => { delete lane.dataset.guideOpen; });
+    trigger.addEventListener('click', () => { lane.dataset.guideOpen = 'true'; });
+    let seenLane = false;
+    function startWhenVisible() {
+      if (seenLane) return;
+      seenLane = true;
+      if (!motion.matches && lane!.dataset.petState === 'resting') updatePet('walking');
+    }
+    motion.addEventListener('change', () => updatePet('resting'));
+    updatePet('resting');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          startWhenVisible();
+        }
+      }, { threshold: 0.35 });
+      observer.observe(lane);
+    } else startWhenVisible();
+  }
+}
+</script>
+<style>
+.mascot-band { --deep:#1c3430; --esa-green:#375d52; --mint:#8dc4a0; --cream:#fffef6; --chalk:#e2ecdf; --new:#ffd396; }
+.container{max-width:70rem;margin:auto}.eyebrow.eyebrow{color:var(--mint);letter-spacing:.11em;text-transform:uppercase;font-size:.815rem;font-weight:700;margin:0 0 16px}h1,h2{font-family:Fraunces,Georgia,serif;letter-spacing:-.02em;line-height:1.08}h1{font-size:clamp(2.9rem,7vw,6rem);margin:0 0 16px}h1 em{color:var(--mint)}p{line-height:1.53}.intro{max-width:55ch}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.actions a{display:inline-flex;min-height:44px;padding:8px 16px;align-items:center;color:var(--deep);background:var(--cream);border:1px solid var(--cream);border-radius:4px;font-weight:700;text-decoration:none}.actions a+a{background:none;color:var(--cream)}.mascot-band{padding:32px 24px 48px}.mascot-band .eyebrow{color:var(--esa-green)}.mascot-grid{display:grid;gap:24px;align-items:center}.mascot-grid h2{margin:0;font-size:clamp(2rem,5vw,3.25rem)}.trigger{ display:flex;align-items:center;text-align:left;gap:16px;width:min(100%,27rem);padding:16px;border-radius:16px;border:1px solid #b2cab5;background:#e7efe4;color:var(--deep);font:inherit;cursor:pointer;min-height:88px}.trigger:hover{background:#dcebdc;border-color:var(--esa-green)}.trigger img,.stand-in{width:72px;height:72px;flex:0 0 72px;object-fit:contain}.trigger strong,.trigger small{display:block}.trigger small{font-size:.8125rem;margin-top:4px;color:#375d52}.open-arrow{margin-left:auto;font-size:1.125rem}.trigger:focus-visible,.close:focus-visible{outline:3px solid #2a6b58;outline-offset:4px}.close:focus-visible{outline-color:var(--new)}.board{width:min(36rem,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:1px solid #68857c;border-radius:16px;background:var(--deep);color:var(--cream);box-shadow:0 16px 45px #0b211c6b;overflow:auto;overscroll-behavior:contain}.board::backdrop{background:#132923b8}.board-inner{padding:clamp(16px,4vw,32px)}.board-head{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}.board-head h2{font-size:clamp(1.6rem,5vw,2.45rem);margin:0}.board-head .eyebrow{margin:0 0 8px}.close{display:grid;place-items:center;border:1px solid #82a595;color:var(--cream);background:transparent;border-radius:8px;font:inherit;font-size:1.5rem;line-height:1;width:44px;height:44px;flex:0 0 44px;cursor:pointer}.close:hover{background:#375d52}.board p{margin:16px 0}.chart{margin:16px 0 0}.chart-diagram{width:100%;height:auto;display:block;background:#152d27;border:1px solid #51746a;border-radius:8px}.diagram-label{font:15px Inter,system-ui,sans-serif}.line-key{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--chalk);font-size:.8125rem;padding-top:8px}.legend{display:inline-block;width:22px;margin-right:6px;border-top:2px solid currentColor;vertical-align:middle}.leg-s{color:#8dc4a0}.leg-a{color:#ffd396}.leg-b{color:#b8cbbf;border-top-style:dashed}.takeaway{line-height:1.5}.board .takeaway{margin-bottom:0;padding-top:12px;border-top:1px solid #648379}.private{font-size:.8125rem;color:#375d52}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}@media(min-width:760px){.mascot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}}@media(prefers-reduced-motion:reduce){.mascot-band,.mascot-band *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+.guide-choices{display:grid;gap:8px;margin-top:24px}.guide-action{min-height:48px;padding:8px 12px;text-align:left;border:1px solid #8cb1a0;border-radius:8px;background:#263f37;color:#fffef6;font:inherit;cursor:pointer}.guide-action.primary{background:#8dc4a0;color:#1c3430;font-weight:700}.guide-action:hover{border-color:#ffd396}.guide-action:focus-visible,.tour-list a:focus-visible{outline:3px solid #ffd396;outline-offset:3px}.tour-list{display:grid;gap:8px;list-style:none;padding:0;margin:16px 0 24px}.tour-list li{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;padding:12px;background:#263f37;border-radius:8px}.tour-num{font-size:.8125rem;font-weight:700;color:#a8d5b9}.tour-list a{color:#fffef6;font-weight:700;text-underline-offset:3px}.tour-list p{margin:4px 0 0;font-size:.91rem;color:#e2ecdf}.view-heading{margin:0;font:700 clamp(1.4rem,4vw,2rem)/1.12 Fraunces,Georgia,serif}.view-heading:focus{outline:none}.board section[hidden]{display:none}.pet-ui{min-width:0}.pet-lane{position:relative;overflow:hidden;padding:0;min-block-size:102px;border:1px solid #b2cab5;border-radius:16px;background:#e7efe4}.pet-lane::before{content:"";position:absolute;inset:78px 16px auto;border-top:1px dashed #81998b;pointer-events:none}.pet-walker{position:absolute;inset-block-start:8px;inset-inline-start:8px;width:84px;height:84px;display:grid;place-items:center;gap:0;padding:0;border:2px solid transparent;background:transparent;border-radius:12px;cursor:pointer;touch-action:manipulation}.pet-walker:hover{background:#dcebdc}.pet-walker:focus-visible,.pet-park:focus-visible{outline:3px solid #24634f;outline-offset:-3px}.pet-walker .stand-in,.pet-walker img{width:64px;height:64px;object-fit:contain;transform-origin:50% 83%;pointer-events:none}.pet-park{margin-top:8px;min-height:44px;padding:8px 12px;border:1px solid #54746a;background:#fffef6;color:#1c3430;border-radius:8px;font:inherit;cursor:pointer}.pet-park:disabled{cursor:default}.pet-status{margin:8px 0 0;color:#375d52;font-size:.8125rem}.pet-lane[data-pet-state=walking] .pet-walker,.pet-lane[data-pet-state=paused] .pet-walker{animation:pet-patrol 6.4s ease-in-out 1 both}.pet-lane[data-pet-state=walking] .stand-in,.pet-lane[data-pet-state=walking] .pet-walker img{animation:pet-steps .42s ease-in-out infinite alternate}.pet-lane[data-pet-state=paused] .pet-walker,.pet-lane:focus-within .pet-walker,.pet-lane:focus-within .pet-walker :is(.stand-in,img),.pet-lane[data-guide-open=true] .pet-walker,.pet-lane[data-guide-open=true] .pet-walker :is(.stand-in,img){animation-play-state:paused}@media(hover:hover){.pet-lane:hover .pet-walker,.pet-lane:hover .pet-walker :is(.stand-in,img){animation-play-state:paused}}@media(prefers-reduced-motion:reduce){.pet-lane .pet-walker,.pet-lane .pet-walker :is(.stand-in,img){animation:none!important}}@keyframes pet-patrol{0%,100%{inset-inline-start:8px}48%,52%{inset-inline-start:calc(100% - 92px)}}@keyframes pet-steps{0%{transform:translateY(0) rotate(-3deg)}100%{transform:translateY(-3px) rotate(3deg)}}</style>
