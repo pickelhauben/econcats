@@ -15,14 +15,14 @@ const js = read('world/figure.js').replace(/^export /gm, '') + read('world/app.j
 const body = read('world/page.html').replace('{{SHELL}}', () => read('world/shell.html')).replace('{{TEXT}}', () => readable(data));
 fs.writeFileSync(path.join(out, 'world-of-economics.html'), `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>The World of Economics</title>
-<meta name="claude:search" content="Interactive layered map of economics for students. Move up from one person's choices to the global economy, and across eighteen research fields, to see definitions, example questions and how fields connect. Draft for review.">
+<meta name="claude:search" content="Interactive layered map of economics for students. Move up from one person's choices to the global economy, and across twenty-three research fields, to see definitions, example questions and how fields connect. Draft for review.">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <style>${fontCss}${site}:root{--header-h:0px}${css}</style></head><body><main>${body}</main>
 <script type="module">{${js}
 mount(document.getElementById('world'), ${JSON.stringify(data).replace(/</g, '\\u003c')});}</script></body></html>`);
 const tokens = Object.fromEntries([...(site + css).matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2]]).reverse());
 const flat = (s) => { for (let i = 0; i < 4; i++) s = s.replace(/var\((--[\w-]+)(?:,[^)]*)?\)/g, (m, k) => tokens[k] ?? m); return s; };
-for (const [name, g, px] of [['desktop', DESKTOP, 1], ['phone', PHONE, 2]]) {
+for (const [name, g, px] of [['desktop', DESKTOP, 1], ['phone', PHONE, 2.1]]) {
   const f = figure(data, g), m = linkMarkup(f.G, data.links.filter((l) => l.main));
   let s = f.svg.replace(/(<g class="floor" data-floor="(\d)">)/g, (x, a, n) => a + (m.floors[n] || '')).replace('<g class="rises">', '<g class="rises">' + m.rises)
     .replace(/<g class="(layer|node)" data-(?:l|f)="(\w+)"/g, (x, a, id) => `<g id="${a}-${id}" class="${a}"`);

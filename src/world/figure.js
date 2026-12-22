@@ -3,16 +3,19 @@
 //
 // Each layer is an open-centred square plate seen from above. A point on the plate is
 // (x, y); z is height. `t` walks around the plate: 0 left corner, 1 front, 2 right, 3 back.
-// Fields sit on half steps of t. Links between layers rise between those steps,
-// clear of the fields and their labels.
-const OUT = 208, IN = 98, MID = 153, A = 0.8654, THICK = 9;
-export const DESKTOP = { half: 98, gap: 160, glyph: 1, above: false, mark: 1, step: 0.25, lanes: [0, 1, -1, 2, -2], titles: 'side' };
-export const PHONE = { half: 130, gap: 260, glyph: 1.5, above: true, mark: 1.9, step: 0.35, lanes: [0, 1, 2, 3, 4], titles: 'top' };
-const SLOTS = { 3: [0, 1, 2], 4: [3.5, 0.5, 1.5, 2.5] };
+// Fields run left to right along the two front edges, on half steps of t. The back edge
+// holds one labelled exchange between people or organizations (t 3.5) and, when a field
+// from another layer also works here, that field's anchor (t 2.5). Links between layers
+// rise at quarter steps, clear of the fields and their names.
+const OUT = 208, IN = 98, MID = 153, THICK = 9, AGENT = 3.5, ANCHOR = 2.5;
+export const DESKTOP = { wide: 330, half: 62, gap: 112, glyph: 1, mark: 1, label: 20, side: true };
+export const PHONE = { wide: 360, half: 130, gap: 250, glyph: 1.4, mark: 1.9, label: 36, side: false };
+const SLOTS = { 3: [0, 1, 2], 4: [0, 0.5, 1.5, 2], 5: [0, 0.5, 1, 1.5, 2] };
+const STEP = 0.25, LANES = [0, 1, -1, 2, -2];
 const r1 = (n) => Math.round(n * 10) / 10;
 
 export function geometry(data, g = DESKTOP) {
-  const B = g.half / (2 * OUT);
+  const A = g.wide / (2 * OUT), B = g.half / (2 * OUT);
   const p = (x, y, z = 0) => [(x - y) * A, (x + y) * B - z];
   const corners = (m) => [[-m, m], [m, m], [m, -m], [-m, -m]];
   const ring = (t, m = MID) => {
@@ -25,15 +28,17 @@ export function geometry(data, g = DESKTOP) {
     cy[l.n] = i * g.gap;
     l.fields.forEach((id, k) => {
       const t = SLOTS[l.fields.length][k], [x, y] = p(...ring(t));
-      at[id] = { id, t, layer: l.n, x, y: y + cy[l.n], back: t > 2 };
+      at[id] = { id, t, layer: l.n, x, y: y + cy[l.n] };
     });
   });
-  return { g, B, p, corners, ring, cy, at };
+  const [ax, ay] = p(...ring(ANCHOR));
+  const anchor = (n) => ({ t: ANCHOR, layer: n, x: ax, y: ay + cy[n] });
+  return { g, A, B, anchor, p, corners, ring, cy, at };
 }
 
 /* ---------- small solids ---------- */
-function kit(G) {
-  const { p, B } = G, s = G.g.glyph;
+function kit(G, s = G.g.glyph) {
+  const { p, A, B } = G;
   const q = (x, y, z = 0) => { const [a, b] = p(x * s, y * s, z * s); return `${r1(a)} ${r1(b)}`; };
   const face = (c, ...pts) => `<path class="${c}" d="M${pts.map((v) => q(...v)).join('L')}Z"/>`;
   const line = (c, ...pts) => `<path class="${c}" d="M${pts.map((v) => q(...v)).join('L')}"/>`;
@@ -54,10 +59,21 @@ function kit(G) {
     return `<path class="f1 ${hot}" d="M${r1(cx - 5 * s)} ${r1(y0)}v${u(-9)}a${u(5)} ${u(5)} 0 0 1 ${u(10)} 0v${u(9)}a${u(5)} ${u(1.8)} 0 0 1 ${u(-10)} 0Z"/><circle class="f1 ${hot}" cx="${r1(cx)}" cy="${r1(y0 - 18.5 * s)}" r="${u(4)}"/>`;
   };
   const home = (x, y, w = 16, hot = '') => box(x, y, 0, w, w, w * 0.6, hot) + roof(x, y, w * 0.6, w, w, w * 0.55, hot);
-  return { face, line, box, cyl, roof, man, home };
+  /** One arrow on the floor: who gives something to whom. */
+  const give = (x1, y1, x2, y2) => {
+    const [a, b] = p(x1 * s, y1 * s), [c, e] = p(x2 * s, y2 * s), n = Math.hypot(c - a, e - b), ux = (c - a) / n, uy = (e - b) / n, h = 5 * s;
+    return `<path class="give" d="M${r1(a)} ${r1(b)}L${r1(c - ux * h)} ${r1(e - uy * h)}"/><path class="give-h" d="M${r1(c)} ${r1(e)}L${r1(c - ux * h - uy * h * 0.55)} ${r1(e - uy * h + ux * h * 0.55)}L${r1(c - ux * h + uy * h * 0.55)} ${r1(e - uy * h - ux * h * 0.55)}Z"/>`;
+  };
+  const deal = () => give(6, 28, 28, 6) + give(-6, -28, -28, -6);
+  return { face, line, box, cyl, roof, man, home, give, deal };
 }
 
 const GLYPH = {
+  micro: (k) => k.man(-18, 8) + k.box(0, 0, 0, 14, 14, 9) + k.cyl(0, 0, 9, 4, 6, 'hot') + k.man(17, -9),
+  business: (k) => k.box(-13, 13, 0, 13, 13, 9) + k.box(13, -13, 0, 13, 13, 9) + k.line('ln2', [-13, 13, 9], [-13, 13, 17], [13, -13, 17], [13, -13, 9]) + k.line('ln2', [0, 0, 17], [0, 0, 22]) + k.box(0, 0, 22, 14, 14, 10, 'hot'),
+  inequality: (k) => k.box(-16, 16, 0, 13, 13, 4) + k.man(-16, 16, '', 4) + k.box(0, 0, 0, 13, 13, 11) + k.man(0, 0, '', 11) + k.box(16, -16, 0, 13, 13, 24, 'hot') + k.man(16, -16, '', 24),
+  history: (k) => k.box(0, 0, 0, 44, 18, 4) + k.cyl(-16, 0, 4, 4, 22) + k.cyl(-1, 0, 4, 4, 32, 'hot') + k.cyl(14, 0, 4, 4, 12),
+  systems: (k) => k.box(-14, 10, 0, 18, 18, 14) + k.box(14, -14, 0, 9, 9, 9, 'hot') + k.box(4, -18, 0, 9, 9, 9) + k.box(20, -4, 0, 9, 9, 9) + k.line('ln2', [-5, 5, 14], [8, -8, 14]),
   behavioral: (k) => k.box(-13, 12, 0, 13, 13, 7) + k.box(14, -14, 0, 13, 13, 26, 'hot') + k.man(8, 14),
   education: (k) => k.box(-6, 6, 0, 30, 22, 6) + k.box(-6, 6, 6, 26, 20, 6, 'hot') + k.box(-6, 6, 12, 28, 21, 6) + k.man(16, -14),
   labor: (k) => k.man(-14, 4) + k.box(2, 0, 0, 15, 26, 11, 'hot') + k.man(20, -2),
@@ -77,14 +93,29 @@ const GLYPH = {
   trade: (k) => k.box(-8, -10, 0, 30, 12, 11) + k.box(-8, -10, 11, 30, 12, 11, 'hot') + k.box(4, 8, 0, 30, 12, 11) + k.line('ln', [-4, 14, 0], [-4, 14, 11]) + k.line('ln', [4, 14, 0], [4, 14, 11]) + k.line('ln', [12, 14, 0], [12, 14, 11]),
   intlfinance: (k) => k.cyl(-14, 14, 0, 11, 6) + k.cyl(14, -14, 0, 11, 6, 'hot') + k.line('ln2', [-10, 8, 14], [0, -2, 24], [10, -12, 14]) + k.line('ln', [10, -7, 14], [10, -12, 14], [6, -12, 18]),
 };
-// Unnamed agents that give each layer its scale. [t, drawing]
-const AGENTS = {
-  1: [[0, (k) => k.home(-6, 0, 17) + k.man(12, -2) + k.man(16, 8)], [2, (k) => k.man(-4, 4) + k.man(8, -2)]],
-  2: [[0, (k) => k.box(0, 0, 0, 20, 16, 12) + k.box(0, 9, 12, 22, 5, 2)], [2, (k) => k.man(-8, 6) + k.man(2, 2) + k.man(12, -2)]],
-  3: [[0, (k) => k.man(-8, 4) + k.man(2, 2) + k.man(12, 0)], [2, (k) => k.box(0, 0, 0, 14, 14, 12) + k.man(0, 0, '', 12)]],
-  4: [[3.5, (k) => k.home(-8, 6, 12) + k.home(8, -6, 12)], [2.5, (k) => k.cyl(-14, -8, 0, 2.4, 22) + k.box(0, 0, 0, 24, 14, 11)]],
-  5: [[3.5, (k) => k.face('f2', [-20, 6, 4], [16, 6, 4], [10, 6, 0], [-14, 6, 0]) + k.box(-2, 2, 4, 30, 9, 4) + k.box(-8, 2, 8, 8, 8, 8)], [2.5, (k) => k.cyl(0, 0, 0, 15, 2) + k.cyl(0, 0, 2, 8, 2)]],
+const ACTOR = {
+  person: (k) => k.man(0, 0), people: (k) => k.man(-9, 5) + k.man(9, -5) + k.man(5, 9), home: (k) => k.home(0, 0, 22),
+  firm: (k) => k.cyl(-10, -8, 0, 3, 28) + k.box(0, 0, 0, 26, 20, 16), gov: GLYPH.public, bank: GLYPH.money, clinic: GLYPH.health, court: GLYPH.law, archive: (k) => k.box(0, 0, 0, 28, 20, 7) + k.box(0, 0, 7, 24, 18, 7, 'hot') + k.box(0, 0, 14, 27, 19, 7),
+  school: (k) => k.box(0, 0, 0, 34, 20, 15) + k.roof(0, 0, 15, 34, 20, 9, 'hot') + k.line('ln', [0, 0, 24], [0, 0, 38]) + k.face('hotline', [0, 0, 38], [9, 0, 35], [0, 0, 31]),
 };
+// One exchange per layer, so each plate has people on it. The names are in world.json (agents).
+const AGENTS = {
+  1: (k) => k.man(-17, 17) + k.deal() + k.man(17, -17),
+  2: (k) => k.box(17, -17, 0, 16, 16, 12, 'hot') + k.deal() + k.man(-17, 17),
+  3: (k) => k.box(17, -17, 0, 12, 12, 8) + k.man(17, -17, '', 8) + k.deal() + k.man(-24, 12) + k.man(-15, 21),
+  4: (k) => k.cyl(12, -26, 0, 2.6, 24) + k.box(18, -18, 0, 17, 17, 12) + k.deal() + k.home(-18, 18, 15),
+  5: (k) => k.box(18, -18, 0, 16, 16, 12) + k.deal() + k.box(-18, 18, 0, 16, 16, 12, 'hot'),
+};
+
+/** Who gives what to whom, for the side panel. The only place besides AGENTS where arrows appear. */
+export function scene(data, id) {
+  const [ka, na, kb, nb, ab, ba] = data.fields[id].scene, A = 0.8, B = 0.22, W = 340;
+  const p = (x, y, z = 0) => [(x - y) * A, (x + y) * B - z], k = kit({ p, A, B, g: { glyph: 1.35 } });
+  const who = (kind, x) => `<g transform="translate(${x} 74)">${ACTOR[kind](k)}</g>`;
+  const arrow = (x1, x2, y) => { const s = Math.sign(x2 - x1); return `<path class="give" d="M${x1} ${y}H${x2 - s * 8}"/><path class="give-h" d="M${x2} ${y}L${x2 - s * 9} ${y - 5}V${y + 5}Z"/>`; };
+  const txt = (x, y, t, c = '') => `<text class="${c}" x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
+  return `<svg class="we-scene" viewBox="0 0 ${W} 116" role="img" aria-label="${na} gives ${nb}: ${ab}. ${nb} gives ${na}: ${ba}.">${who(ka, 46)}${who(kb, W - 46)}${arrow(98, W - 98, 46)}${arrow(W - 98, 98, 64)}${txt(W / 2, 36, ab)}${txt(W / 2, 84, ba)}${txt(46, 110, na, 'nm')}${txt(W - 46, 110, nb, 'nm')}</svg>`;
+}
 
 /* ---------- plates ---------- */
 function plate(G, n) {
@@ -108,12 +139,11 @@ function along(G, from, to, n) {
   return pts;
 }
 const d = (pts) => 'M' + pts.map(([x, y]) => `${r1(x)} ${r1(y)}`).join('L');
-function marker(G, type, t, dir, n) {
-  const k = G.g.mark, [x, y] = lane(G, t, n);
+function marker(G, type, t, n) { // same mark at both ends: a link between fields has no direction
+  const k = G.g.mark, [x, y] = lane(G, t, n), q = 4 * k;
   if (type === 'idea') return `<circle class="end" cx="${r1(x)}" cy="${r1(y)}" r="${3.4 * k}"/>`;
-  const [bx, by] = lane(G, t - dir * 0.08, n), len = Math.hypot(x - bx, y - by), ux = (x - bx) / len, uy = (y - by) / len, L = 10 * k, W = 5 * k;
-  if (type === 'rule') { const q = 4 * k; return `<rect class="end" x="${r1(x - q)}" y="${r1(y - q)}" width="${2 * q}" height="${2 * q}"/>`; }
-  return `<path class="end" d="M${r1(x + ux * L * 0.5)} ${r1(y + uy * L * 0.5)}L${r1(x - ux * L * 0.5 - uy * W)} ${r1(y - uy * L * 0.5 + ux * W)}L${r1(x - ux * L * 0.5 + uy * W)} ${r1(y - uy * L * 0.5 - ux * W)}Z"/>`;
+  if (type === 'rule') return `<rect class="end" x="${r1(x - q)}" y="${r1(y - q)}" width="${2 * q}" height="${2 * q}"/>`;
+  return `<path class="end" d="M${r1(x - q * 1.5)} ${r1(y)}L${r1(x)} ${r1(y - q * 1.1)}L${r1(x + q * 1.5)} ${r1(y)}L${r1(x)} ${r1(y + q * 1.1)}Z"/>`;
 }
 /** Split one link into floor pieces per layer and, if it changes layer, a vertical piece. */
 export function route(G, link, lift = 0) {
@@ -122,59 +152,71 @@ export function route(G, link, lift = 0) {
   // Shortest way round; ties go by the front, where nothing hides the line.
   const dir = gap === 0 ? (a.t >= 1 && a.t < 3 ? -1 : 1) : gap < 2 ? 1 : gap > 2 ? -1 : a.t < 1 || a.t > 3 ? 1 : -1;
   const span = gap === 0 ? 0 : dir > 0 ? gap : gap - 4;
-  const floors = [], ends = 0.2;
-  const from = a.t, to = a.t + span;
+  const floors = [], ends = 0.2, from = a.t + dir * ends, to = a.t + span, cls = `ln-${link.type}`;
+  const floor = (n, t1, t2, mark) => floors.push([n, `<path class="${cls}" d="${d(along(G, t1, t2, n))}"/>` + marker(G, link.type, mark, n)]);
   if (a.layer === b.layer) {
     const e = to - dir * ends;
-    floors.push([a.layer, `<path class="ln-${link.type}" d="${d(along(G, from + dir * (link.type === 'idea' ? ends : 0), e, a.layer))}"/>` + marker(G, link.type, e, dir, a.layer) + (link.type === 'idea' ? marker(G, 'idea', from + dir * ends, dir, a.layer) : '')]);
+    floors.push([a.layer, `<path class="${cls}" d="${d(along(G, from, e, a.layer))}"/>` + marker(G, link.type, from, a.layer) + marker(G, link.type, e, a.layer)]);
     return { floors, rise: '', at: null };
   }
-  const tv = from + dir * (G.g.step + lift * 0.045);
-  const inDir = Math.sign(to - tv) || -dir, e = to - inDir * ends;
+  const tv = a.t + dir * (STEP + lift * 0.045), e = to - (Math.sign(to - tv) || -dir) * ends;
   const up = lane(G, tv, a.layer), dn = lane(G, tv, b.layer);
-  floors.push([a.layer, `<path class="ln-${link.type}" d="${d(along(G, from, tv, a.layer))}"/>`]);
-  floors.push([b.layer, `<path class="ln-${link.type}" d="${d(along(G, tv, e, b.layer))}"/>` + marker(G, link.type, e, inDir, b.layer)]);
-  return { floors, at: ((from + dir * G.g.step) % 4 + 4) % 4, rise: `<path class="halo" d="${d([up, dn])}"/><path class="ln-${link.type}" d="${d([up, dn])}"/>` + (link.type === 'idea' ? `<circle class="end" cx="${r1(up[0])}" cy="${r1(up[1])}" r="${3.4 * G.g.mark}"/>` : '') };
+  floor(a.layer, from, tv, from);
+  floor(b.layer, tv, e, e);
+  return { floors, at: ((a.t + dir * STEP) % 4 + 4) % 4, rise: `<path class="halo" d="${d([up, dn])}"/><path class="${cls}" d="${d([up, dn])}"/>` };
 }
 
 /* ---------- whole figure ---------- */
-const ROD = [-27, -9, 9, 27], ROD_LABEL = [-262, -92, 78, 250];
+const ROD = [-32, -16, 0, 16, 32], ROD_LABEL = [-262, -146, -22, 104, 248];
+export const rodLabel = (i) => ROD_LABEL[i];
 export function bounds(data, g) {
   const last = (data.layers.length - 1) * g.gap;
-  return g.titles === 'side' ? [-560, -112, 928, last + 112 + g.half + 88] : [-372, -168, 744, last + 168 + g.half + 40];
+  return g.side ? [-512, -76, 862, last + 76 + g.half + 54] : [-372, -160, 744, last + 160 + g.half + 30];
 }
-export const crop = (G, n) => [-372, G.cy[n] - 172, 744, 172 + G.g.half + 24];
+export const crop = (G, n) => [-372, G.cy[n] - 142, 744, 142 + G.g.half + 30];
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const put = (x, y, s) => `<g transform="translate(${r1(x)} ${r1(y)})">${s}</g>`;
+const pad = (G, c = 1) => { const x = 46 * c * Math.min(1.25, G.g.glyph); return `<ellipse class="pad" rx="${r1(x)}" ry="${r1(x * G.B / G.A)}"/>`; };
+
+/** The selected field's anchor on another layer it reaches: same drawing, same name, copper outline. */
+export function anchor(data, G, id, n) {
+  const o = G.anchor(n);
+  return put(o.x, o.y, pad(G, 0.85) + GLYPH[id](kit(G, G.g.glyph * 0.72)));
+}
+export const anchorName = (data, G, id, n) => { const o = G.anchor(n); return `<text class="lab" text-anchor="middle" x="${r1(o.x)}" y="${r1(o.y + G.g.label - 2)}">${esc(data.fields[id].label)}</text>`; };
+/** The line beside the plates that ties one field's places together. */
+export function rail(G, layers) {
+  const x = G.g.side ? G.g.wide + 9 : G.g.wide + 5, ys = layers.map((n) => G.cy[n]);
+  return `<path class="rail" d="M${x} ${Math.min(...ys)}V${Math.max(...ys)}"/>` + ys.map((y) => `<circle class="rail-dot" cx="${x}" cy="${y}" r="${4 * G.g.mark}"/>`).join('');
+}
 
 export function figure(data, g = DESKTOP, { labels = true } = {}) {
   const G = geometry(data, g), k = kit(G), last = (data.layers.length - 1) * g.gap;
-  const up = [...data.layers].reverse(); // paint from the bottom layer up
-  const put = (x, y, s) => `<g transform="translate(${r1(x)} ${r1(y)})">${s}</g>`;
   const rods = (y1, y2) => data.methods.map((m, i) => `<path class="rod" data-m="${m.id}" d="M${ROD[i]} ${r1(y1)}V${r1(y2)}"/>`).join('');
   const names = data.layers.flatMap((l) => l.fields.map((id) => {
-    const o = G.at[id], dy = g.above ? (o.back ? -46 * g.glyph - 8 : 40) : o.back ? 17 : 22;
-    return `<text class="lab" data-f="${id}" data-l="${l.n}" text-anchor="middle" x="${r1(o.x)}" y="${r1(o.y + dy)}">${data.fields[id].label.replace('&', '&amp;')}</text>`;
+    const o = G.at[id];
+    return `<text class="lab" data-f="${id}" data-l="${l.n}" text-anchor="middle" x="${r1(o.x)}" y="${r1(o.y + g.label)}">${esc(data.fields[id].label)}</text>`;
   })).join('');
-  let s = `<g class="rods">${rods(last + g.half + 28, last)}</g>`;
-  up.forEach((l) => {
-    const y0 = G.cy[l.n], nodes = l.fields.map((id) => G.at[id]).sort((a, b) => a.y - b.y);
-    const items = [
-      ...nodes.map((o) => ({ y: o.y, s: `<g class="node" data-f="${o.id}">${put(o.x, o.y, `<ellipse class="pad" rx="${46 * Math.min(1.35, g.glyph)}" ry="${r1(46 * Math.min(1.35, g.glyph) * G.B / A)}"/>` + GLYPH[o.id](k))}` + '</g>' })),
-      ...AGENTS[l.n].map(([t, draw]) => { const [x, y] = G.p(...G.ring(t)); return { y: y + y0, s: `<g class="agent">${put(x, y + y0, draw(k))}</g>` }; }),
-    ].sort((a, b) => a.y - b.y);
-    s += `<g class="layer" data-l="${l.n}">${plate(G, l.n).replace('<g class="slab">', '<g class="ink"><g class="slab">')}<g class="floor" data-floor="${l.n}"></g>${items.map((i) => i.s).join('')}`;
+  let s = `<g class="rods">${rods(last + g.half + 20, last)}</g>`;
+  [...data.layers].reverse().forEach((l) => { // paint from the bottom layer up
+    const y0 = G.cy[l.n], nodes = l.fields.map((id) => G.at[id]).sort((a, b) => a.y - b.y), [ax, ay] = G.p(...G.ring(AGENT));
+    s += `<g class="layer" data-l="${l.n}">${plate(G, l.n).replace('<g class="slab">', '<g class="ink"><g class="slab">')}<g class="floor" data-floor="${l.n}"></g>` +
+      `<g class="agent">${put(ax, ay + y0, AGENTS[l.n](k))}${labels && !g.side ? `<text class="who" x="-366" y="${r1(ay + y0 - 36 * g.glyph)}">${esc(l.agents)}</text>` : ''}</g><g class="gslot" data-g="${l.n}"></g>` +
+      nodes.map((o) => `<g class="node" data-f="${o.id}">${put(o.x, o.y, pad(G) + GLYPH[o.id](k))}</g>`).join('');
     if (labels) {
-      const side = g.titles === 'side', x = side ? -524 : -366, y = side ? y0 - 6 : y0 - 118, lh = side ? 21 : 33;
-      s += `<g class="title">${side ? `<text class="num" x="-558" y="${y0 + 8}">${l.n}</text>` : ''}` +
-        l.short.map((w, i) => `<text class="tl" x="${x}" y="${y + i * lh}">${!side && i === 0 ? `<tspan class="n2">${l.n}</tspan> ` : ''}${w.replace('&', '&amp;')}</text>`).join('') + '</g>';
+      const x = g.side ? -478 : -366, y = g.side ? y0 - 3 : y0 - 122, lh = g.side ? 19 : 32;
+      s += `<g class="title">${g.side ? `<text class="num" x="-510" y="${y0 + 11}">${l.n}</text>` : ''}` +
+        l.short.map((w, i) => `<text class="tl" x="${x}" y="${y + i * lh}">${!g.side && i === 0 ? `<tspan class="n2">${l.n}</tspan> ` : ''}${esc(w)}</text>`).join('') + (g.side ? `<text class="who" x="${x}" y="${y + 2 * lh}">${esc(l.agents)}</text>` : '') + '</g>';
     }
     s += '</g></g>';
     s += `<g class="rods">${rods(y0, l.n === data.layers.length ? y0 - g.half * 0.9 : y0 - g.gap)}</g>`;
   });
-  if (labels && g.titles === 'side') {
-    const y = last + g.half + 28;
-    s += `<g class="mlabels">` + data.methods.map((m, i) => `<g data-m="${m.id}"><path class="rod" data-m="${m.id}" d="M${ROD[i]} ${y}L${ROD_LABEL[i]} ${y + 18 }V${y + 24}"/><text class="lab" text-anchor="middle" x="${ROD_LABEL[i]}" y="${y + 41}">${{ history: 'Economic history', econometrics: 'Econometrics', theory: 'Math &amp; theory', experiments: 'Experiments' }[m.id]}</text></g>`).join('') + `<text class="tl" x="-524" y="${y + 41}">Methods</text></g>`;
+  if (labels && g.side) {
+    const y = last + g.half + 20;
+    s += '<g class="mlabels">' + data.methods.map((m, i) => `<g data-m="${m.id}"><path class="rod" data-m="${m.id}" d="M${ROD[i]} ${y}L${ROD_LABEL[i]} ${y + 9}V${y + 12}"/><text class="lab" text-anchor="middle" x="${ROD_LABEL[i]}" y="${y + 27}">${m.label}</text></g>`).join('') + `<text class="tl" x="-478" y="${y + 27}">Toolkits</text></g>`;
   }
-  s += `<g class="rises"></g><g class="names">${labels ? names : ''}</g>`; // names last: links pass behind them
+  s += `<g class="rails"></g><g class="rises"></g><g class="names">${labels ? names : ''}</g><g class="gnames"></g>`; // names last: links pass behind them
   return { svg: s, G, box: bounds(data, g) };
 }
 
@@ -185,7 +227,7 @@ export function linkMarkup(G, links, cls = '') {
   links.forEach((l) => {
     // Links that would rise at the same corner sit side by side instead.
     const key = route(G, l).at, n = key === null ? 0 : (seen[key] = (seen[key] ?? -1) + 1);
-    const r = route(G, l, G.g.lanes[n] ?? 0);
+    const r = route(G, l, LANES[n] ?? 0);
     r.floors.forEach(([n2, m]) => { floors[n2] = (floors[n2] || '') + `<g class="link ${cls}" data-t="${l.type}">${m}</g>`; });
     if (r.rise) rises += `<g class="link ${cls}" data-t="${l.type}">${r.rise}</g>`;
   });
@@ -193,14 +235,17 @@ export function linkMarkup(G, links, cls = '') {
 }
 
 export const layerOf = (data, id) => data.layers.find((l) => l.fields.includes(id));
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 /** Everything in the module as plain, semantic HTML: the no-script and read-as-text version. */
 export function readable(data) {
+  const name = (id) => esc(data.fields[id].name), layer = (n) => data.layers.find((x) => x.n === +n);
   return [...data.layers].reverse().map((l) => `<section><h3>${l.n}. ${esc(l.name)}</h3><p>${esc(l.about)} ${esc(l.question)}</p><dl>` + l.fields.map((id) => {
-    const f = data.fields[id];
-    const con = data.links.filter((k) => k.a === id || k.b === id).map((k) => `<li><strong>${esc(data.fields[k.a === id ? k.b : k.a].name)}</strong> (${data.types[k.type].name.toLowerCase()}): ${esc(k.note)}</li>`).join('');
-    const sp = Object.entries(f.spans).map(([n, q]) => `<li>${esc(data.layers.find((x) => x.n == n).name)}: ${esc(q)}</li>`).join('');
-    return `<dt>${esc(f.name)}</dt><dd><p>${esc(f.what)}</p><p>Example question: ${esc(f.question)}</p><p>Connections</p><ul>${con}</ul><p>Also asked at other scales</p><ul>${sp}</ul></dd>`;
-  }).join('') + '</dl></section>').join('') + `<section><h3>Methods used at every scale</h3><dl>${data.methods.map((m) => `<dt>${esc(m.name)}</dt><dd><p>${esc(m.what)}</p><p>Example question: ${esc(m.question)}</p></dd>`).join('')}</dl></section>` +
-  `<section><h3>One example: from a paycheck to the whole economy</h3><ol>${data.tour.map((t) => `<li><strong>${esc(data.fields[t.field].name)}. ${esc(t.title)}</strong> ${esc(t.text)} ${esc(t.care)}</li>`).join('')}</ol></section>`;
+    const f = data.fields[id], [, na, , nb, ab, ba] = f.scene;
+    const con = data.links.filter((k) => k.a === id || k.b === id).map((k) => `<li><strong>${name(k.a === id ? k.b : k.a)}</strong> (${data.types[k.type].name.toLowerCase()}): ${esc(k.note)}</li>`).join('');
+    return `<dt>${esc(f.name)} (JEL ${f.jel})</dt><dd><p>${esc(f.what)}</p>${f.foundation ? `<p>${esc(f.foundation)}</p>` : ''}<p>Example question: ${esc(f.question)}</p><p>One exchange it studies: ${esc(na)} gives ${esc(nb)} ${esc(ab)}. ${esc(nb)} gives ${esc(na)} ${esc(ba)}.</p><p>From one scale to another: ${esc(f.mech)} Be careful: ${esc(f.care)}</p>` +
+      `<p>The same field on other layers</p><ul>${Object.entries(f.spans).map(([n, v]) => `<li>${esc(layer(n).name)}: ${esc(v.question)}</li>`).join('')}</ul><p>Linked fields</p><ul>${con}</ul>` +
+      (f.subs.length ? `<p>Inside this field</p><ul>${f.subs.map((x) => `<li>${esc(x.name)} (JEL ${x.jel}): ${esc(x.what)}</li>`).join('')}</ul>` : '') + '</dd>';
+  }).join('') + '</dl></section>').join('') +
+  `<section><h3>Toolkits used on every layer</h3><dl>${data.methods.map((m) => `<dt>${esc(m.name)}${m.jel ? ` (JEL ${m.jel})` : ''}</dt><dd><p>${esc(m.what)} ${esc(m.note)}</p><p>Example question: ${esc(m.question)}</p></dd>`).join('')}</dl></section>` +
+  `<section><h3>One example: from a paycheck to the whole economy</h3><ol>${data.tour.map((t) => `<li><strong>${name(t.field)}, layer ${t.at}. ${esc(t.title)}</strong> ${esc(t.text)} ${esc(t.care)}</li>`).join('')}</ol></section>` +
+  `<section><h3>JEL categories, A to Z</h3><ul>${data.jel.map((c) => `<li><strong>${c.code}</strong> ${esc(c.what)}${c.subs.length ? `<ul>${c.subs.map((x) => `<li>${x.code} ${esc(x.what)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ul></section>`;
 }
