@@ -17,8 +17,8 @@ import ProjectsSection from '../components/sections/ProjectsSection.astro';
     (function () {
       var moved = ['#research', '#featured', '#models', '#member-research', '#submit'];
       if (moved.indexOf(location.hash) !== -1) location.replace('/research' + (location.hash === '#research' ? '' : location.hash));
-      // The ODE chapter now lives on About, learning modules on Learn.
-      if (location.hash === '#ode') location.replace('/about#ode');
+      // The ODE chapter now lives on Heritage, learning modules on Learn.
+      if (location.hash === '#ode') location.replace('/about/heritage#ode');
       if (location.hash === '#learn') location.replace('/learn');
     })();
   </script>
