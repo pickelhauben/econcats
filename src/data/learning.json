@@ -11,9 +11,12 @@
     {
       "id": "basics",
       "title": "Economics basics",
-      "status": "Planned",
-      "summary": "Short lessons on the ideas every economics course builds on. Until they are ready, start with these questions on the map.",
+      "status": "Growing",
+      "summary": "Short interactive lessons on the ideas economics courses build on. One is ready, with more to come.",
       "lead_role": "VP of Academia & Mentorship",
+      "lessons": [
+        { "title": "Supply and demand", "question": "Where do prices come from?", "link": "/learn/basics/supply-and-demand" }
+      ],
       "starts": [
         { "question": "How do people choose?", "topic": "Microeconomics", "link": "/learn/world-of-economics#micro" },
         { "question": "How do firms compete?", "topic": "Industrial organization", "link": "/learn/world-of-economics#io" },

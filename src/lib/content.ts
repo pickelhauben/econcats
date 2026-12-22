@@ -165,7 +165,8 @@ export interface LearningModule {
   summary: string;
   lead_role: string; // a role, never a person's name
   link?: string; // empty until the module exists
-  starts?: { question: string; topic: string; link: string }[]; // ways in while a module is planned
+  lessons?: { title: string; question: string; link: string }[]; // finished lessons, in order
+  starts?: { question: string; topic: string; link: string }[]; // related spots on the map
 }
 
 /** Learning modules for /learn, lead module first. */
