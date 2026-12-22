@@ -184,7 +184,7 @@ const { intro = true } = Astro.props;
   [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
   .page-intro .lede { margin-top: 24px; }
   .label {
-    display: block; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    display: block; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
     color: var(--muted); margin-bottom: 4px;
   }
 
@@ -203,15 +203,15 @@ const { intro = true } = Astro.props;
     border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 12px;
   }
   .paper-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
-  .status { font-size: 12px; font-weight: 500; line-height: 1; padding: 5px 10px; border-radius: 999px; }
+  .status { font-size: 13px; font-weight: 500; line-height: 1; padding: 5px 10px; border-radius: 999px; }
   .status.done { background: var(--esa-green); color: var(--white); }
   .status.wip { background: color-mix(in srgb, var(--cyan) 18%, var(--white)); color: var(--deep); }
-  .field { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; font-weight: 500; color: var(--muted); }
+  .field { text-transform: uppercase; letter-spacing: .08em; font-size: 13px; font-weight: 500; color: var(--muted); }
   .paper h3 { font-size: clamp(24px, 3vw, 32px); }
   .authors { margin: 0; font-size: 15px; font-weight: 500; }
   .paper .question { margin: 8px 0 0; font-family: var(--serif); font-size: 20px; line-height: 1.35; }
   .summary { margin: 0; color: var(--muted); max-width: 42em; }
-  .paper h4 { margin: 8px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .paper h4 { margin: 8px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
   .findings { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
   .findings li { padding: 12px 0 12px 24px; border-bottom: 1px solid var(--rule); position: relative; }
   .findings li::before { content: ""; position: absolute; left: 0; top: 21px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--esa-green); }
@@ -229,13 +229,13 @@ const { intro = true } = Astro.props;
   .stages li { display: inline-flex; align-items: center; gap: 8px; }
   .stages li:not(:last-child)::after { content: "→"; }
 
-  .models { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .models { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 16px; }
   .model {
     border: 1px solid var(--rule); border-radius: 6px; padding: 24px;
     display: flex; flex-direction: column; gap: 12px; background: var(--white);
   }
   .model-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
-  .stage { font-size: 12px; font-weight: 500; line-height: 1; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); }
+  .stage { font-size: 13px; font-weight: 500; line-height: 1; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); }
   .stage[data-stage='Drafted'] { border-color: var(--cyan); color: var(--deep); }
   .stage[data-stage='Tested'] { background: color-mix(in srgb, var(--cyan) 18%, var(--white)); border-color: transparent; color: var(--deep); }
   .stage[data-stage='In progress'] { background: color-mix(in srgb, var(--cyan) 18%, var(--white)); border-color: transparent; color: var(--deep); }
@@ -246,16 +246,17 @@ const { intro = true } = Astro.props;
   .model .claim { color: var(--muted); font-size: 15px; }
   .lenses { list-style: none; margin: auto 0 0; padding: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .model-link { align-self: flex-start; margin-top: 4px; }
-  .lenses li { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--paper); color: var(--deep); }
+  .lenses li { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--paper); color: var(--deep); }
   @media (min-width: 640px) { .models { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1000px) { .models { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+  /* auto-fit: two cards share the row instead of leaving a third of it empty */
+  @media (min-width: 1000px) { .models { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; } }
 
   /* Member projects */
   .member-list { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 16px; }
   .member-card { background: var(--white); border: 1px solid var(--rule); border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
   .member-card p { margin: 0; color: var(--muted); }
   @media (min-width: 640px) { .member-list { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1000px) { .member-list { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+  @media (min-width: 1000px) { .member-list { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; } }
   .empty {
     margin-top: 40px; border: 1px dashed var(--rule); border-radius: 6px; padding: 32px 24px;
     display: flex; flex-direction: column; align-items: flex-start; gap: 16px; background: var(--white);
@@ -281,7 +282,7 @@ const { intro = true } = Astro.props;
   .rules li + li { margin-top: 6px; }
 
   /* Coming later */
-  .later { background: var(--deep); color: var(--white); padding: 64px 0; }
+  .later { --focus: var(--mint); background: var(--deep); color: var(--white); padding: 64px 0; }
   .later .eyebrow { color: rgba(255, 255, 255, .9); }
   .later em { color: var(--mint); }
   .later .split > p { margin: 0; font-size: 19px; color: rgba(255, 255, 255, .85); max-width: 30em; }

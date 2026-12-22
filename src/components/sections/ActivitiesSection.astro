@@ -271,7 +271,7 @@ const { intro = true } = Astro.props;
     position: relative; display: flex; flex-direction: column; gap: 4px;
     background: var(--white); border: 1px solid var(--rule); border-radius: 6px; padding: 20px;
   }
-  .step { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--esa-green); }
+  .step { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--esa-green); }
   .name { font-family: var(--serif); font-size: 22px; line-height: 1.25; }
   .arrow { display: none; }
   @media (min-width: 900px) {
@@ -293,10 +293,10 @@ const { intro = true } = Astro.props;
   .past time { font-size: 14px; color: var(--esa-green); font-weight: 500; }
   .labels { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .type {
-    font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px;
+    font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 999px;
     background: var(--paper); border: 1px solid var(--rule);
   }
-  .past h4 { font-family: var(--serif); font-weight: 400; font-size: 24px; letter-spacing: -0.01em; margin: 10px 0 6px; }
+  .past h4 { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 10px 0 6px; }
   .past p { margin: 0; color: var(--muted); max-width: 40em; }
   .past .recap { margin-top: 10px; color: var(--ink); }
   @media (min-width: 768px) { .past { grid-template-columns: 140px 1fr; gap: 32px; } .past time { padding-top: 4px; } }
