@@ -31,6 +31,7 @@ const SHAPE = { // each stands on (0, 0)
   coin: '<path class="solid" d="M-8 -9V0a8 3 0 0 0 16 0V-9Z"/><path class="solid" d="M-8 -4.5a8 3 0 0 0 16 0" /><ellipse class="solid lid" cy="-9" rx="8" ry="3"/>',
   fuel: '<path class="solid" d="M-7 0V-16H4L7 -12V0Z"/><path class="solid lid" d="M-4 -16v-4h5v4Z"/>',
   can: '<path class="solid" d="M-5.5 -15V0a5.5 2 0 0 0 11 0V-15Z"/><ellipse class="solid lid" cy="-15" rx="5.5" ry="2"/>',
+  pot: '<path class="solid" d="M-9 -11V-2a9 3.4 0 0 0 18 0V-11Z"/><path class="solid" d="M-9 -8h-3.5M9 -8h3.5"/><ellipse class="solid lid" cy="-11" rx="9" ry="3.2"/>',
   roll: '<path class="solid" d="M-8 -12V0a8 3.2 0 0 0 16 0V-12Z"/><ellipse class="solid" cy="-12" rx="8" ry="3.2"/><ellipse class="solid lid" cy="-12" rx="2.6" ry="1.1"/>',
 };
 /** Rows of figures on a plate. rows: [[{ shape, c }]], c is '', 'left' (copper) or 'gone' (outline only). */

@@ -575,5 +575,362 @@
     "link": "https://openstax.org/books/principles-economics-3e/pages/12-1-the-economics-of-pollution"
    }
   ]
+ },
+ "trade": {
+  "title": "Trade",
+  "question": "Why trade if you’re better at everything?",
+  "intro": "Ana cooks faster than Ben and bakes faster too. They need 8 pots of soup today, and they want as much bread as they can get. Should Ana do it all, or is there a job for Ben?",
+  "made": "Ana, Ben and their numbers are made up. Each works 8 hours.",
+  "change": "Change what they can do",
+  "events": [
+   {
+    "side": "b",
+    "value": 1,
+    "name": "Ben gets a mixer",
+    "effect": "Ben bakes 3 loaves an hour"
+   },
+   {
+    "side": "b",
+    "value": -1,
+    "name": "Ben practices baking",
+    "effect": "Ben bakes 2 loaves an hour"
+   },
+   {
+    "side": "a",
+    "value": 1,
+    "name": "Ana gets a bigger stove",
+    "effect": "Ana cooks 4 pots an hour"
+   },
+   {
+    "side": "a",
+    "value": -1,
+    "name": "Ana’s stove breaks",
+    "effect": "Ana cooks 1 pot an hour"
+   }
+  ],
+  "idea": [
+   "Ana is better at both jobs. Economists say Ana has an absolute advantage in both. But Ana has only 8 hours, and an hour at the stove is an hour not spent baking.",
+   "Start with what each pot costs. In an hour Ana could make 2 pots or 4 loaves, so each pot costs 2 loaves. Ben could make 1 pot or 1 loaf, so each pot costs 1 loaf. Ben gives up less bread to make soup. That is a comparative advantage.",
+   "If each makes 4 pots on their own, they bake 28 loaves between them. If Ben cooks everything, they bake 32. No one worked longer. They split the work by what each gives up.",
+   "Then they trade. Say Ana gives Ben 6 loaves for 4 pots. Ana keeps 26 loaves instead of 24, Ben has 6 instead of 4, and both still have their soup. Any price between 1 and 2 loaves a pot leaves both better off."
+  ],
+  "terms": [
+   [
+    "Absolute advantage",
+    "Making more in the same time."
+   ],
+   [
+    "Comparative advantage",
+    "Giving up less to make something."
+   ],
+   [
+    "Specialize",
+    "Spend your time on what you give up least to make."
+   ],
+   [
+    "Gains from trade",
+    "The extra that people get by splitting work and swapping."
+   ]
+  ],
+  "mistake": {
+   "title": "Asking only who is faster",
+   "cards": [
+    [
+     "Who is faster?",
+     "Ana is, at both jobs. That tells you who makes more in an hour. It doesn’t tell you who should do what."
+    ],
+    [
+     "Who gives up less?",
+     "Ben gives up 1 loaf for a pot and Ana gives up 2. That tells you who should cook."
+    ]
+   ],
+   "tip": "Compare what each person gives up, not how fast each one is."
+  },
+  "care": "Two people can agree on a trade that helps both. Countries are made of many people, and trade can raise a country’s total while some workers and towns lose jobs or pay. Those losses can last for years, and the winners don’t automatically make up for them. The example also leaves out shipping costs, learning new skills and the risk of relying on one supplier.",
+  "quiz": [
+   {
+    "q": "A surgeon types faster than the clinic’s assistant. Who should type the notes?",
+    "options": [
+     "The surgeon, who is faster",
+     "The assistant, who gives up less to do it",
+     "They should split it evenly"
+    ],
+    "answer": 1,
+    "why": "An hour of typing costs the surgeon an hour of surgery. The assistant gives up something less valuable, so the clinic does more in total."
+   },
+   {
+    "q": "In an hour Kai can make 6 bowls or 3 plates. Lee can make 2 bowls or 2 plates. Who has the comparative advantage in plates?",
+    "options": [
+     "Kai",
+     "Lee",
+     "Neither"
+    ],
+    "answer": 1,
+    "why": "A plate costs Kai 2 bowls and costs Lee 1 bowl. Lee gives up less, even though Kai is faster at both."
+   },
+   {
+    "q": "A country gains overall from trade. What does that tell you about each person in it?",
+    "options": [
+     "Everyone gains",
+     "Everyone loses",
+     "Some may gain while others lose"
+    ],
+    "answer": 2,
+    "why": "The total can grow while some people lose work. Who gains and who loses is a separate question, and it needs its own answer."
+   }
+  ],
+  "next": [
+   {
+    "label": "International trade on the map",
+    "note": "Why countries trade, and who gains or loses.",
+    "link": "/learn/world-of-economics#trade"
+   },
+   {
+    "label": "Absolute and Comparative Advantage, OpenStax",
+    "note": "A section in a free economics textbook.",
+    "link": "https://openstax.org/books/principles-economics-3e/pages/33-1-absolute-and-comparative-advantage"
+   }
+  ]
+ },
+ "measuring": {
+  "title": "Measuring the economy",
+  "question": "How do we know how an economy is doing?",
+  "intro": "Picture a town with 40 adults. Last year 27 of them had jobs. This year some things have changed. Three numbers tell you a lot about how the town is doing: what it makes, what prices are doing and who can find work.",
+  "made": "The town and its numbers are made up. Every job here makes $1,000 of goods a week at last year’s prices.",
+  "change": "Change something in town",
+  "events": [
+   {
+    "side": "p",
+    "value": 1,
+    "name": "Prices rise 10%",
+    "effect": "The same goods cost more"
+   },
+   {
+    "side": "p",
+    "value": -1,
+    "name": "Prices fall 5%",
+    "effect": "The same goods cost less"
+   },
+   {
+    "side": "l",
+    "value": -1,
+    "name": "Two people give up",
+    "effect": "They stop looking for work"
+   },
+   {
+    "side": "l",
+    "value": 1,
+    "name": "Two people start looking",
+    "effect": "They want work but have none yet"
+   }
+  ],
+  "idea": [
+   "Gross domestic product, or GDP, adds up the value of all the final goods and services made in a place over a period of time. It is the most common measure of the size of an economy.",
+   "GDP is counted in dollars, and dollars change in value. If every price rises 10%, GDP rises 10% even when nobody makes one more loaf of bread. So economists also work it out using the prices of one fixed year. That is real GDP, and it shows whether the town made more things.",
+   "Inflation is how fast prices rise overall. To measure it, statisticians follow the cost of a set basket of things people buy.",
+   "The unemployment rate counts people who want a job, are looking and don’t have one. It is a share of everyone who is working or looking, not of all adults. Students, retirees and people who have stopped looking are left out."
+  ],
+  "terms": [
+   [
+    "GDP",
+    "The value of final goods and services made in a place over a period."
+   ],
+   [
+    "Real GDP",
+    "GDP with price changes taken out."
+   ],
+   [
+    "Inflation",
+    "How fast prices rise overall."
+   ],
+   [
+    "Labor force",
+    "Everyone who has a job or is looking for one."
+   ],
+   [
+    "Unemployment rate",
+    "The share of the labor force without a job."
+   ]
+  ],
+  "mistake": {
+   "title": "Reading more dollars as more goods",
+   "cards": [
+    [
+     "More dollars",
+     "Prices rise 10% and 25 people work. GDP goes from $27,000 to $27,500, so the town looks a little richer."
+    ],
+    [
+     "Fewer goods",
+     "At last year’s prices it made $25,000. Real GDP fell 7.4%."
+    ]
+   ],
+   "tip": "When you see a big number in dollars, ask whether price changes have been taken out."
+  },
+  "care": "No single number tells the whole story. GDP leaves out unpaid work such as caring for family. It doesn’t show who gets the income or what happens to the air and water. Unemployment can fall because people give up looking, and it counts someone with a few hours a week as employed. Real price baskets also differ from what any one family buys.",
+  "quiz": [
+   {
+    "q": "GDP in dollars rises 3% and prices rise 5%. What happened to real GDP?",
+    "options": [
+     "It rose",
+     "It fell",
+     "It stayed the same"
+    ],
+    "answer": 1,
+    "why": "Prices rose by more than the dollar total did, so the economy made slightly less than before, about 2% less."
+   },
+   {
+    "q": "Two people stop looking for work, and no one is hired. What happens to the unemployment rate?",
+    "options": [
+     "It falls",
+     "It rises",
+     "It stays the same"
+    ],
+    "answer": 0,
+    "why": "They are no longer counted in the labor force. The rate falls even though no one found a job. Try it above."
+   },
+   {
+    "q": "A bakery buys $2 of flour and sells a $5 cake to a family. How much does the cake add to GDP?",
+    "options": [
+     "$7",
+     "$5",
+     "$3"
+    ],
+    "answer": 1,
+    "why": "GDP counts the final cake. The flour is already part of its price, so adding it again would count it twice."
+   }
+  ],
+  "next": [
+   {
+    "label": "Macroeconomics on the map",
+    "note": "Output, jobs, inflation, booms and recessions.",
+    "link": "/learn/world-of-economics#macro"
+   },
+   {
+    "label": "Adjusting Nominal Values to Real Values, OpenStax",
+    "note": "A section in a free economics textbook.",
+    "link": "https://openstax.org/books/principles-economics-3e/pages/19-2-adjusting-nominal-values-to-real-values"
+   }
+  ]
+ },
+ "downturns": {
+  "title": "Downturns and policy",
+  "question": "What can policy do in a recession?",
+  "intro": "Back in the town from the last lesson, families get worried and cut their spending by $3,000 a week. Shops sell less, people lose work, and then they spend less too. What can the town do?",
+  "made": "The town and its numbers are made up. The effect of $1 of public spending is fixed at $2 to keep it simple.",
+  "change": "Change the situation",
+  "events": [
+   {
+    "side": "c",
+    "value": 1,
+    "name": "A deeper scare",
+    "effect": "Families cut $4,000 a week"
+   },
+   {
+    "side": "c",
+    "value": -1,
+    "name": "A milder scare",
+    "effect": "Families cut $2,000 a week"
+   },
+   {
+    "side": "r",
+    "value": 1,
+    "name": "Interest rates fall",
+    "effect": "Borrowing adds $1,000 a week"
+   },
+   {
+    "side": "r",
+    "value": -1,
+    "name": "Interest rates rise",
+    "effect": "Borrowing drops $1,000 a week"
+   }
+  ],
+  "idea": [
+   "One person’s spending is another person’s pay. When many people cut back at once, shops sell less and lay people off. Those people then spend less too. In this town a $3,000 cut ends up taking $6,000 out of weekly spending. Economists call this the multiplier.",
+   "A recession is a broad fall in activity that lasts more than a few months. The workers and the shops are still there. What is missing, in this kind of recession, is spending.",
+   "Policy can add some back. A government can spend more or tax less, which is fiscal policy. A central bank can lower interest rates so that borrowing costs less, which is monetary policy.",
+   "There is a limit. Once everyone is back at work, more spending can’t bring more goods. It mostly pushes prices up. So the aim is to fill the gap and then stop."
+  ],
+  "terms": [
+   [
+    "Recession",
+    "A broad fall in economic activity that lasts more than a few months."
+   ],
+   [
+    "Fiscal policy",
+    "Government choices about spending and taxes."
+   ],
+   [
+    "Monetary policy",
+    "Central bank choices about interest rates and money."
+   ],
+   [
+    "Multiplier",
+    "How much total spending changes for each $1 of new spending."
+   ]
+  ],
+  "mistake": {
+   "title": "Thinking a town works like one family",
+   "cards": [
+    [
+     "One family",
+     "When money is tight, a family spends less and its savings grow. Its own pay doesn’t change."
+    ],
+    [
+     "Everyone at once",
+     "When all families spend less, shops earn less and people lose pay. The town can end up with less income and little more saved."
+    ]
+   ],
+   "tip": "Ask whose income changes when someone stops spending."
+  },
+  "care": "Real policy is much harder. Nobody can see the exact gap, and spending can take months to arrive. Economists disagree about how big the multiplier is, and it changes with conditions. Public borrowing has to be paid for later. And some recessions start with a loss of supply, such as an oil shortage or a failed harvest. Adding spending then can raise prices without bringing back much output.",
+  "quiz": [
+   {
+    "q": "Families in the town cut spending by $3,000 a week. Why does total spending fall by more?",
+    "options": [
+     "Prices double",
+     "People who lose pay then spend less too",
+     "The government taxes the difference"
+    ],
+    "answer": 1,
+    "why": "The first cut lowers someone’s pay, and that person cuts back in turn. Each round is smaller than the last."
+   },
+   {
+    "q": "Everyone is back at work and the town adds more public spending. What is most likely?",
+    "options": [
+     "Prices rise",
+     "Output doubles",
+     "Unemployment rises"
+    ],
+    "answer": 0,
+    "why": "There is little left to produce with, so buyers compete for the same goods. Move the slider past the balance point to see it."
+   },
+   {
+    "q": "A central bank wants to support spending. What would it usually do?",
+    "options": [
+     "Raise interest rates",
+     "Raise income taxes",
+     "Lower interest rates"
+    ],
+    "answer": 2,
+    "why": "Cheaper borrowing encourages homes, cars and business projects. Taxes are set by governments, not central banks."
+   }
+  ],
+  "next": [
+   {
+    "label": "Monetary economics on the map",
+    "note": "Money, inflation, interest rates and central banks.",
+    "link": "/learn/world-of-economics#money"
+   },
+   {
+    "label": "Public economics on the map",
+    "note": "Taxes, spending and how people respond.",
+    "link": "/learn/world-of-economics#public"
+   },
+   {
+    "label": "Using Fiscal Policy to Fight Recession, OpenStax",
+    "note": "A section in a free economics textbook.",
+    "link": "https://openstax.org/books/principles-economics-3e/pages/30-4-using-fiscal-policy-to-fight-recession-unemployment-and-inflation"
+   }
+  ]
  }
 }
