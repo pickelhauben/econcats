@@ -1,38 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import SocialLink from '../components/SocialLink.astro';
 import LeadershipSection from '../components/sections/LeadershipSection.astro';
-import site from '../data/site.json';
-import {
-  pillars, timeline, achievementsFor, presidentsFor, type OrgId,
-} from '../lib/content';
-
-type Link = { text: string; href: string; external?: boolean; instagram?: boolean };
-const orgs: { id: OrgId; name: string; short: string; color: string; logo?: string; body: string; links: Link[]; showPresidents?: boolean; chapter?: boolean }[] = [
-  {
-    id: 'ees', short: 'EES', name: 'Eller Economics Society', color: 'var(--esa-green)', logo: '/logos/ees.png',
-    body: 'Generations of economics students at Arizona have met through the economics society. In its most recent era it adopted a constitution on November 13, 2024, rebuilt its board and programming, and won the Eller Experience Award.',
-    links: [],
-    showPresidents: true,
-  },
-  {
-    id: 'wec', short: 'WEC', name: 'Women in Economics Club', color: 'var(--wec)', logo: '/logos/wec.jpg',
-    body: 'Founded in fall 2018 by economics lecturer Erin Yetter to create a space for women in economics. Its first meeting, on April 9, 2019, drew more than 20 students from a range of majors. WEC grew through professional development workshops, community service and social events. Its women-only socials remain a permanent part of ESA.',
-    links: [{ text: site.wecInstagramHandle, href: site.wecInstagram, instagram: true }],
-  },
-  {
-    id: 'ode', short: 'OΔE', name: 'Omicron Delta Epsilon, Arizona Beta', color: 'var(--ode)', logo: '/logos/ode.png',
-    body: 'Omicron Delta Epsilon (OΔE) is one of the world’s largest academic honor societies, recognizing scholarly achievement in economics since 1915. Arizona Beta, the University of Arizona’s chapter, was reactivated in 2026, its first active year in nearly two decades, and is run by ESA with the Department of Economics, led by the VP of ODE.',
-    links: [
-      { text: 'ODE International', href: site.odeInternational, external: true },
-    ],
-    chapter: true,
-  },
-];
-
-const orgColor: Record<OrgId, string> = {
-  esa: 'var(--deep)', ees: 'var(--esa-green)', wec: 'var(--wec-ink)', ode: 'var(--ode)',
-};
+import { pillars } from '../lib/content';
 ---
 <Layout title="About" description="How three student organizations came together as the Economics Student Association at the University of Arizona, and the board and advisors who run it.">
 
@@ -42,12 +11,11 @@ const orgColor: Record<OrgId, string> = {
     <h1>About the <em>EconCats.</em></h1>
     <p class="lede">The Economics Student Association brings together three student organizations that each served economics students at Arizona in their own way. In 2026 they came together as one association, built on three pillars: Connect, Grow and Access.</p>
     <nav class="jump" aria-label="On this page">
-      <a href="#mission">Mission</a>
-      <a href="#heritage">Our roots</a>
-      <a href="#emblem">Our emblem</a>
       <a href="#leadership">Leadership</a>
       <a href="#members">Members</a>
       <a href="#advisors">Advisors</a>
+      <a href="#mission">Mission</a>
+      <a href="/about/heritage">Heritage →</a>
     </nav>
   </section>
 
@@ -70,128 +38,23 @@ const orgColor: Record<OrgId, string> = {
     </div>
   </section>
 
-  <!-- 3. Heritage -->
-  <section class="section tint" id="heritage">
-    <div class="wrap">
-      <p class="eyebrow">Our heritage</p>
-      <h2>Three organizations, <em>three stories.</em></h2>
-
-      <div class="orgs">
-        {orgs.map((o) => {
-          const achievements = achievementsFor(o.id);
-          const presidents = presidentsFor(o.id);
-          return (
-            <article class="org" id={o.id} style={`--c:${o.color}; --c-ink:${o.color === 'var(--wec)' ? 'var(--wec-ink)' : o.color}`} aria-labelledby={`${o.id}-title`}>
-              <header>
-                {o.logo
-                  ? <img class="org-logo" src={o.logo} width="56" height="56" alt={`${o.name} logo`} loading="lazy" decoding="async" />
-                  : <span class="dot" aria-hidden="true"></span>}
-                <span class="short">{o.short}</span>
-                <h3 id={`${o.id}-title`}>{o.name}</h3>
-              </header>
-              <div class="org-body">
-                <p>{o.body}</p>
-
-                {o.chapter && (
-                  <div class="chapter">
-                    <h4>Eligibility</h4>
-                    <ul class="criteria">
-                      <li><strong>3.0</strong> GPA</li>
-                      <li><strong>12</strong> economics credits, waived after one year of active ESA membership</li>
-                    </ul>
-                    <p class="apply">Applications open each semester. Follow <SocialLink href={site.instagram} label={site.instagramHandle} /> for the next cycle.</p>
-                  </div>
-                )}
-
-                {o.links.length > 0 && (
-                  <ul class="org-links">
-                    {o.links.map((l) => (
-                      <li>
-                        {l.instagram
-                          ? <SocialLink class="org-link" href={l.href} label={l.text} />
-                          : l.external
-                            ? <a class="org-link" href={l.href} target="_blank" rel="noopener noreferrer">{l.text} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-                            : <a class="org-link" href={l.href}>{l.text} <span aria-hidden="true">→</span></a>}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                <div class="lists">
-                  <div>
-                    <h4>Achievements</h4>
-                    {achievements.length > 0
-                      ? <ul class="list">{achievements.map((a) => <li>{a.title}{a.year && <span class="meta"> · {a.year}</span>}</li>)}</ul>
-                      : <p class="soon">Coming soon.</p>}
-                  </div>
-                  {o.showPresidents && (
-                    <div>
-                      <h4>Past presidents</h4>
-                      {presidents.length > 0
-                        ? <ul class="list">{presidents.map((p) => <li>{p.name}{p.term && <span class="meta"> · {p.term}</span>}</li>)}</ul>
-                        : <p class="soon">Coming soon.</p>}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-      <aside class="emblem-story" id="emblem" aria-labelledby="emblem-title">
-        <div class="emblem-visual">
-          <figure>
-            <img src="/logos/ees.png" width="160" height="160" alt="The Eller Economics Society emblem" loading="lazy" decoding="async" />
-            <figcaption>Our roots · EES</figcaption>
-          </figure>
-          <span class="emblem-arrow" aria-hidden="true">→</span>
-          <figure>
-            <img src="/logo.png" width="160" height="160" alt="The Economics Student Association emblem with the four-point unity star" loading="lazy" decoding="async" />
-            <figcaption>Our shared identity · ESA</figcaption>
-          </figure>
-        </div>
-        <div class="emblem-text">
-          <p class="eyebrow">The story behind our emblem</p>
-          <h3 id="emblem-title">Three roots. <em>One community.</em></h3>
-          <p>Our emblem traces its roots to the Eller Economics Society. The original design brings together the letter A for Arizona, a rising bar graph representing growth and progress, and the silhouette of a city skyline. Its architectural inspiration pays tribute to the Eller College of Management, where our community began to take shape.</p>
-          <p>In 2026, as the Eller Economics Society, Women in Economics Club, and the Arizona Beta chapter of Omicron Delta Epsilon came together under the Economics Student Association, the emblem evolved with them. The familiar central silhouette was preserved, while the green and blue palette and the names of all three founding organizations reflect the broader identity of ESA.</p>
-          <p>The four-point star represents <strong>unity</strong>. Our emblem carries the history of the organizations that came before us and our shared responsibility to build a stronger economics community for generations to come.</p>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- 4. Timeline -->
-  <section class="section" id="timeline">
-    <div class="wrap timeline-grid">
-      <div>
-        <p class="eyebrow">Timeline</p>
-        <h2>How we got <em>here.</em></h2>
-      </div>
-      <ol class="timeline">
-        {timeline.map((m, i) => (
-          <li style={`--c:${orgColor[m.org]}`} class:list={[{ open: i === 0 }]}>
-            <span class="when">{m.when}</span>
-            <span class="what">{m.text}</span>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
   <!-- 5. Leadership: board, member wall, advisors, "Lead with us" -->
   <LeadershipSection />
 
-  <!-- 6. Closing -->
-  <section class="closing">
+  <section class="closing" aria-labelledby="heritage-link-title">
     <div class="wrap">
-      <h2>Have a piece of <em>our history?</em></h2>
-      <p>Old photos, flyers or stories from your time in EES, WEC or ODE help us keep the record.</p>
-      <a class="btn primary" href="/alumni">Share your story <span aria-hidden="true">→</span></a>
+      <p class="eyebrow">Our heritage</p>
+      <h2 id="heritage-link-title">Three organizations. <em>One community.</em></h2>
+      <p>Discover how ESA came together, the history of our founding organizations, and the story behind our emblem.</p>
+      <a class="btn primary" href="/about/heritage">Explore our history <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </Layout>
-
+<script>
+  // Preserve links to the old About-page historical sections.
+  const historic = new Set(['#heritage','#ees','#wec','#ode','#emblem','#timeline']);
+  if (historic.has(window.location.hash)) window.location.replace('/about/heritage' + window.location.hash);
+</script>
 <style>
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   h2 { margin-top: 16px; }
@@ -214,72 +77,6 @@ const orgColor: Record<OrgId, string> = {
   .pillars .examples li { padding: 4px 0 4px 18px; border: 0; position: relative; font-size: 15px; color: var(--muted); }
   .pillars .examples li::before { content: ""; position: absolute; left: 0; top: 15px; width: 8px; height: 1px; background: var(--c); }
   @media (min-width: 900px) { .pillars { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
-
-  /* ODE chapter details (eligibility, applications) inside its heritage card */
-  .chapter { margin: 20px 0 8px; }
-  .chapter h4 { margin: 0 0 8px; }
-  .criteria { list-style: none; margin: 0 0 16px; padding: 0; border-top: 1px solid var(--rule); }
-  .criteria li { padding: 10px 0; border-bottom: 1px solid var(--rule); }
-  .criteria strong { font-family: var(--serif); font-weight: 400; font-size: 24px; color: var(--c); margin-right: 8px; }
-  .apply { margin: 0; }
-  /* Inline in a sentence, so no 44 px box here (inline links are exempt) */
-  .apply :global(.social) { color: var(--c); font-weight: 500; vertical-align: bottom; min-height: 0; }
-
-  /* 3. Heritage */
-  .tint { background: var(--paper); }
-  .orgs { margin-top: 40px; display: grid; gap: 24px; }
-  .org {
-    background: var(--white); border: 1px solid var(--rule); border-radius: 6px;
-    padding: 28px 24px; display: grid; gap: 20px;
-  }
-  .org header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  .org-logo { display: block; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
-  .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
-  .short { font-size: 13px; font-weight: 600; letter-spacing: .12em; color: var(--c-ink, var(--c)); }
-  .org h3 { flex-basis: 100%; font-size: clamp(26px, 3vw, 34px); }
-  .org-body > p { margin: 0; max-width: 40em; }
-  .org-links { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 24px; }
-  .org-link { font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: underline; text-decoration-color: var(--c); text-underline-offset: 4px; }
-  .org-links :global(.social.org-link) { font-size: 14px; font-weight: 500; }
-  .org-link:hover { color: var(--esa-green); }
-  .lists { margin-top: 24px; display: grid; gap: 20px; }
-  h4 { margin: 0 0 8px; font-size: 13px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
-  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-  .list li { padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
-  .meta { color: var(--muted); }
-  .soon { margin: 0; color: var(--muted); font-size: 15px; font-style: italic; }
-  .soon.big { margin-top: 24px; font-size: 18px; }
-  @media (min-width: 900px) {
-    .org { grid-template-columns: 1fr 2fr; gap: 48px; padding: 40px; }
-    .org header { align-content: flex-start; }
-    .lists { grid-template-columns: 1fr 1fr; gap: 32px; }
-  }
-
-  .emblem-story { margin-top:48px; padding:32px 24px; border:1px solid var(--rule); border-radius:6px; background:var(--white); display:grid; gap:28px; }
-  .emblem-visual { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:12px; align-items:center; align-self:start; }
-  .emblem-visual figure { margin:0; min-width:0; text-align:center; }
-  .emblem-visual img { display:block; width:100%; max-width:160px; height:auto; aspect-ratio:1; object-fit:contain; margin:auto; }
-  .emblem-visual figcaption { margin-top:12px; color:var(--muted); font-size:13px; line-height:1.4; }
-  .emblem-arrow { color:var(--esa-green); font-size:24px; }
-  .emblem-text h3 { font-family:var(--serif); font-size:clamp(28px,4vw,40px); margin:6px 0 18px; line-height:1.16; }
-  .emblem-text p { max-width:65ch; }
-  .emblem-text p:last-child { margin-bottom:0; }
-  @media(min-width:900px){.emblem-story{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px;padding:40px;align-items:center;}}
-
-  /* 4. Timeline */
-  .timeline-grid { display: grid; gap: 32px; }
-  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
-  .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--rule); }
-  .timeline li { position: relative; padding: 0 0 28px 36px; display: grid; gap: 2px; }
-  .timeline li:last-child { padding-bottom: 0; }
-  .timeline li::before {
-    content: ""; position: absolute; left: 0; top: 4px;
-    width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px var(--white);
-  }
-  .timeline li.open::before { background: var(--white); border: 2px solid var(--c); box-sizing: border-box; }
-  .when { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
-  .what { font-family: var(--serif); font-size: 22px; line-height: 1.3; }
-  @media (min-width: 900px) { .timeline-grid { grid-template-columns: 1fr 2fr; gap: 80px; } }
 
   /* 6. Closing */
   .closing { padding: 72px 0; text-align: center; border-top: 1px solid var(--rule); }
