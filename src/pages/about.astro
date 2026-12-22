@@ -44,6 +44,7 @@ const orgColor: Record<OrgId, string> = {
     <nav class="jump" aria-label="On this page">
       <a href="#mission">Mission</a>
       <a href="#heritage">Our roots</a>
+      <a href="#emblem">Our emblem</a>
       <a href="#leadership">Leadership</a>
       <a href="#members">Members</a>
       <a href="#advisors">Advisors</a>
@@ -137,6 +138,26 @@ const orgColor: Record<OrgId, string> = {
           );
         })}
       </div>
+      <aside class="emblem-story" id="emblem" aria-labelledby="emblem-title">
+        <div class="emblem-visual">
+          <figure>
+            <img src="/logos/ees.png" width="160" height="160" alt="The Eller Economics Society emblem" loading="lazy" decoding="async" />
+            <figcaption>Our roots · EES</figcaption>
+          </figure>
+          <span class="emblem-arrow" aria-hidden="true">→</span>
+          <figure>
+            <img src="/logo.png" width="160" height="160" alt="The Economics Student Association emblem with the four-point unity star" loading="lazy" decoding="async" />
+            <figcaption>Our shared identity · ESA</figcaption>
+          </figure>
+        </div>
+        <div class="emblem-text">
+          <p class="eyebrow">The story behind our emblem</p>
+          <h3 id="emblem-title">Three roots. <em>One community.</em></h3>
+          <p>Our emblem traces its roots to the Eller Economics Society. The original design brings together the letter A for Arizona, a rising bar graph representing growth and progress, and the silhouette of a city skyline. Its architectural inspiration pays tribute to the Eller College of Management, where our community began to take shape.</p>
+          <p>In 2026, as the Eller Economics Society, Women in Economics Club, and the Arizona Beta chapter of Omicron Delta Epsilon came together under the Economics Student Association, the emblem evolved with them. The familiar central silhouette was preserved, while the green and blue palette and the names of all three founding organizations reflect the broader identity of ESA.</p>
+          <p>The four-point star represents <strong>unity</strong>. Our emblem carries the history of the organizations that came before us and our shared responsibility to build a stronger economics community for generations to come.</p>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -233,6 +254,17 @@ const orgColor: Record<OrgId, string> = {
     .org header { align-content: flex-start; }
     .lists { grid-template-columns: 1fr 1fr; gap: 32px; }
   }
+
+  .emblem-story { margin-top:48px; padding:32px 24px; border:1px solid var(--rule); border-radius:6px; background:var(--white); display:grid; gap:28px; }
+  .emblem-visual { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:12px; align-items:center; align-self:start; }
+  .emblem-visual figure { margin:0; min-width:0; text-align:center; }
+  .emblem-visual img { display:block; width:100%; max-width:160px; height:auto; aspect-ratio:1; object-fit:contain; margin:auto; }
+  .emblem-visual figcaption { margin-top:12px; color:var(--muted); font-size:13px; line-height:1.4; }
+  .emblem-arrow { color:var(--esa-green); font-size:24px; }
+  .emblem-text h3 { font-family:var(--serif); font-size:clamp(28px,4vw,40px); margin:6px 0 18px; line-height:1.16; }
+  .emblem-text p { max-width:65ch; }
+  .emblem-text p:last-child { margin-bottom:0; }
+  @media(min-width:900px){.emblem-story{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px;padding:40px;align-items:center;}}
 
   /* 4. Timeline */
   .timeline-grid { display: grid; gap: 32px; }
