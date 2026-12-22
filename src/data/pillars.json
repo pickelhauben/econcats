@@ -2,19 +2,19 @@
   {
     "name": "Connect",
     "color": "esa-green",
-    "line": "A community where economics students know each other, faculty and professionals.",
+    "line": "Meet economics students, faculty and professionals at weekly meetings and socials.",
     "examples": ["Weekly meetings", "Socials", "WEC socials", "Joint events with other clubs"]
   },
   {
     "name": "Grow",
     "color": "cyan-ink",
-    "line": "Academic support, skills and leadership experience.",
+    "line": "Build academic and career skills through exam reviews and workshops.",
     "examples": ["ECON 200, 361 and 332 exam reviews", "Résumé workshops", "Guest speakers"]
   },
   {
     "name": "Access",
     "color": "navy",
-    "line": "Routes to honors, networks and opportunities beyond the classroom.",
+    "line": "Explore honors, meet alumni mentors and connect with employers.",
     "examples": ["ODE honor society", "Alumni mentors", "Employer events"]
   }
 ]

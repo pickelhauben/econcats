@@ -27,7 +27,7 @@ import ProjectsSection from '../components/sections/ProjectsSection.astro';
       var moved = ['#research', '#featured', '#models', '#member-research', '#submit'];
       if (moved.indexOf(location.hash) !== -1) location.replace('/research' + (location.hash === '#research' ? '' : location.hash));
       // The ODE chapter now lives on About.
-      if (location.hash === '#ode') location.replace('/about#ode');
+      if (location.hash === '#ode') location.replace('/about/heritage#ode');
     })();
   </script>
 </Layout>
