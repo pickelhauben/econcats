@@ -66,7 +66,6 @@ const orgs: { short: string; name: string; color: string; logo?: string; body: s
         <a class="btn ghost" href="/events">See what we do</a>
       </div>
     </div>
-    <span class="hero-mark"><Logo size={44} /></span>
   </section>
 
   <!-- 2. Proof strip -->
@@ -192,20 +191,20 @@ const orgs: { short: string; name: string; color: string; logo?: string; body: s
   }
 
   /* ---------- 1. Hero ---------- */
-  /* Text sits on the photo; a dark gradient keeps it readable whatever the photo looks like. */
+  /* Phone: the whole group shows at the top and fades into the text block below.
+     Tablet up: text sits on the photo; a dark gradient keeps it readable. */
   .hero {
+    --focus: var(--mint);
     position: relative; isolation: isolate; overflow: hidden;
     background: var(--deep); color: var(--white);
-    min-height: min(88vh, 760px); display: flex; align-items: flex-end;
+    display: flex; align-items: flex-end;
   }
-  .hero-photo { position: absolute; inset: 0; margin: 0; z-index: -2; }
+  .hero-photo { position: absolute; inset: 0 0 auto; height: 320px; margin: 0; z-index: -2; }
   .hero-photo :global(img), .photo-placeholder { width: 100%; height: 100%; object-fit: cover; display: block; }
   .hero-photo :global(picture) { display: contents; }
   .hero::before {
     content: ""; position: absolute; inset: 0; z-index: -1;
-    background:
-      linear-gradient(to top, rgba(16, 32, 29, .92) 0%, rgba(16, 32, 29, .7) 40%, rgba(16, 32, 29, .25) 75%, rgba(16, 32, 29, .15) 100%),
-      linear-gradient(to right, rgba(16, 32, 29, .55), transparent 70%);
+    background: linear-gradient(to bottom, rgba(28, 52, 48, .1) 0, rgba(28, 52, 48, .15) 120px, rgba(28, 52, 48, .86) 205px, var(--deep) 300px);
   }
   .photo-placeholder {
     background:
@@ -213,19 +212,23 @@ const orgs: { short: string; name: string; color: string; logo?: string; body: s
       radial-gradient(circle at 85% 55%, rgba(42, 172, 204, .16) 0 22%, transparent 22.5%),
       var(--deep);
   }
-  .hero-text { width: 100%; padding-top: 120px; padding-bottom: 56px; }
+  .hero-text { width: 100%; padding-top: 208px; padding-bottom: 48px; }
   .hero .eyebrow { color: var(--mint); }
   .hero em { color: var(--mint); }
+  @media (max-width: 767px) { .hero .eyebrow::after { display: none; } }
   .hero h1 { margin: 20px 0 24px; max-width: 12em; text-shadow: 0 1px 24px rgba(0, 0, 0, .25); }
   .hero .lede { color: rgba(255, 255, 255, .88); }
-  .hero-mark {
-    position: absolute; right: var(--gutter); top: 24px;
-    display: grid; place-items: center; width: 60px; height: 60px;
-    background: var(--white); border-radius: 50%;
-  }
   @media (min-width: 768px) {
-    .hero-text { padding-top: 160px; padding-bottom: 96px; }
-    .hero-mark { top: auto; bottom: 32px; width: 72px; height: 72px; }
+    .hero { min-height: min(88vh, 760px); }
+    .hero-photo { inset: 0; height: auto; }
+    /* Crop from the top of the frame so faces stay clear of the headline at any width. */
+    .hero-photo :global(img) { object-position: 50% max(100%, -16vw); }
+    .hero::before {
+      background:
+        linear-gradient(to top, rgba(16, 32, 29, .94) 0%, rgba(16, 32, 29, .84) 58%, rgba(16, 32, 29, .2) 82%, rgba(16, 32, 29, .1) 100%),
+        linear-gradient(to right, rgba(16, 32, 29, .55), transparent 70%);
+    }
+    .hero-text { padding-top: 160px; padding-bottom: 72px; }
   }
 
   /* ---------- 2. Proof strip ---------- */
@@ -257,6 +260,7 @@ const orgs: { short: string; name: string; color: string; logo?: string; body: s
     font-size: 14px; font-weight: 500; color: var(--ink);
     text-decoration: underline; text-decoration-color: var(--c); text-underline-offset: 4px;
   }
+  .org :global(.social.org-link) { font-size: 14px; font-weight: 500; }
   .org-link:hover { color: var(--esa-green); }
   .org-links li { display: flex; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -287,7 +291,7 @@ const orgs: { short: string; name: string; color: string; logo?: string; body: s
   /* ---------- 6. Upcoming ---------- */
   .upcoming { display: grid; gap: 32px; }
   .upcoming h2 { margin-top: 16px; }
-  .cal-link { display: inline-block; margin-top: 24px; }
+  .cal-link { margin-top: 16px; }
   .events { border-bottom: 1px solid var(--rule); }
   .empty { margin: 0; padding: 24px; border: 1px dashed var(--rule); border-radius: 6px; color: var(--muted); background: var(--white); }
   @media (min-width: 900px) { .upcoming { grid-template-columns: 1fr 2fr; gap: 80px; } }

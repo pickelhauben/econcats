@@ -78,7 +78,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .bar { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
 
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; line-height: 1.15; }
-  .brand small { display: block; white-space: nowrap; font-weight: 400; font-size: 12px; color: var(--muted); }
+  .brand small { display: block; white-space: nowrap; font-weight: 400; font-size: 13px; color: var(--muted); }
 
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -106,7 +106,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     font-family: var(--serif); font-size: 28px; text-decoration: none;
     border-bottom: 1px solid var(--rule);
   }
-  .nav a[aria-current='page'] { color: var(--esa-green); }
+  .nav a[aria-current='page']:not(.cta) { color: var(--esa-green); font-style: italic; }
   .nav a.cta {
     display: inline-block; margin-top: 24px; border: 0;
     font-family: var(--sans); font-size: 16px; font-weight: 500;
@@ -126,7 +126,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       transition: color .2s;
     }
     .nav a:hover { color: var(--ink); }
-    .nav a[aria-current='page'] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--esa-green); text-underline-offset: 6px; }
+    .nav a[aria-current='page']:not(.cta) { color: var(--ink); font-style: normal; text-decoration: underline; text-decoration-color: var(--esa-green); text-underline-offset: 6px; }
     .nav a.cta { display: inline-flex; align-items: center; margin: 0 0 0 4px; padding: 0 20px; font-size: 14px; color: var(--white); box-shadow: none; }
     .nav a.cta:hover { background: var(--deep); }
   }

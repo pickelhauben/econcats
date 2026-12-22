@@ -151,7 +151,7 @@ import FeaturedSection from '../components/sections/FeaturedSection.astro';
   .empty { margin: 32px 0 0; padding: 24px; border: 1px dashed var(--rule); border-radius: 6px; color: var(--muted); background: var(--white); }
 
   /* 1. Hero */
-  .hero { background: var(--deep); color: var(--white); padding: 56px 0 64px; }
+  .hero { --focus: var(--mint); background: var(--deep); color: var(--white); padding: 56px 0 64px; }
   .hero .eyebrow { color: var(--mint); }
   .hero em { color: var(--mint); }
   .hero h1 { margin: 20px 0 24px; max-width: 12em; }
@@ -185,7 +185,7 @@ import FeaturedSection from '../components/sections/FeaturedSection.astro';
   .alum h3 { font-size: 24px; }
   .years { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
   .orgs { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
-  .orgs li { font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--c); border: 1px solid var(--c); border-radius: 999px; padding: 3px 10px; }
+  .orgs li { font-size: 13px; font-weight: 600; letter-spacing: .1em; color: var(--c); border: 1px solid var(--c); border-radius: 999px; padding: 3px 10px; }
   blockquote { margin: 0; font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.4; }
   .now { margin: 0; font-size: 14px; color: var(--muted); }
   .linkedin { font-size: 14px; font-weight: 500; color: var(--navy); }
@@ -205,7 +205,7 @@ import FeaturedSection from '../components/sections/FeaturedSection.astro';
   @media (min-width: 768px) { .slots { grid-template-columns: repeat(3, 1fr); } }
 
   /* 5. Reconnect */
-  .reconnect { background: var(--esa-green); color: var(--white); padding: 64px 0; }
+  .reconnect { --focus: var(--white); background: var(--esa-green); color: var(--white); padding: 64px 0; }
   .reconnect em { color: var(--mint); }
   .reconnect h2 { margin: 0 0 16px; }
   .reconnect p { color: rgba(255, 255, 255, .85); max-width: 32em; margin: 0 0 20px; }

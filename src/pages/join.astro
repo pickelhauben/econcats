@@ -143,9 +143,9 @@ const steps = [
   .intro .lede { margin-top: 24px; }
 
   /* 4. Department card */
-  .dept p { margin: 8px 0 0; color: var(--muted); }
-  .dept .dept-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; }
-  .dept .dept-links a { color: var(--ink); font-weight: 500; }
+  .dept p { margin: 8px 0 0; color: var(--muted); max-width: 40em; }
+  .dept .dept-links { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 4px; }
+  .dept .dept-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 500; }
 
   /* 2. Steps */
   .steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 16px; counter-reset: step; }
@@ -184,12 +184,12 @@ const steps = [
     border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 12px;
   }
   .card.wec { border-top-color: var(--wec); }
-  .card h3 { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .card h3 { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
   .card-link { font-size: 18px; font-weight: 500; min-height: 44px; }
-  @media (min-width: 760px) { .cards { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
+  @media (min-width: 760px) { .cards { grid-template-columns: repeat(2, 1fr); gap: 24px; } .card:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 
   /* 5. Partners */
-  .partners { background: var(--esa-green); color: var(--white); padding: 64px 0; }
+  .partners { --focus: var(--white); background: var(--esa-green); color: var(--white); padding: 64px 0; }
   /* Mint is too light on ESA green for small text; use near-white here. */
   .partners .eyebrow { color: rgba(255, 255, 255, .9); }
   .partners em { color: var(--mint); }
