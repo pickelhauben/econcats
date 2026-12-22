@@ -1,0 +1,579 @@
+{
+ "tradeoffs": {
+  "title": "Tradeoffs",
+  "question": "What does a choice really cost?",
+  "intro": "You have 10 free hours on Saturday. You can pick up a paid shift, study for an exam, or do some of each. Every hour goes to one or the other, so each choice costs you the hour you didn’t spend.",
+  "made": "The pay and practice problems are made up.",
+  "change": "Change your Saturday",
+  "events": [
+   {
+    "side": "w",
+    "value": 1,
+    "name": "Overtime pay",
+    "effect": "An hour of work earns $20"
+   },
+   {
+    "side": "w",
+    "value": -1,
+    "name": "A slow shift",
+    "effect": "An hour of work earns $10"
+   },
+   {
+    "side": "k",
+    "value": 1,
+    "name": "A study group",
+    "effect": "Each hour solves more problems"
+   },
+   {
+    "side": "k",
+    "value": -1,
+    "name": "You slept badly",
+    "effect": "Each hour solves fewer problems"
+   }
+  ],
+  "idea": [
+   "Time, money and attention are limited, so choosing one thing means giving up another. Economists call that a tradeoff.",
+   "The cost of a choice is not only what you pay. It is the best thing you give up to make it. That is its opportunity cost. An hour of study costs no money, but it can still cost you an hour’s wages.",
+   "The curve shows every mix of pay and practice you can reach with 10 hours. To solve more problems, you have to give up some pay. It bends because the first hours of study do the most good. As the day goes on, you give up more pay for each extra problem.",
+   "No point on the curve is right for everyone. Someone with rent due and someone with a final on Monday can face the same curve and sensibly pick different spots."
+  ],
+  "terms": [
+   [
+    "Scarcity",
+    "There is not enough to do everything you want."
+   ],
+   [
+    "Tradeoff",
+    "Getting more of one thing means less of another."
+   ],
+   [
+    "Opportunity cost",
+    "The best thing you give up when you choose."
+   ],
+   [
+    "Sunk cost",
+    "Something already spent that you can’t get back."
+   ]
+  ],
+  "mistake": {
+   "title": "Counting money that is already gone",
+   "cards": [
+    [
+     "Already gone",
+     "You paid $40 for a concert ticket you can’t return or sell. Go or stay home, the $40 is spent. It should not decide your evening."
+    ],
+    [
+     "Still in play",
+     "If you go, you give up the evening. If you had a $60 shift that night, the shift is part of what going costs."
+    ]
+   ],
+   "tip": "Ask what changes because of this choice. If something is the same either way, leave it out."
+  },
+  "care": "Opportunity cost depends on the choices a person really has. Someone who can’t get a shift gives up no pay by studying. And many costs have no price tag, such as rest or time with family. They count too, even when they are hard to compare with dollars.",
+  "quiz": [
+   {
+    "q": "A free campus talk takes two hours. You would otherwise have worked a shift paying $15 an hour. What does going cost you?",
+    "options": [
+     "Nothing, because it is free",
+     "$30 in pay",
+     "$15 in pay"
+    ],
+    "answer": 1,
+    "why": "You give up two hours at $15 each. The talk has no ticket price, but it has an opportunity cost. It may still be worth it."
+   },
+   {
+    "q": "Your hourly pay goes up. What happens to the opportunity cost of an hour of study?",
+    "options": [
+     "It rises",
+     "It falls",
+     "It stays the same"
+    ],
+    "answer": 0,
+    "why": "You now give up more pay for each hour you study. Try overtime pay above to see the curve change."
+   },
+   {
+    "q": "You are an hour into a bad movie. Which cost should decide whether you stay?",
+    "options": [
+     "The ticket price",
+     "The hour you already watched",
+     "The time that is left"
+    ],
+    "answer": 2,
+    "why": "The ticket and the first hour are gone either way. Only the remaining time depends on what you do now."
+   }
+  ],
+  "next": [
+   {
+    "label": "Microeconomics on the map",
+    "note": "The field that studies choices.",
+    "link": "/learn/world-of-economics#micro"
+   },
+   {
+    "label": "How Individuals Make Choices, OpenStax",
+    "note": "A section in a free economics textbook.",
+    "link": "https://openstax.org/books/principles-economics-3e/pages/2-1-how-individuals-make-choices-based-on-their-budget-constraint"
+   }
+  ]
+ },
+ "one-more": {
+  "title": "One more",
+  "question": "When should you stop?",
+  "intro": "A coffee shop with one worker is slow. With eight, people bump into each other. Where should it stop hiring? Don’t weigh the whole crew at once. Ask about one more worker at a time.",
+  "made": "The shop and its numbers are made up. They leave out rent and other fixed costs.",
+  "change": "Change something at the shop",
+  "events": [
+   {
+    "side": "c",
+    "value": 1,
+    "name": "A busy morning",
+    "effect": "Each cup earns $5"
+   },
+   {
+    "side": "c",
+    "value": -1,
+    "name": "A slow season",
+    "effect": "Each cup earns $2"
+   },
+   {
+    "side": "w",
+    "value": 1,
+    "name": "Wages go up",
+    "effect": "A worker costs $26 an hour"
+   },
+   {
+    "side": "w",
+    "value": -1,
+    "name": "Wages go down",
+    "effect": "A worker costs $11 an hour"
+   }
+  ],
+  "idea": [
+   "Many choices are not all or nothing. They are about a little more or a little less: one more worker, one more hour, one more slice. Economists call this thinking at the margin.",
+   "The rule is short. If the next one adds more than it costs, go ahead. If it adds less, stop.",
+   "In this shop, each new worker adds fewer cups than the one before. The people are just as good, but they share the same counter and the same machine. Economists call this diminishing returns.",
+   "That is why there is a best place to stop. The early hires add far more than their wage. Later ones add less and less, until the next would cost more than they bring in."
+  ],
+  "terms": [
+   [
+    "Margin",
+    "One more, or one less."
+   ],
+   [
+    "Marginal benefit",
+    "What one more adds."
+   ],
+   [
+    "Marginal cost",
+    "What one more costs."
+   ],
+   [
+    "Diminishing returns",
+    "Each extra one adds less than the one before."
+   ]
+  ],
+  "mistake": {
+   "title": "Judging by the average",
+   "cards": [
+    [
+     "The average looks fine",
+     "Six workers bring in $252 an hour. That is $42 each, well above the $18 wage."
+    ],
+    [
+     "The last one tells you",
+     "The sixth worker adds only $12 and costs $18. The shop has more left with five."
+    ]
+   ],
+   "tip": "To decide on one more, compare what that one adds with what that one costs."
+  },
+  "care": "Real shops don’t know these numbers exactly, and they change during the day. Hiring and letting people go also has costs that this example leaves out, for the shop and for the people involved. A shop that is losing money on every choice may face a different question: whether to stay open.",
+  "quiz": [
+   {
+    "q": "The next worker would add $24 an hour and cost $18. What should the shop do?",
+    "options": [
+     "Hire, because they add more than they cost",
+     "Stop, because the last worker added more than $24",
+     "Wait until the average falls to $18"
+    ],
+    "answer": 0,
+    "why": "The next worker leaves $6 more. It doesn’t matter that an earlier worker added more."
+   },
+   {
+    "q": "Why does each new worker add fewer cups here?",
+    "options": [
+     "The shop hires worse workers over time",
+     "Workers share the same counter and machine",
+     "The price of coffee falls"
+    ],
+    "answer": 1,
+    "why": "The space and equipment stay the same while the crew grows, so each extra person has less to work with."
+   },
+   {
+    "q": "You have studied for three hours and feel tired. Which question is about the margin?",
+    "options": [
+     "Was today worth it overall?",
+     "How many hours do other students study?",
+     "Would one more hour help more than an hour of sleep?"
+    ],
+    "answer": 2,
+    "why": "It compares what one more hour adds with what that hour costs you."
+   }
+  ],
+  "next": [
+   {
+    "label": "Business economics on the map",
+    "note": "The field that studies how firms are run.",
+    "link": "/learn/world-of-economics#business"
+   },
+   {
+    "label": "The Theory of Labor Markets, OpenStax",
+    "note": "How firms decide how many people to hire.",
+    "link": "https://openstax.org/books/principles-economics-3e/pages/14-1-the-theory-of-labor-markets"
+   }
+  ]
+ },
+ "supply-and-demand": {
+  "title": "Supply and demand",
+  "question": "Where do prices come from?",
+  "intro": "A coffee cart can ask any price it likes. So why doesn't a cup cost $20? Buyers can walk away, and other sellers can charge less. Try it with a made-up coffee market.",
+  "events": [
+   {
+    "side": "d",
+    "value": 1,
+    "name": "A cold week",
+    "effect": "More people want coffee"
+   },
+   {
+    "side": "d",
+    "value": -1,
+    "name": "Tea goes half price",
+    "effect": "Fewer people want coffee"
+   },
+   {
+    "side": "s",
+    "value": 1,
+    "name": "A second cart opens",
+    "effect": "More cups on offer"
+   },
+   {
+    "side": "s",
+    "value": -1,
+    "name": "Coffee beans cost more",
+    "effect": "Fewer cups on offer"
+   }
+  ],
+  "idea": [
+   "Demand is how much people want to buy at each price. When the price falls, people usually buy more, so the demand line slopes down.",
+   "Supply is how much sellers offer at each price. A higher price makes it worth serving more cups, so the supply line usually slopes up.",
+   "Where the lines cross, the amount people want equals the amount sellers offer. Economists call that point the equilibrium. Nobody has to choose it. Below it, buyers run into empty counters and the price tends to rise. Above it, cups go unsold and the price tends to fall.",
+   "When something other than the price changes, a whole line moves. A cold week makes people want more coffee at every price. Dearer beans make sellers offer fewer cups at every price. Either way, the old price no longer fits, and the market moves toward a new one."
+  ],
+  "terms": [
+   [
+    "Demand",
+    "How much buyers want at each price."
+   ],
+   [
+    "Supply",
+    "How much sellers offer at each price."
+   ],
+   [
+    "Equilibrium",
+    "The price where the two amounts match."
+   ],
+   [
+    "Shortage",
+    "Buyers want more than sellers offer."
+   ],
+   [
+    "Surplus",
+    "Sellers offer more than buyers want."
+   ]
+  ],
+  "care": "This model fits best when there are many buyers and sellers and the product is much the same everywhere. A single seller can hold a price up. Rent rules or fixed wages can keep a price from moving. Even in open markets, prices can take time to adjust. And a balanced market is not always a fair one: some people who want coffee still can't afford it.",
+  "quiz": [
+   {
+    "q": "The price of coffee falls from $4 to $3, and people buy more. What happened?",
+    "options": [
+     "The demand line shifted right",
+     "Buyers moved along the same demand line",
+     "The supply line must have shifted left"
+    ],
+    "answer": 1,
+    "why": "The price of coffee itself changed, so buyers moved to another point on the same line. A shift needs a cause other than coffee's own price."
+   },
+   {
+    "q": "Milk gets more expensive. What happens in the market for lattes?",
+    "options": [
+     "Supply shifts left and the price rises",
+     "Demand shifts left and the price falls",
+     "Supply shifts right and the price falls"
+    ],
+    "answer": 0,
+    "why": "Milk is a cost of making lattes. When it costs more, sellers offer fewer lattes at each price, and the price tends to rise. Buyers then buy less, but that is a move along their line."
+   },
+   {
+    "q": "The week turns cold and a second cart opens. What can you be sure of?",
+    "options": [
+     "The price rises",
+     "The price falls",
+     "More coffee is sold"
+    ],
+    "answer": 2,
+    "why": "Both changes push the amount sold up. They pull the price in opposite directions, so it depends on which shift is bigger. Turn on both changes in the market above to see one case."
+   }
+  ],
+  "next": [
+   {
+    "label": "Microeconomics on the map",
+    "note": "The field that studies choices and markets.",
+    "link": "/learn/world-of-economics#micro"
+   },
+   {
+    "label": "Industrial organization on the map",
+    "note": "What changes when only a few firms compete.",
+    "link": "/learn/world-of-economics#io"
+   },
+   {
+    "label": "Demand and Supply, OpenStax",
+    "note": "A full chapter in a free economics textbook.",
+    "link": "https://openstax.org/books/principles-economics-3e/pages/3-introduction-to-demand-and-supply"
+   }
+  ],
+  "mistake": {
+   "title": "A move is not a shift",
+   "cards": [
+    [
+     "The price changes",
+     "People buy more because coffee got cheaper. That is a move along the same line."
+    ],
+    [
+     "Something else changes",
+     "People want more at every price because the week turned cold. The whole line shifts."
+    ]
+   ],
+   "tip": "Ask what changed first. If it was the price of coffee, stay on the line. If it was anything else, a line moves."
+  },
+  "made": "The market and its numbers are made up.",
+  "change": "Change something in the market"
+ },
+ "elasticity": {
+  "title": "Elasticity",
+  "question": "Who changes their plans when prices rise?",
+  "intro": "Gasoline goes up and most people still drive to work. One brand of soda goes up and many shoppers grab another. Raise both prices by the same percent and compare.",
+  "made": "The two goods and their numbers are made up to show the idea. They are not estimates.",
+  "change": "Change the situation",
+  "events": [
+   {
+    "side": "t",
+    "value": 1,
+    "name": "Give drivers a year",
+    "effect": "They can move, carpool or switch cars"
+   },
+   {
+    "side": "b",
+    "value": 1,
+    "name": "Every soda brand goes up",
+    "effect": "Switching brands no longer helps"
+   }
+  ],
+  "idea": [
+   "When a price rises, people usually buy less. Elasticity measures how much less. It is the percent change in the amount bought, divided by the percent change in the price.",
+   "If sales fall by a bigger percent than the price rose, demand is elastic. If they fall by a smaller percent, demand is inelastic.",
+   "What matters most is whether people have somewhere else to turn. A soda brand has close substitutes on the same shelf. A commute by car often has none this week. Time matters too: over a year, people can move, share rides or buy a different car.",
+   "Elasticity also tells sellers what a higher price does to the money they take in. When demand is inelastic, a higher price brings in more. When it is elastic, a higher price brings in less."
+  ],
+  "terms": [
+   [
+    "Elasticity",
+    "How strongly buyers respond to a price change."
+   ],
+   [
+    "Elastic",
+    "Sales change by a bigger percent than the price."
+   ],
+   [
+    "Inelastic",
+    "Sales change by a smaller percent than the price."
+   ],
+   [
+    "Substitute",
+    "Something else that does a similar job."
+   ]
+  ],
+  "mistake": {
+   "title": "Inelastic does not mean “no response”",
+   "cards": [
+    [
+     "A small response",
+     "Gasoline rises 20% and sales fall 4%. Demand is inelastic, but drivers did cut back."
+    ],
+    [
+     "No response at all",
+     "Sales stay exactly the same at any price. That is rare, because people run out of money or find another way."
+    ]
+   ],
+   "tip": "Ask how much people respond, not whether they respond."
+  },
+  "care": "A good has no single elasticity. It depends on the price, the place, the time allowed and how narrowly you define the good. A small response is also not proof that people don’t mind. Someone who has to drive to work may keep buying gasoline and cut back on food.",
+  "quiz": [
+   {
+    "q": "A price rises 10% and sales fall 5%. What is demand?",
+    "options": [
+     "Elastic",
+     "Inelastic",
+     "It can’t be known"
+    ],
+    "answer": 1,
+    "why": "Divide 5 by 10 and you get 0.5. Sales changed by a smaller percent than the price, so demand is inelastic over this change."
+   },
+   {
+    "q": "Which is likely to have the most elastic demand?",
+    "options": [
+     "All food",
+     "All fruit",
+     "One brand of apples"
+    ],
+    "answer": 2,
+    "why": "The narrower the good, the easier it is to switch to something similar."
+   },
+   {
+    "q": "A city wants a tax that brings in steady money. Which good fits best?",
+    "options": [
+     "One with inelastic demand",
+     "One with elastic demand",
+     "Elasticity makes no difference"
+    ],
+    "answer": 0,
+    "why": "If people keep buying, the tax keeps collecting. That does not make the tax fair: buyers with few options may carry much of it."
+   }
+  ],
+  "next": [
+   {
+    "label": "Public economics on the map",
+    "note": "Taxes, spending and how people respond.",
+    "link": "/learn/world-of-economics#public"
+   },
+   {
+    "label": "Price Elasticity, OpenStax",
+    "note": "A section in a free economics textbook.",
+    "link": "https://openstax.org/books/principles-economics-3e/pages/5-1-price-elasticity-of-demand-and-price-elasticity-of-supply"
+   }
+  ]
+ },
+ "pollution": {
+  "title": "When markets fall short",
+  "question": "Why might a market produce too much pollution?",
+  "intro": "A paper factory pays for wood, workers and power. It doesn’t pay for the smoke that drifts over the neighborhood. See what happens when it does.",
+  "made": "The factory and its numbers are made up.",
+  "change": "Change something in town",
+  "events": [
+   {
+    "side": "h",
+    "value": 1,
+    "name": "More homes nearby",
+    "effect": "Smoke costs neighbors $30 a ton"
+   },
+   {
+    "side": "h",
+    "value": -1,
+    "name": "A cleaner filter",
+    "effect": "Smoke costs neighbors $10 a ton"
+   },
+   {
+    "side": "d",
+    "value": 1,
+    "name": "Paper is in demand",
+    "effect": "Each ton is worth $20 more to buyers"
+   },
+   {
+    "side": "d",
+    "value": -1,
+    "name": "More people read online",
+    "effect": "Each ton is worth $20 less to buyers"
+   }
+  ],
+  "idea": [
+   "A market weighs what buyers will pay against what sellers must pay. That works well when those two groups bear all the costs. Here they don’t. The neighbors pay too, in coughs and dirty laundry, and nobody asked them.",
+   "A cost that lands on someone outside the deal is called an externality. Because the factory never sees that bill, it makes more paper than it would if it had to pay.",
+   "One answer is a tax equal to the harm. The factory then pays the full cost of each ton and cuts the ones that are not worth it. The buyers still decide how much paper they want, at a price that includes the smoke.",
+   "A tax is not the only tool. Governments also set limits or sell a fixed number of pollution permits. Sometimes the people involved can settle it themselves, when there are few of them and the rules are clear."
+  ],
+  "terms": [
+   [
+    "Externality",
+    "A cost or benefit for someone outside the deal."
+   ],
+   [
+    "Private cost",
+    "What the maker pays."
+   ],
+   [
+    "Social cost",
+    "What everyone pays, including the neighbors."
+   ],
+   [
+    "Market failure",
+    "When a market on its own does not get the most out of what people have."
+   ]
+  ],
+  "mistake": {
+   "title": "Thinking the best amount is always zero",
+   "cards": [
+    [
+     "No smoke at all",
+     "In this example it would mean no paper, including the tons people value most."
+    ],
+    [
+     "Smoke that is paid for",
+     "The tons that remain are worth more to buyers than they cost everyone, smoke included."
+    ]
+   ],
+   "tip": "Ask whether the last ton is worth its full cost. For some very dangerous pollutants, the answer can be to ban them."
+  },
+  "care": "Putting a dollar value on harm is hard, and people disagree about it. The tax also doesn’t pay the neighbors unless the money is used that way. It can raise the price of paper for buyers with little to spare. This example assumes a competitive market and the same harm from every ton.",
+  "quiz": [
+   {
+    "q": "Which of these is an externality?",
+    "options": [
+     "A bakery’s rent goes up",
+     "A neighbor’s loud party keeps you awake",
+     "You pay more for a better seat"
+    ],
+    "answer": 1,
+    "why": "The cost lands on you, and you were not part of the plan. The other two are paid by the people making the deal."
+   },
+   {
+    "q": "The harm is $20 a ton and the tax is $35. What happens?",
+    "options": [
+     "The factory makes too little paper",
+     "The factory makes too much paper",
+     "Nothing changes"
+    ],
+    "answer": 0,
+    "why": "The tax is more than the harm, so some tons worth their full cost are never made. Set the tax to $35 above and look."
+   },
+   {
+    "q": "Vaccines can protect people who didn’t get one. What would a market on its own tend to do?",
+    "options": [
+     "Provide too many",
+     "Provide exactly enough",
+     "Provide too few"
+    ],
+    "answer": 2,
+    "why": "This is an externality that helps others. Buyers don’t count the benefit to everyone else, so they tend to buy too few."
+   }
+  ],
+  "next": [
+   {
+    "label": "Environmental economics on the map",
+    "note": "Costs and benefits that prices leave out.",
+    "link": "/learn/world-of-economics#environment"
+   },
+   {
+    "label": "The Economics of Pollution, OpenStax",
+    "note": "A section in a free economics textbook.",
+    "link": "https://openstax.org/books/principles-economics-3e/pages/12-1-the-economics-of-pollution"
+   }
+  ]
+ }
+}

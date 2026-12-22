@@ -12,10 +12,14 @@
       "id": "basics",
       "title": "Economics basics",
       "status": "Growing",
-      "summary": "Short interactive lessons on the ideas economics courses build on. One is ready, with more to come.",
+      "summary": "Short interactive lessons on the ideas economics courses build on. Five are ready, with three on whole economies to come.",
       "lead_role": "VP of Academia & Mentorship",
       "lessons": [
-        { "title": "Supply and demand", "question": "Where do prices come from?", "link": "/learn/basics/supply-and-demand" }
+        { "title": "Tradeoffs", "question": "What does a choice really cost?", "link": "/learn/basics/tradeoffs" },
+        { "title": "One more", "question": "When should you stop?", "link": "/learn/basics/one-more" },
+        { "title": "Supply and demand", "question": "Where do prices come from?", "link": "/learn/basics/supply-and-demand" },
+        { "title": "Elasticity", "question": "Who changes their plans when prices rise?", "link": "/learn/basics/elasticity" },
+        { "title": "When markets fall short", "question": "Why might a market produce too much pollution?", "link": "/learn/basics/pollution" }
       ],
       "starts": [
         { "question": "How do people choose?", "topic": "Microeconomics", "link": "/learn/world-of-economics#micro" },
