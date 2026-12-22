@@ -1,0 +1,634 @@
+{
+ "title": "The World of Economics",
+ "subtitle": "Explore the discipline",
+ "layers": [
+  {
+   "n": 5,
+   "name": "International & global systems",
+   "short": [
+    "International",
+    "& global"
+   ],
+   "about": "Goods, money, people and ideas cross borders.",
+   "question": "What changes when economies are connected?",
+   "agents": "ships and trading partners",
+   "fields": [
+    "development",
+    "trade",
+    "intlfinance"
+   ]
+  },
+  {
+   "n": 4,
+   "name": "Aggregate economies",
+   "short": [
+    "Aggregate",
+    "economies"
+   ],
+   "about": "Millions of separate choices add up to output, prices and jobs.",
+   "question": "How is the economy as a whole doing, and why?",
+   "agents": "spending and output, going round",
+   "fields": [
+    "growth",
+    "macro",
+    "money"
+   ]
+  },
+  {
+   "n": 3,
+   "name": "Institutions & public policy",
+   "short": [
+    "Institutions",
+    "& policy"
+   ],
+   "about": "Rules, votes and budgets set the terms people and firms work under.",
+   "question": "Who sets the rules, and what do they change?",
+   "agents": "voters and officials",
+   "fields": [
+    "politics",
+    "public",
+    "environment",
+    "law"
+   ]
+  },
+  {
+   "n": 2,
+   "name": "Firms & markets",
+   "short": [
+    "Firms &",
+    "markets"
+   ],
+   "about": "Buyers and sellers meet, compete and set prices.",
+   "question": "How do firms decide, and what does competition do?",
+   "agents": "buyers and a shop",
+   "fields": [
+    "urban",
+    "io",
+    "innovation",
+    "finance"
+   ]
+  },
+  {
+   "n": 1,
+   "name": "Individuals & households",
+   "short": [
+    "Individuals",
+    "& households"
+   ],
+   "about": "People choose how to use their time, money and attention.",
+   "question": "How do people make decisions?",
+   "agents": "a household",
+   "fields": [
+    "behavioral",
+    "education",
+    "labor",
+    "health"
+   ]
+  }
+ ],
+ "jel": {
+  "C": "Mathematical and Quantitative Methods",
+  "D": "Microeconomics",
+  "E": "Macroeconomics and Monetary Economics",
+  "F": "International Economics",
+  "G": "Financial Economics",
+  "H": "Public Economics",
+  "I": "Health, Education, and Welfare",
+  "J": "Labor and Demographic Economics",
+  "K": "Law and Economics",
+  "L": "Industrial Organization",
+  "N": "Economic History",
+  "O": "Economic Development, Innovation, Technological Change, and Growth",
+  "P": "Political Economy and Comparative Economic Systems",
+  "Q": "Agricultural and Natural Resource Economics; Environmental and Ecological Economics",
+  "R": "Urban, Rural, Regional, Real Estate, and Transportation Economics"
+ },
+ "fields": {
+  "behavioral": {
+   "name": "Behavioral economics",
+   "label": "Behavioral",
+   "jel": "D",
+   "what": "How people actually decide, including habits, limited attention and trouble waiting.",
+   "question": "Why do people who plan to save for retirement put off signing up?",
+   "spans": {
+    "2": "Do firms design prices around what buyers overlook?",
+    "3": "Does changing the default option change who enrolls in a program?"
+   }
+  },
+  "education": {
+   "name": "Economics of education",
+   "label": "Education",
+   "jel": "I",
+   "what": "How people build skills, what schooling costs, and what it changes.",
+   "question": "How much of a graduate's higher pay comes from the degree itself?",
+   "spans": {
+    "3": "Does more school funding change what students learn?",
+    "4": "Do a country's skills help explain its output per worker?"
+   }
+  },
+  "labor": {
+   "name": "Labor economics",
+   "label": "Labor",
+   "jel": "J",
+   "what": "Work and pay: who works, for how much, and how people and jobs find each other.",
+   "question": "What happens to jobs and pay when a city raises its minimum wage?",
+   "spans": {
+    "2": "How much power do employers have over wages?",
+    "3": "How do unemployment benefits affect job search?",
+    "4": "Why does unemployment rise in a recession?",
+    "5": "How does migration affect workers in both places?"
+   }
+  },
+  "health": {
+   "name": "Health economics",
+   "label": "Health",
+   "jel": "I",
+   "what": "How people, insurers and providers make choices about health and care.",
+   "question": "Do people skip useful care when they have to pay more for it?",
+   "spans": {
+    "2": "How do hospitals compete when patients rarely see prices?",
+    "3": "What does public health insurance change?",
+    "5": "Which low-cost health programs work in poorer countries?"
+   }
+  },
+  "urban": {
+   "name": "Urban & regional economics",
+   "label": "Urban",
+   "jel": "R",
+   "what": "Why people and firms gather in some places, and what that does to rents, wages and travel.",
+   "question": "Why do similar firms pay high rents to be near each other?",
+   "spans": {
+    "1": "Who moves when housing costs rise?",
+    "3": "How do zoning rules affect housing supply?",
+    "4": "Why do some regions grow while others shrink?"
+   }
+  },
+  "io": {
+   "name": "Industrial organization",
+   "label": "Industrial org.",
+   "jel": "L",
+   "what": "How firms compete, set prices and gain or lose market power.",
+   "question": "When two airlines merge, what happens to fares on the routes they shared?",
+   "spans": {
+    "3": "When should a merger be blocked?",
+    "5": "Which firms sell abroad, and why so few?"
+   }
+  },
+  "innovation": {
+   "name": "Economics of innovation",
+   "label": "Innovation",
+   "jel": "O",
+   "what": "Where new ideas and technology come from, and how they spread.",
+   "question": "Do patents lead to more invention, or slow down those who build on it?",
+   "spans": {
+    "3": "Should governments pay for basic research?",
+    "4": "How much long-run growth comes from new ideas?"
+   }
+  },
+  "finance": {
+   "name": "Financial economics",
+   "label": "Finance",
+   "jel": "G",
+   "what": "How people and firms save, borrow, invest and share risk.",
+   "question": "How does a new company with no profits yet raise money?",
+   "spans": {
+    "1": "How do households choose between saving and paying off debt?",
+    "4": "How do banking troubles spread to the rest of the economy?",
+    "5": "Why do investors hold so many assets from their own country?"
+   }
+  },
+  "politics": {
+   "name": "Political economy",
+   "label": "Political economy",
+   "jel": "P",
+   "what": "How votes, interests and institutions influence economic choices, and the reverse.",
+   "question": "Why do some policies last even when most voters pay for them?",
+   "spans": {
+    "1": "What makes people turn out to vote?",
+    "5": "Why do countries with similar resources build different institutions?"
+   }
+  },
+  "public": {
+   "name": "Public economics",
+   "label": "Public",
+   "jel": "H",
+   "what": "What governments tax, fund and provide, and how people respond.",
+   "question": "If a city taxes sugary drinks, who ends up paying?",
+   "spans": {
+    "1": "Do people work less when a tax rate rises?",
+    "4": "What does government borrowing mean for later budgets?"
+   }
+  },
+  "environment": {
+   "name": "Environmental economics",
+   "label": "Environment",
+   "jel": "Q",
+   "what": "Costs and benefits that market prices leave out, such as pollution and water use.",
+   "question": "Which cuts pollution at lower cost: a tax, a permit market or a rule?",
+   "spans": {
+    "1": "What would households pay for cleaner air?",
+    "2": "How do firms respond to a price on carbon?",
+    "5": "How can countries share the cost of a global problem?"
+   }
+  },
+  "law": {
+   "name": "Law & economics",
+   "label": "Law",
+   "jel": "K",
+   "what": "How legal rules change incentives, and what different rules cost.",
+   "question": "Do stricter liability rules make products safer?",
+   "spans": {
+    "1": "How do people respond to fines?",
+    "2": "How do contracts help strangers trade?"
+   }
+  },
+  "growth": {
+   "name": "Economic growth",
+   "label": "Growth",
+   "jel": "O",
+   "what": "Why output per person rises over decades, and why it differs so much between places.",
+   "question": "Why is output per worker so much higher in some countries than others?",
+   "spans": {
+    "2": "Do workers and money move toward the most productive firms?",
+    "5": "Do poorer countries catch up with richer ones?"
+   }
+  },
+  "macro": {
+   "name": "Macroeconomics",
+   "label": "Macro",
+   "jel": "E",
+   "what": "The economy as a whole: output, jobs, inflation, booms and recessions.",
+   "question": "What turns a fall in spending into a recession?",
+   "spans": {
+    "1": "How do families adjust spending when income drops?",
+    "3": "Does government spending help in a recession?",
+    "5": "How do recessions travel between countries?"
+   }
+  },
+  "money": {
+   "name": "Monetary economics",
+   "label": "Money",
+   "jel": "E",
+   "what": "Money, inflation, interest rates and central banks.",
+   "question": "How does a central bank's rate change reach a family's mortgage?",
+   "spans": {
+    "1": "How do people form expectations about prices?",
+    "2": "How do banks pass on a rate change?",
+    "5": "What happens abroad when a large central bank raises rates?"
+   }
+  },
+  "development": {
+   "name": "Development economics",
+   "label": "Development",
+   "jel": "O",
+   "what": "How living conditions change in lower-income places, and which efforts help.",
+   "question": "Do cash transfers help poor families invest in their future?",
+   "spans": {
+    "1": "Why do some farmers not buy crop insurance?",
+    "2": "What keeps small firms small?",
+    "3": "How does weak public capacity affect services?",
+    "4": "What helps a poor country sustain growth?"
+   }
+  },
+  "trade": {
+   "name": "International trade",
+   "label": "Trade",
+   "jel": "F",
+   "what": "Why countries trade, what they trade, and who gains or loses.",
+   "question": "When a country places a tariff on steel, who pays for it?",
+   "spans": {
+    "1": "How does trade change what families can afford?",
+    "2": "What happens to firms facing import competition?",
+    "3": "Why do governments protect some industries?"
+   }
+  },
+  "intlfinance": {
+   "name": "International finance",
+   "label": "Int'l finance",
+   "jel": "F",
+   "what": "Exchange rates, lending across borders and currency crises.",
+   "question": "Why does a currency suddenly lose value?",
+   "spans": {
+    "2": "How do exchange rates affect exporters?",
+    "3": "Should a country fix its exchange rate?",
+    "4": "Can a country borrow abroad for years without trouble?"
+   }
+  }
+ },
+ "methods": [
+  {
+   "id": "history",
+   "name": "Economic history",
+   "jel": "N",
+   "what": "Uses the past as evidence: archives, old records and long comparisons.",
+   "question": "What can old ship, farm or census records tell us about today's cities?"
+  },
+  {
+   "id": "econometrics",
+   "name": "Econometrics",
+   "jel": "C",
+   "what": "Statistical tools for learning from data, including how to separate cause from coincidence.",
+   "question": "Did the policy work, or would things have improved anyway?"
+  },
+  {
+   "id": "theory",
+   "name": "Mathematical & theoretical economics",
+   "jel": "C",
+   "what": "Builds simplified models to check whether an argument holds together and what it predicts.",
+   "question": "If everyone does what is best for them, where does that lead the group?"
+  },
+  {
+   "id": "experiments",
+   "name": "Experimental economics",
+   "jel": "C",
+   "what": "Tests ideas by changing one thing for some people and not others, in a lab or in the field.",
+   "question": "Do people share money with a stranger when nobody is watching?"
+  }
+ ],
+ "types": {
+  "flow": {
+   "name": "Something moves",
+   "what": "People, money, goods or skills pass from one to the other."
+  },
+  "rule": {
+   "name": "Sets terms",
+   "what": "One sets rules, prices or incentives the other works under."
+  },
+  "idea": {
+   "name": "Shared question",
+   "what": "Both study the same puzzle from different sides."
+  }
+ },
+ "links": [
+  {
+   "a": "education",
+   "b": "labor",
+   "type": "flow",
+   "note": "People carry skills from school into jobs. Expected pay also affects how long they stay in school.",
+   "main": true
+  },
+  {
+   "a": "behavioral",
+   "b": "education",
+   "type": "idea",
+   "note": "Both ask how people weigh a cost today against a benefit years away.",
+   "main": true
+  },
+  {
+   "a": "labor",
+   "b": "health",
+   "type": "idea",
+   "note": "Illness can keep people from working, and work can affect health. Studies have to separate the two directions.",
+   "main": false
+  },
+  {
+   "a": "finance",
+   "b": "innovation",
+   "type": "flow",
+   "note": "New firms often need money before they have sales, so funding affects which ideas get tried.",
+   "main": true
+  },
+  {
+   "a": "io",
+   "b": "innovation",
+   "type": "idea",
+   "note": "Does competition push firms to invent, or do profits pay for it? Evidence points both ways.",
+   "main": true
+  },
+  {
+   "a": "urban",
+   "b": "io",
+   "type": "idea",
+   "note": "Where rivals, suppliers and customers locate is part of how a market works.",
+   "main": false
+  },
+  {
+   "a": "politics",
+   "b": "public",
+   "type": "rule",
+   "note": "Votes and institutions influence what gets taxed and funded.",
+   "main": true
+  },
+  {
+   "a": "law",
+   "b": "environment",
+   "type": "rule",
+   "note": "Property and liability rules decide who answers for pollution damage.",
+   "main": true
+  },
+  {
+   "a": "public",
+   "b": "environment",
+   "type": "rule",
+   "note": "Taxes and permits are ways to put a price on pollution.",
+   "main": false
+  },
+  {
+   "a": "money",
+   "b": "macro",
+   "type": "rule",
+   "note": "Central bank rates influence borrowing and spending across the economy.",
+   "main": true
+  },
+  {
+   "a": "growth",
+   "b": "macro",
+   "type": "idea",
+   "note": "One studies the long-run path. The other also studies the swings around it.",
+   "main": true
+  },
+  {
+   "a": "trade",
+   "b": "intlfinance",
+   "type": "flow",
+   "note": "When goods cross borders, payments and lending cross too.",
+   "main": true
+  },
+  {
+   "a": "trade",
+   "b": "development",
+   "type": "flow",
+   "note": "Exports can open larger markets. The gains differ between places and groups.",
+   "main": true
+  },
+  {
+   "a": "education",
+   "b": "growth",
+   "type": "idea",
+   "note": "Do more skills raise output per worker? Likely part of the story. How much is debated.",
+   "main": false
+  },
+  {
+   "a": "labor",
+   "b": "macro",
+   "type": "idea",
+   "note": "Unemployment is one person's job search and also an economy-wide measure.",
+   "main": false
+  },
+  {
+   "a": "trade",
+   "b": "labor",
+   "type": "flow",
+   "note": "Import competition and export demand change which jobs exist, and where.",
+   "main": false
+  },
+  {
+   "a": "labor",
+   "b": "urban",
+   "type": "flow",
+   "note": "Workers move toward places with jobs, when they can afford to live there.",
+   "main": false
+  },
+  {
+   "a": "public",
+   "b": "health",
+   "type": "rule",
+   "note": "Public insurance changes who gets care and who pays for it.",
+   "main": false
+  },
+  {
+   "a": "public",
+   "b": "education",
+   "type": "flow",
+   "note": "Tax money pays for much of schooling.",
+   "main": false
+  },
+  {
+   "a": "behavioral",
+   "b": "public",
+   "type": "idea",
+   "note": "How a benefit is presented can affect who uses it.",
+   "main": false
+  },
+  {
+   "a": "behavioral",
+   "b": "finance",
+   "type": "idea",
+   "note": "Do savers and investors decide the way standard models assume?",
+   "main": false
+  },
+  {
+   "a": "money",
+   "b": "finance",
+   "type": "rule",
+   "note": "Policy rates pass through banks and bond markets to borrowers.",
+   "main": false
+  },
+  {
+   "a": "law",
+   "b": "io",
+   "type": "rule",
+   "note": "Antitrust law limits some mergers and conduct.",
+   "main": false
+  },
+  {
+   "a": "innovation",
+   "b": "growth",
+   "type": "idea",
+   "note": "New ideas are a leading explanation for long-run growth.",
+   "main": false
+  },
+  {
+   "a": "law",
+   "b": "innovation",
+   "type": "rule",
+   "note": "Patent law decides who may use an invention, and for how long.",
+   "main": false
+  },
+  {
+   "a": "environment",
+   "b": "urban",
+   "type": "idea",
+   "note": "How cities are built affects emissions, and clean air affects where people live.",
+   "main": false
+  },
+  {
+   "a": "environment",
+   "b": "development",
+   "type": "idea",
+   "note": "Poorer places often face more climate risk with fewer resources to adapt.",
+   "main": false
+  },
+  {
+   "a": "politics",
+   "b": "development",
+   "type": "idea",
+   "note": "Institutions and income tend to go together. Which comes first is hard to show.",
+   "main": false
+  },
+  {
+   "a": "politics",
+   "b": "trade",
+   "type": "rule",
+   "note": "Governments set tariffs, so organized interests matter.",
+   "main": false
+  },
+  {
+   "a": "intlfinance",
+   "b": "money",
+   "type": "flow",
+   "note": "Money moves across borders when interest rates differ, which can move exchange rates.",
+   "main": false
+  },
+  {
+   "a": "health",
+   "b": "development",
+   "type": "idea",
+   "note": "Low-cost health programs are often tested with randomized trials.",
+   "main": false
+  },
+  {
+   "a": "development",
+   "b": "growth",
+   "type": "idea",
+   "note": "Both ask why incomes differ. One often starts from households, the other from whole economies.",
+   "main": false
+  },
+  {
+   "a": "io",
+   "b": "trade",
+   "type": "flow",
+   "note": "Firms that export tend to be larger and more productive than those that do not.",
+   "main": false
+  }
+ ],
+ "tour": [
+  {
+   "field": "labor",
+   "title": "Why do some workers earn more than others?",
+   "text": "Labor economists compare pay across people. Schooling is one difference among many, along with experience, location, health and discrimination.",
+   "care": "A pay gap between two groups does not say what caused it.",
+   "link": null
+  },
+  {
+   "field": "education",
+   "title": "What does schooling add?",
+   "text": "People with more schooling earn more on average. Part of that may be skills learned. Part may be who goes to college in the first place, or what a degree signals to employers.",
+   "care": "Researchers look for lotteries or rule changes that affect schooling by chance, to tell these apart.",
+   "link": [
+    "education",
+    "labor"
+   ]
+  },
+  {
+   "field": "growth",
+   "title": "Do skills show up in productivity?",
+   "text": "If schooling builds useful skills, workers may produce more per hour. Countries with more skilled workers do tend to have higher output per worker.",
+   "care": "Richer countries can also afford more school, so the link can run both ways. Years in school are not the same as skills learned.",
+   "link": [
+    "education",
+    "growth"
+   ]
+  },
+  {
+   "field": "macro",
+   "title": "What reaches the whole economy?",
+   "text": "Output per worker matters for living standards over decades. Year to year, output and jobs also move with spending, interest rates and shocks that have little to do with schooling.",
+   "care": "The path loops back: in a weak job market, some people stay in school longer.",
+   "link": [
+    "growth",
+    "macro"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+---
+// The World of Economics: a learning module. Content is src/world/world.json, drawing is src/world/figure.js.
+// noindex until the module is approved for launch.
+import Layout from '../../layouts/Layout.astro';
+import page from '../../world/page.html?raw';
+import shell from '../../world/shell.html?raw';
+import data from '../../world/world.json';
+import { readable } from '../../world/figure.js';
+import '../../world/world.css';
+const html = page.replace('{{SHELL}}', () => shell).replace('{{TEXT}}', () => readable(data));
+---
+<Layout title="The World of Economics" description="An interactive map of economics: travel from one person's choices to the global economy, and across the research fields at each scale." noindex>
+  <Fragment set:html={html} />
+</Layout>
+<script>
+  import { mount } from '../../world/app.js';
+  import data from '../../world/world.json';
+  mount(document.getElementById('world'), data);
+</script>
