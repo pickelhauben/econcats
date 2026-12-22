@@ -1,0 +1,25 @@
+{
+  "modules": [
+    {
+      "id": "world-of-economics",
+      "title": "The World of Economics",
+      "status": "Active",
+      "summary": "An interactive map of the discipline. Move up from one person's choices to the global economy, and across 23 research fields.",
+      "lead_role": "VP of Academia & Mentorship",
+      "link": "/learn/world-of-economics"
+    },
+    {
+      "id": "basics",
+      "title": "Economics basics",
+      "status": "Planned",
+      "summary": "Short lessons on the ideas every economics course builds on. Until they are ready, start with these questions on the map.",
+      "lead_role": "VP of Academia & Mentorship",
+      "starts": [
+        { "question": "How do people choose?", "topic": "Microeconomics", "link": "/learn/world-of-economics#micro" },
+        { "question": "How do firms compete?", "topic": "Industrial organization", "link": "/learn/world-of-economics#io" },
+        { "question": "What do governments do?", "topic": "Public economics", "link": "/learn/world-of-economics#public" },
+        { "question": "How does the whole economy move?", "topic": "Macroeconomics", "link": "/learn/world-of-economics#macro" }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/projects/world-of-economics",
+      "destination": "/learn/world-of-economics",
+      "permanent": true
+    },
+    {
       "source": "/work",
       "destination": "/projects",
       "permanent": true

@@ -1,129 +1,101 @@
 ---
-import ProjectCard from '../../components/ProjectCard.astro';
+// Each project once, grouped by what a visitor can do with it. The group comes from the row itself:
+// Planned → Coming next; a link to another site → Explore and use; everything else → Take part.
 import StatusChip from '../../components/StatusChip.astro';
 import Tag from '../../components/Tag.astro';
-import { allProjects, pastEventsOfType } from '../../lib/content';
+import { allProjects, pastEventsOfType, type Project } from '../../lib/content';
 
-const projects = allProjects();
 const techEvents = pastEventsOfType('Innovative Technology');
 const fmtMonth = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-const filters = ['All', 'Connect', 'Grow', 'Access'] as const;
-interface Props { /** Show this part's own heading block (off when it opens the page). */ intro?: boolean }
-const { intro = true } = Astro.props;
+const external = (p: Project) => !!p.link?.startsWith('http');
+const groupOf = (p: Project) => (p.status === 'Planned' ? 'next' : external(p) ? 'use' : 'take-part');
+const groups = [
+  { id: 'use', title: 'Explore and use', line: 'Tools our members built. Open them now.' },
+  { id: 'take-part', title: 'Take part', line: 'Active now.' },
+  { id: 'next', title: 'Coming next', line: 'Planned, not running yet.' },
+].map((g) => ({ ...g, items: allProjects().filter((p) => groupOf(p) === g.id) })).filter((g) => g.items.length);
+const labels: Record<string, string> = { '/events': 'See upcoming events', '/alumni': 'Go to Alumni' };
 ---
-
-  <!-- 1. Intro -->
-  {intro && (
-  <header class="part-intro wrap" id="projects">
-    <p class="eyebrow">Projects</p>
-    <h2 class="part-title">What we're <em>building.</em></h2>
-    <p class="lede">Projects are the long-running work behind ESA: things we build once and keep improving every semester.</p>
-  </header>
-  )}
-
-  <!-- 2–3. Filters + cards -->
-  <section class="wrap overview" aria-labelledby="all-projects">
-    <h2 class="sr-only" id="all-projects">All projects</h2>
-    <div class="filters" role="group" aria-label="Filter projects by pillar">
-      {filters.map((f, i) => (
-        <button type="button" data-filter={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>
-      ))}
-    </div>
-    <p class="sr-only" aria-live="polite" id="filter-status"></p>
-    <ul class="cards">
-      {projects.map((p) => (
-        <li data-pillar={p.pillar}><ProjectCard project={p} href={`#${p.id}`} /></li>
-      ))}
+<div class="projects-body">
+  <nav class="page-jump" aria-label="On this page">
+    <ul class="wrap">
+      {groups.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}
     </ul>
-  </section>
+  </nav>
 
-  <!-- 4. Detail sections -->
-  <div class="details">
-    {projects.map((p) => (
-      <section class="detail" id={p.id} aria-labelledby={`${p.id}-title`}>
-        <div class="wrap detail-grid">
-          <div>
-            <div class="meta"><StatusChip status={p.status} /><Tag pillar={p.pillar} /></div>
-            <h2 id={`${p.id}-title`}>{p.title}</h2>
-            <p class="lead">Led by the {p.lead_role}</p>
-          </div>
-          <div>
+  {groups.map((g) => (
+    <section class="wrap group" id={g.id} aria-labelledby={`${g.id}-title`}>
+      <header>
+        <h2 id={`${g.id}-title`}>{g.title}</h2>
+        <p>{g.line}</p>
+      </header>
+      <ul class="items">
+        {g.items.map((p) => (
+          <li id={p.id}>
+            <div class="meta"><Tag pillar={p.pillar} />{p.status === 'Growing' && <StatusChip status={p.status} />}</div>
+            <h3>{p.title}</h3>
             <p class="summary">{p.summary}</p>
-            {p.link && (p.link.startsWith('http')
-              ? <a class="btn" href={p.link} target="_blank" rel="noopener noreferrer">Visit {p.title} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-              : <a class="btn" href={p.link}>Learn more <span aria-hidden="true">→</span></a>)}
             {p.id === 'phaphor' && techEvents.length > 0 && (
               <div class="been">
-                <h3>Where the team has been</h3>
+                <h4>Where the team has been</h4>
                 <ul>
                   {techEvents.map((e) => <li><strong>{e.title}</strong><span>{fmtMonth(e.date)}{e.location && ` · ${e.location}`}</span></li>)}
                 </ul>
-                <a class="been-link" href="/events#past">See the photos on Events <span aria-hidden="true">→</span></a>
+                <a href="/events#past">See the photos on Events <span aria-hidden="true">→</span></a>
               </div>
             )}
-          </div>
-        </div>
-      </section>
-    ))}
-  </div>
+            <p class="lead">Led by the {p.lead_role}</p>
+            {p.link && (external(p)
+              ? <a class="btn primary" href={p.link} target="_blank" rel="noopener noreferrer">Open {p.title} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+              : <a class="btn" href={p.link}>{labels[p.link] ?? 'Learn more'} <span aria-hidden="true">→</span></a>)}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 
-<script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
-  const cards = document.querySelectorAll<HTMLLIElement>('.cards li');
-  const status = document.getElementById('filter-status');
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const f = btn.dataset.filter;
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      let shown = 0;
-      cards.forEach((c) => {
-        const match = f === 'All' || c.dataset.pillar === f;
-        c.hidden = !match;
-        if (match) shown++;
-      });
-      if (status) status.textContent = `${shown} project${shown === 1 ? '' : 's'} shown`;
-    });
-  });
-</script>
+  <p class="wrap to-learn">Looking for The World of Economics or other learning modules? They are on <a href="/learn">Learn</a>.</p>
+</div>
 
 <style>
-  .been { margin-top: 28px; border-top: 1px solid var(--rule); padding-top: 18px; }
-  .been h3 { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  .been ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
-  .been li { display: grid; gap: 2px; }
-  .been li strong { font-family: var(--serif); font-weight: 400; font-size: 20px; }
-  .been li span { color: var(--muted); font-size: 15px; }
-  .been-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; font-weight: 500; }
-
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .page-intro .lede { margin-top: 24px; }
 
-  /* Filters + cards */
-  .overview { padding-bottom: 64px; }
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-  .filters button {
-    font: inherit; font-size: 14px; cursor: pointer; min-height: 44px;
-    background: none; border: 1px solid var(--rule); color: var(--muted);
-    padding: 8px 18px; border-radius: 999px; transition: background .2s, color .2s, border-color .2s;
+  .page-jump { background: var(--white); border-block: 1px solid var(--rule); }
+  .page-jump ul { list-style: none; display: flex; flex-wrap: wrap; column-gap: 24px; }
+  .page-jump a { display: inline-flex; align-items: center; min-height: 48px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .page-jump a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--esa-green); }
+
+  .group { padding-block: 48px; display: grid; gap: 24px; }
+  .group + .group > header { padding-top: 0; }
+  .group h2 { font-size: clamp(28px, 3.4vw, 38px); }
+  .group header p { margin: 8px 0 0; color: var(--muted); }
+  .items { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .items > li { display: flex; flex-direction: column; align-items: flex-start; padding: 24px; border: 1px solid var(--rule); border-radius: 6px; }
+  .items > li:target { border-color: var(--esa-green); box-shadow: inset 0 0 0 1px var(--esa-green); }
+  .meta { display: flex; align-items: center; gap: 12px; }
+  .items h3 { margin-top: 12px; font-size: 26px; }
+  .summary { margin: 10px 0 0; max-width: 36em; }
+  .lead { margin: auto 0 0; padding-top: 16px; font-size: 14px; color: var(--muted); }
+  .items .btn { margin-top: 16px; }
+  #next .items > li { background: var(--paper); border-color: transparent; }
+
+  .been { width: 100%; margin-top: 20px; border-top: 1px solid var(--rule); padding-top: 16px; }
+  .been h4 { margin: 0; font-family: var(--sans); font-size: 15px; font-weight: 600; }
+  .been ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+  .been li { display: grid; gap: 2px; font-size: 15px; }
+  .been li strong { font-weight: 500; }
+  .been li span { color: var(--muted); }
+  .been a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; }
+
+  .to-learn { padding-block: 0 64px; color: var(--muted); }
+  .to-learn a { display: inline-block; padding-block: 10px; color: var(--esa-green); font-weight: 500; }
+
+  @media (min-width: 768px) {
+    .page-jump { position: sticky; top: var(--header-h); z-index: 5; }
+    .page-jump ul { column-gap: 36px; }
+    .group, .items > li { scroll-margin-top: calc(var(--header-h) + 64px); }
+    .items { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .group { padding-block: 64px; }
+    .group + .group { border-top: 0; padding-top: 0; }
   }
-  .filters button:hover { border-color: var(--ink); color: var(--ink); }
-  .filters button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--white); }
-  .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-  .cards li[hidden] { display: none; }
-  @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1000px) { .cards { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
-  @media (min-width: 768px) { .overview { padding-bottom: 96px; } }
-
-  /* Detail sections */
-  .detail { border-top: 1px solid var(--rule); padding: 56px 0; scroll-margin-top: var(--header-h); }
-  .detail-grid { display: grid; gap: 24px; }
-  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-  .detail h2 { margin-top: 16px; font-size: clamp(30px, 4.4vw, 48px); }
-  .lead { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
-  .summary { margin: 0 0 24px; font-size: clamp(17px, 1.6vw, 20px); max-width: 36em; }
-  @media (min-width: 900px) {
-    .detail { padding: 88px 0; }
-    .detail-grid { grid-template-columns: 1fr 1.3fr; gap: 80px; }
-  }
-
 </style>

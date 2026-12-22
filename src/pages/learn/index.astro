@@ -1,0 +1,84 @@
+---
+// Learn: every learning module. The first entry in src/data/learning.json leads the page; the rest follow in order.
+import Layout from '../../layouts/Layout.astro';
+import StatusChip from '../../components/StatusChip.astro';
+import { learningModules } from '../../lib/content';
+import world from '../../world/world.json';
+import { figure } from '../../world/figure.js';
+import '../../world/world.css';
+
+const [lead, ...more] = learningModules();
+const map = figure(world, undefined, { labels: false }); // the module's own drawing, as a preview
+---
+<Layout title="Learn" description="Learning modules from the Economics Student Association, starting with The World of Economics, an interactive map of the discipline.">
+  <section class="page-intro wrap">
+    <p class="eyebrow">Learn</p>
+    <h1>See how economics <em>fits together.</em></h1>
+    <p class="lede">Learning modules you can open any time, in any order.</p>
+  </section>
+
+  <section class="wrap" id={lead.id} aria-labelledby={`${lead.id}-title`}>
+    <div class="lead-module">
+      <div>
+        <p class="kicker">Start here</p>
+        <h2 id={`${lead.id}-title`}>{lead.title}</h2>
+        <p class="summary">{lead.summary}</p>
+        {lead.link && <a class="btn primary" href={lead.link}>Explore the map <span aria-hidden="true">→</span></a>}
+        <p class="by">Led by the {lead.lead_role}</p>
+      </div>
+      <div class="we preview" aria-hidden="true">
+        <svg class="v-home" viewBox="-345 -90 690 640" focusable="false" set:html={map.svg} />
+      </div>
+    </div>
+  </section>
+
+  {more.map((m) => (
+    <section class="wrap module" id={m.id} aria-labelledby={`${m.id}-title`}>
+      <div>
+        <StatusChip status={m.status} />
+        <h2 id={`${m.id}-title`}>{m.title}</h2>
+        <p class="by">Led by the {m.lead_role}</p>
+      </div>
+      <div>
+        <p class="summary">{m.summary}</p>
+        {m.link && <a class="btn" href={m.link}>Open the module <span aria-hidden="true">→</span></a>}
+        {m.starts && (
+          <ul class="starts">
+            {m.starts.map((s) => <li><a href={s.link}><strong>{s.question}</strong><span>{s.topic}</span></a></li>)}
+          </ul>
+        )}
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap people" aria-labelledby="people-title">
+    <h2 id="people-title">Learn with other students</h2>
+    <p>ESA runs <a href="/projects#exam-reviews">exam reviews</a> now. A <a href="/projects#discussion-series">discussion series</a> and <a href="/projects#mentorship">peer mentorship</a> are planned.</p>
+  </section>
+</Layout>
+
+<style>
+  .lead-module { display: grid; gap: 24px; padding: 32px 24px; background: var(--paper); border-radius: 6px; }
+  .kicker { margin: 0; font-size: 14px; font-weight: 600; color: var(--esa-green); }
+  h2 { margin: 12px 0 0; font-size: clamp(30px, 4.4vw, 48px); }
+  .summary { margin: 16px 0 24px; font-size: clamp(17px, 1.6vw, 20px); max-width: 34em; }
+  .by { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+  .preview { display: block; height: auto; min-width: 0; }
+  .preview svg { display: block; width: 100%; max-height: 460px; }
+  .module { padding-block: 56px; display: grid; gap: 16px; }
+  .module .summary { margin-top: 0; }
+  .starts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .starts li { border-bottom: 1px solid var(--rule); }
+  .starts a { display: grid; gap: 2px; padding: 14px 0; text-decoration: none; }
+  .starts strong { font-family: var(--serif); font-weight: 400; font-size: 21px; }
+  .starts a:hover strong { color: var(--esa-green); text-decoration: underline; text-underline-offset: 4px; }
+  .starts span { font-size: 15px; color: var(--muted); }
+  .people { padding-bottom: 72px; }
+  .people h2 { font-size: 26px; padding-top: 32px; border-top: 1px solid var(--rule); }
+  .people p { margin: 12px 0 0; max-width: 36em; }
+  @media (min-width: 900px) {
+    .lead-module { grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; padding: 48px; }
+    .module { grid-template-columns: 1fr 1.3fr; gap: 80px; padding-block: 88px; }
+    .starts a { grid-template-columns: 1fr auto; align-items: baseline; gap: 24px; }
+  }
+</style>

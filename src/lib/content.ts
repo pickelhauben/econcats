@@ -9,6 +9,7 @@ import { loadCollection } from './sheet';
 
 import eventsJson from '../data/events.json';
 import projectsJson from '../data/projects.json';
+import learningJson from '../data/learning.json';
 import boardJson from '../data/board.json';
 import advisorsJson from '../data/advisors.json';
 import alumniJson from '../data/alumni.json';
@@ -155,6 +156,21 @@ export function pastEventsBySemester(): { semester: string; events: EventItem[] 
     groups.set(s, [...(groups.get(s) ?? []), e]);
   }
   return [...groups].map(([semester, events]) => ({ semester, events }));
+}
+
+export interface LearningModule {
+  id: string;
+  title: string;
+  status: ProjectStatus;
+  summary: string;
+  lead_role: string; // a role, never a person's name
+  link?: string; // empty until the module exists
+  starts?: { question: string; topic: string; link: string }[]; // ways in while a module is planned
+}
+
+/** Learning modules for /learn, lead module first. */
+export function learningModules(): LearningModule[] {
+  return learningJson.modules as LearningModule[];
 }
 
 /** Past events of one type, newest first (e.g. where the Innovative Technology team has been). */
