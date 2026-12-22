@@ -68,6 +68,10 @@ Events dated today or later appear under **Coming up**; older ones move to **Pas
 | `link` | Optional page link, e.g. `/alumni` |
 | `featured` | `TRUE` to show it on the home page (pick three) |
 
+The Projects page groups rows by itself: `Planned` goes under **Coming next**, a row whose `link` starts with `http` goes under **Explore and use**, and the rest go under **Take part**.
+
+Learning modules are not project rows. They live on the Learn page, in `src/data/learning.json`; the first one leads the page.
+
 ODE is not a project row: the Arizona Beta chapter (history, eligibility, applications) is written into its card on the About page, under Our heritage. Don't add an `ode` row here.
 
 ### `board`

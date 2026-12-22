@@ -1,5 +1,5 @@
 ---
-// Projects: the long-running work behind ESA. Replaces /work ("Our work"); research moved to /research.
+// Projects: the long-running work behind ESA. Replaces /work ("Our work"); research moved to /research, learning modules to /learn.
 import Layout from '../layouts/Layout.astro';
 import ProjectsSection from '../components/sections/ProjectsSection.astro';
 ---
@@ -10,24 +10,16 @@ import ProjectsSection from '../components/sections/ProjectsSection.astro';
     <p class="lede">Projects are the long-running work behind ESA: things we build once and keep improving every semester.</p>
   </section>
 
-  <ProjectsSection intro={false} />
-
-  <!-- Learning modules: draft entry point, on the feature branch only until approved -->
-  <section class="section" id="learn" aria-labelledby="learn-title">
-    <div class="wrap">
-      <h2 id="learn-title">Economics <em>learning</em></h2>
-      <p class="lede">The World of Economics is an interactive map of the discipline, from one person's choices to the global economy.</p>
-      <a class="btn primary" href="/projects/world-of-economics">Explore the map <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
+  <ProjectsSection />
 
   <script is:inline>
     // Old /work#… links (now /work redirects here) forward to where that content lives now.
     (function () {
       var moved = ['#research', '#featured', '#models', '#member-research', '#submit'];
       if (moved.indexOf(location.hash) !== -1) location.replace('/research' + (location.hash === '#research' ? '' : location.hash));
-      // The ODE chapter now lives on About.
+      // The ODE chapter now lives on About, learning modules on Learn.
       if (location.hash === '#ode') location.replace('/about#ode');
+      if (location.hash === '#learn') location.replace('/learn');
     })();
   </script>
 </Layout>

@@ -1,6 +1,6 @@
 # The World of Economics: guide
 
-A learning module at `/projects/world-of-economics`. Visitors move up and down between five scales of economic questions, and across the research fields on each one. It is a draft: the page is `noindex` until it is approved.
+A learning module at `/learn/world-of-economics`. Visitors move up and down between five scales of economic questions, and across the research fields on each one. It is a draft: the page is `noindex` until it is approved.
 
 ## Files
 
@@ -11,10 +11,10 @@ A learning module at `/projects/world-of-economics`. Visitors move up and down b
 | `src/world/app.js` | Selection, keyboard, swipe and the side panel. |
 | `src/world/world.css` | Styles. Uses the site's tokens and adds ivory and copper. |
 | `src/world/page.html`, `shell.html` | The page around the figure, shared by the site and the standalone copy. |
-| `src/pages/projects/world-of-economics.astro` | The page on the site. |
+| `src/pages/learn/world-of-economics.astro` | The page on the site. |
 | `scripts/build-world.mjs` | Makes a single-file HTML copy and two editable SVGs: `node scripts/build-world.mjs <out folder> [font folder]`. |
 
-The entry point is a short section at the bottom of `src/pages/projects.astro`. Nothing was added to the menu or the home page. No dependencies were added, nothing is stored, and there is no backend.
+The entry point is the Learn page (`/learn`, modules in `src/data/learning.json`), which is in the menu. The old address under `/projects` redirects. No dependencies were added, nothing is stored, and there is no backend.
 
 ## Changing content
 
