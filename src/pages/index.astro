@@ -2,11 +2,13 @@
 import Layout from '../layouts/Layout.astro';
 import EventCard from '../components/EventCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import GlassScene from '../components/GlassScene.astro';
 import Logo from '../components/Logo.astro';
 import SocialLink from '../components/SocialLink.astro';
 import site from '../data/site.json';
 import { Picture } from 'astro:assets';
 import { findPhoto } from '../lib/photos';
+import { scenery } from '../glass/glass.js';
 import { upcomingEvents, featuredProjects, meetingsLine } from '../lib/content';
 
 const events = upcomingEvents(3);
@@ -51,21 +53,22 @@ const orgs: { short: string; name: string; color: string; logo?: string; body: s
 <Layout description="The Economics Student Association (EconCats) is where economics at Arizona comes together.">
 
   <!-- 1. Hero -->
-  <section class="hero">
+  <section class="hero scene">
+    <div class="scene-back" set:html={scenery()} />
     <figure class="hero-photo">
       {heroImage
         ? <Picture src={heroImage} alt={heroAlt} formats={['avif', 'webp']} widths={[640, 1024, 1600, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
         : <div class="photo-placeholder" aria-hidden="true"></div>}
     </figure>
-    <div class="wrap hero-text">
+    <div class="wrap"><div class="glass" data-bend>
       <p class="eyebrow">University of Arizona · Economics students for decades</p>
       <h1>Home of the <em>EconCats.</em></h1>
       <p class="lede">The Economics Student Association is where economics at Arizona comes together. Three student organizations, one community, and a seat at the table for anyone who cares about economics.</p>
       <div class="actions">
         <a class="btn primary" href="/join">Come to a meeting <span aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="/events">See what we do</a>
+        <a class="btn" href="/events">See what we do</a>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <!-- 2. Proof strip -->
@@ -163,8 +166,8 @@ const orgs: { short: string; name: string; color: string; logo?: string; body: s
   </section>
 
   <!-- 9. Closing call to action -->
-  <section class="closing">
-    <div class="wrap">
+  <GlassScene class="closing" turn={2}>
+    <div class="closing-body">
       <Logo size={52} />
       <h2>See you <em>on Thursday.</em></h2>
       <p class="intro">No application needed. Meetings are {meetingsLine}, usually in McClelland Hall. Room and topic go out in our weekly email.</p>
@@ -173,7 +176,7 @@ const orgs: { short: string; name: string; color: string; logo?: string; body: s
         <SocialLink class="btn" href={site.instagram} label={site.instagramHandle} />
       </div>
     </div>
-  </section>
+  </GlassScene>
 </Layout>
 
 <style>
@@ -191,44 +194,21 @@ const orgs: { short: string; name: string; color: string; logo?: string; body: s
   }
 
   /* ---------- 1. Hero ---------- */
-  /* Phone: the whole group shows at the top and fades into the text block below.
-     Tablet up: text sits on the photo; a dark gradient keeps it readable. */
-  .hero {
-    --focus: var(--mint);
-    position: relative; isolation: isolate; overflow: hidden;
-    background: var(--deep); color: var(--white);
-    display: flex; align-items: flex-end;
-  }
-  .hero-photo { position: absolute; inset: 0 0 auto; height: 320px; margin: 0; z-index: -2; }
+  /* The photo stays clear and the text sits on glass below the faces.
+     Phone: the photo fades into the scene of plates. Tablet up: the photo fills the hero. */
+  .hero { display: flex; align-items: flex-end; padding-block: 252px 32px; overflow: hidden; }
+  .hero > .wrap { width: 100%; }
+  .hero h1 { text-wrap: wrap; }
+  .hero-photo { position: absolute; inset: 0 0 auto; height: 360px; margin: 0; z-index: -1; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
   .hero-photo :global(img), .photo-placeholder { width: 100%; height: 100%; object-fit: cover; display: block; }
   .hero-photo :global(picture) { display: contents; }
-  .hero::before {
-    content: ""; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(to bottom, rgba(28, 52, 48, .1) 0, rgba(28, 52, 48, .15) 120px, rgba(28, 52, 48, .86) 205px, var(--deep) 300px);
-  }
-  .photo-placeholder {
-    background:
-      radial-gradient(circle at 72% 30%, rgba(141, 196, 160, .22) 0 16%, transparent 16.5%),
-      radial-gradient(circle at 85% 55%, rgba(42, 172, 204, .16) 0 22%, transparent 22.5%),
-      var(--deep);
-  }
-  .hero-text { width: 100%; padding-top: 208px; padding-bottom: 48px; }
-  .hero .eyebrow { color: var(--mint); }
-  .hero em { color: var(--mint); }
   @media (max-width: 767px) { .hero .eyebrow::after { display: none; } }
-  .hero h1 { margin: 20px 0 24px; max-width: 12em; text-shadow: 0 1px 24px rgba(0, 0, 0, .25); }
-  .hero .lede { color: rgba(255, 255, 255, .88); }
   @media (min-width: 768px) {
-    .hero { min-height: min(88vh, 760px); }
-    .hero-photo { inset: 0; height: auto; }
-    /* Crop from the top of the frame so faces stay clear of the headline at any width. */
+    .hero { min-height: min(88vh, 760px); padding-block: 300px 40px; }
+    .hero-photo { inset: 0; height: auto; -webkit-mask: none; mask: none; }
+    /* Crop from the top of the frame so faces stay clear of the caption at any width. */
     .hero-photo :global(img) { object-position: 50% max(100%, -16vw); }
-    .hero::before {
-      background:
-        linear-gradient(to top, rgba(16, 32, 29, .94) 0%, rgba(16, 32, 29, .84) 58%, rgba(16, 32, 29, .2) 82%, rgba(16, 32, 29, .1) 100%),
-        linear-gradient(to right, rgba(16, 32, 29, .55), transparent 70%);
-    }
-    .hero-text { padding-top: 160px; padding-bottom: 72px; }
+    .hero h1 { font-size: 64px; }
   }
 
   /* ---------- 2. Proof strip ---------- */
@@ -285,8 +265,6 @@ const orgs: { short: string; name: string; color: string; logo?: string; body: s
   }
 
   .tint { background: var(--paper); }
-  .btn.ghost { border-color: rgba(255, 255, 255, .5); color: var(--white); }
-  .btn.ghost:hover { background: var(--white); color: var(--deep); }
 
   /* ---------- 6. Upcoming ---------- */
   .upcoming { display: grid; gap: 32px; }
@@ -301,10 +279,8 @@ const orgs: { short: string; name: string; color: string; logo?: string; body: s
   @media (min-width: 900px) { .projects { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
 
   /* ---------- 9. Closing ---------- */
-  .closing { padding: 72px 0; text-align: center; }
-  .closing .wrap { display: flex; flex-direction: column; align-items: center; }
-  .closing h2 { margin-top: 20px; text-wrap: balance; }
-  .closing .intro { margin-left: auto; margin-right: auto; }
-  .closing .actions { justify-content: center; }
-  @media (min-width: 768px) { .closing { padding: 128px 0; } }
+  .closing-body { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .closing-body h2 { margin-top: 20px; text-wrap: balance; }
+  .closing-body .intro { margin-inline: auto; color: inherit; }
+  .closing-body .actions { justify-content: center; }
 </style>

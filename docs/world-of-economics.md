@@ -10,6 +10,7 @@ A learning module at `/learn/world-of-economics`. Visitors move up and down betw
 | `src/world/figure.js` | Draws the figure in code. No images. The browser and the build share it. |
 | `src/world/app.js` | Selection, keyboard, swipe and the side panel. |
 | `src/world/world.css` | Styles. Uses the site's tokens and adds ivory and copper. |
+| `src/world/glass.css`, `src/world/glass.js` | The dark scene and the glass caption on the overview, in the site's glass style (`src/glass/glass.js`). |
 | `src/world/page.html`, `shell.html` | The page around the figure, shared by the site and the standalone copy. |
 | `src/pages/learn/world-of-economics.astro` | The page on the site. |
 | `scripts/build-world.mjs` | Makes a single-file HTML copy and two editable SVGs: `node scripts/build-world.mjs <out folder> [font folder]`. |

@@ -7,6 +7,7 @@ import shell from '../../world/shell.html?raw';
 import data from '../../world/world.json';
 import { readable } from '../../world/figure.js';
 import '../../world/world.css';
+import '../../world/glass.css';
 const html = page.replace('{{SHELL}}', () => shell).replace('{{TEXT}}', () => readable(data));
 ---
 <Layout title="The World of Economics" description="An interactive map of economics: travel from one person's choices to the global economy, and across the research fields at each scale." noindex>
@@ -14,6 +15,8 @@ const html = page.replace('{{SHELL}}', () => shell).replace('{{TEXT}}', () => re
 </Layout>
 <script>
   import { mount } from '../../world/app.js';
+  import { glassSkin } from '../../world/glass.js';
   import data from '../../world/world.json';
-  mount(document.getElementById('world'), data);
+  const world = document.getElementById('world');
+  mount(world, data, glassSkin(world));
 </script>

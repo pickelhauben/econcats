@@ -51,6 +51,8 @@ Do not mention EpicHire anywhere on the site.
 | `--navy` | #1A3A6A | Third ring, ODE color (`--ode`) |
 | `--white` | #FFFFFF | Light background |
 
+Glass style (Dec 2026, Lawrence's choice): the menu pages open on a dark scene of large plates with one glass caption (`src/components/GlassScene.astro`, `turn` shifts the colours; styles `.scene`/`.glass` in `global.css`, drawing and lens in `src/glass/glass.js`). Home uses it over the hero photo and for the closing call to action; The World of Economics through `src/world/glass.js` and `glass.css`. Short text only on glass, one caption per scene, never body text. On glass use `--pale` and `--mint-lit`, not `--mint`. Research articles, lessons, heritage, `/links` and `/workplace` stay plain for reading.
+
 Fonts: Fraunces (display serif), Inter (body). Style: clean, editorial, art-portfolio feel with lots of white space.
 Logo: `public/logo.png` (540×540, merged from the Canva PDF), used through `src/components/Logo.astro`.
 Its center is transparent, so it always sits on a white disc. Ask for an SVG export from Canva for sharper large sizes.

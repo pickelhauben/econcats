@@ -1,0 +1,20 @@
+---
+// A dark band of large plates with one glass caption: the opening of a menu page, or a closing call to action.
+// Keep what goes inside short (title, a line or two, buttons). Styles: global.css; drawing and lens: src/glass/glass.js.
+import { scenery } from '../glass/glass.js';
+interface Props {
+  id?: string;
+  class?: string;
+  /** Moves the plate colours along by this many, so pages do not all look the same. */
+  turn?: number;
+}
+const { id, class: className, turn = 0 } = Astro.props;
+---
+<section class:list={['scene', className]} id={id}>
+  <div class="scene-back" set:html={scenery(turn)} />
+  <div class="wrap"><div class="glass" data-bend><slot /></div></div>
+</section>
+<script>
+  import { bend } from '../glass/glass.js';
+  document.querySelectorAll('[data-bend]').forEach(bend);
+</script>

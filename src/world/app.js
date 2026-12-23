@@ -1,7 +1,7 @@
 // The World of Economics: state, buttons, keyboard, swipe and page address. All drawing is in figure.js.
 import { DESKTOP, PHONE, figure, linkMarkup, crop, layerOf, anchor, anchorName, rail, rodLabel, scene } from './figure.js';
 
-export function mount(root, data) {
+export function mount(root, data, { onDraw } = {}) {
   const $ = (s, el = root) => el.querySelector(s), $$ = (s, el = root) => [...el.querySelectorAll(s)];
   const fig = $('.we-fig'), panel = $('.we-panel'), mini = $('.we-mini'), map = $('.we-mini-map'), live = $('#we-live');
   const wide = matchMedia('(min-width: 1120px)');
@@ -203,6 +203,7 @@ export function mount(root, data) {
     }
     panel.innerHTML = `<div class="we-head">${head}</div><div class="we-body"${wide.matches ? ' tabindex="0" role="region" aria-label="Details"' : ''}>${h}</div>`;
     panel.dataset.view = st.view;
+    onDraw?.(panel, st.view); // before focus moves, so a skin may rearrange the panel
   }
 
   /* ---------- moves ---------- */
@@ -226,8 +227,8 @@ export function mount(root, data) {
       const b = $(st.field ? (st.at === home(st.field) ? `.field-hit[data-field=${st.field}]` : `.anchor-hit[data-scale="${st.at}"]`) : st.layer ? `.layer-hit[data-layer="${st.layer}"]` : '.layer-hit');
       (b.hidden ? $('h2', panel) : b).focus({ preventScroll: true });
     } else if (focus) (st.view === 'index' && focus === 'panel' ? $('#we-q') : $(focus === 'panel' ? 'h2' : focus, panel) ?? $('h2', panel)).focus({ preventScroll: true });
-    // The frame fits the window on a desktop, so nothing scrolls. On a phone, come back up only if the figure is out of view.
-    if (!wide.matches && focus) { const y = root.getBoundingClientRect().top - (parseFloat(getComputedStyle(root).scrollMarginTop) || 0); if (y < -4) scrollBy({ top: y, behavior: 'instant' }); }
+    // Come back up to the map only if it is out of view, as after a button below it.
+    if (focus) { const y = root.getBoundingClientRect().top - (parseFloat(getComputedStyle(root).scrollMarginTop) || 0); if (y < -4) scrollBy({ top: y, behavior: 'instant' }); }
   }
   const openLayer = (n, f) => go({ view: 'layer', layer: n }, f), openField = (id, f, at) => go({ view: 'field', field: id, at: at ?? null }, f);
   function sibling(d, f) {

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import GlassScene from '../components/GlassScene.astro';
 import CopyEmail from '../components/CopyEmail.astro';
 import site from '../data/site.json';
 import { Image } from 'astro:assets';
@@ -23,17 +24,15 @@ import FeaturedSection from '../components/sections/FeaturedSection.astro';
 <Layout title="Alumni" description="Alumni of the Eller Economics Society, WEC and ODE: reconnect with the Economics Student Association at the University of Arizona.">
 
   <!-- 1. Hero -->
-  <section class="hero">
-    <div class="wrap">
+  <GlassScene turn={3}>
       <p class="eyebrow">Alumni</p>
       <h1>Once an EconCat, <em>always an EconCat.</em></h1>
       <p class="lede">Our alumni span generations of economics students at Arizona, across the Eller Economics Society, WEC and ODE. Wherever you are now, there's a place for you here.</p>
       <div class="actions">
-        <a class="btn light" href="#reconnect">Reconnect with ESA <span aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="#involved">Ways to get involved</a>
+        <a class="btn primary" href="#reconnect">Reconnect with ESA <span aria-hidden="true">→</span></a>
+        <a class="btn" href="#involved">Ways to get involved</a>
       </div>
-    </div>
-  </section>
+  </GlassScene>
 
   <!-- 2. Ways to get involved -->
   <section class="section" id="involved">
@@ -150,18 +149,9 @@ import FeaturedSection from '../components/sections/FeaturedSection.astro';
   [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
   .empty { margin: 32px 0 0; padding: 24px; border: 1px dashed var(--rule); border-radius: 6px; color: var(--muted); background: var(--white); }
 
-  /* 1. Hero */
-  .hero { --focus: var(--mint); background: var(--deep); color: var(--white); padding: 56px 0 64px; }
-  .hero .eyebrow { color: var(--mint); }
-  .hero em { color: var(--mint); }
-  .hero h1 { margin: 20px 0 24px; max-width: 12em; }
-  .hero .lede { color: rgba(255, 255, 255, .78); }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
   .btn.light { background: var(--mint); border-color: var(--mint); color: var(--deep); }
   .btn.light:hover { background: var(--white); border-color: var(--white); }
-  .btn.ghost { border-color: rgba(255, 255, 255, .5); color: var(--white); }
-  .btn.ghost:hover { background: var(--white); color: var(--deep); }
-  @media (min-width: 768px) { .hero { padding: 112px 0 120px; } }
 
   /* 2. Ways */
   .ways { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 0; }
