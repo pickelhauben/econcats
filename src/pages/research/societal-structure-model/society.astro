@@ -1,5 +1,10 @@
 ---
+import { getImage } from 'astro:assets';
 import ModelShell from '../../../components/model/ModelShell.astro';
+import shapeWide from '../../../assets/research/society-takes-shape.png';
+import shapePhone from '../../../assets/research/society-takes-shape-phone.png';
+const wide = await getImage({ src: shapeWide, format: 'webp', quality: 86, widths: [1200, 1800, 2520] });
+const phone = await getImage({ src: shapePhone, format: 'webp', quality: 86, widths: [780, 1170] });
 ---
 <ModelShell
   title="Society as Settlement: Who Is in the System"
@@ -41,6 +46,22 @@ import ModelShell from '../../../components/model/ModelShell.astro';
     <p><strong>Society</strong>: a stable state of compromise, or settlement, among organizations formed from different orders.</p>
     <p class="ss-chain">instinct <span>&rarr;</span> order <span>&rarr;</span> organization <span>&rarr;</span> settlement <span>&rarr;</span> society <span>&rarr;</span> multi-society entity</p>
   </div>
+  </div>
+  <figure class="ss-shape wrap" id="shape">
+    <h3 class="rd-h3">How a society takes shape</h3>
+    <p>Each order builds its own system. The systems run through the layers, meet, and settle.</p>
+    <picture>
+      <source media="(min-width: 1100px)" srcset={wide.srcSet.attribute} sizes="(min-width: 1200px) 1104px, 92vw" width={shapeWide.width} height={shapeWide.height} />
+      <img src={phone.src} srcset={phone.srcSet.attribute} sizes="(min-width: 600px) 560px, 100vw" width={shapePhone.width} height={shapePhone.height} loading="lazy" decoding="async"
+        alt="Six layers of equal size: instinct, order, organization, settlement, society and multi-society. Three order systems run through them: family, market and narrative. A family bakery runs on both family and market. At the settlement layer, market is kept apart from family and from narrative, while family and narrative bargain. The family system stops at society; market and narrative reach other societies. Zigzag lines mark friction between orders and between organizations." />
+    </picture>
+    <figcaption>
+      <p><strong>How to read it.</strong> The drawing follows the chain above, from instinct up to multi-society. All layers are the same size: height is not rank. Orders are not layers. Several orders work inside each layer, and one order can run through many.</p>
+      <p><strong>Feedback.</strong> What societies produce goes back and changes the settlement, the organizations and the orders.</p>
+      <p class="small">Theory, not evidence: nothing here is measured or to scale. The bakery is an invented example, and only three of the eight orders are traced. How the systems combine into layers is still being worked out.</p>
+    </figcaption>
+  </figure>
+  <div class="wrap sf-w1000">
   <p>You never see an order directly; you see organizations. A hospital, a parish or a firm has a building, a budget and members, and the order is the logic it runs on. Tell which order an organization belongs to by asking what it rewards, how it decides, and how it justifies itself. Most answer with more than one: a hospital runs on guild (doctors license doctors), the market (billing) and command (public rules).</p>
   <p>As a working check, an order passes five tests: its own center, its own decision rule, its own currency of reward, its own claim to legitimacy, and a way to reproduce itself. Anything that fails is an institution, a mechanism, an organization or a mix.</p>
 
@@ -241,6 +262,13 @@ import ModelShell from '../../../components/model/ModelShell.astro';
 </ModelShell>
 
 <style is:global>
+  /* Six-layer figure: the phone drawing runs edge to edge so its labels stay readable; the wide one takes over at 1100px. */
+  .ss .ss-shape { margin-block: 40px; }
+  .ss .ss-shape > p, .ss .ss-shape figcaption { max-width: 44em; }
+  .ss .ss-shape img { display: block; width: 100vw; max-width: none; height: auto; margin: 24px calc(-1 * var(--gutter)); }
+  @media (min-width: 600px) { .ss .ss-shape img { width: 560px; margin: 24px auto; } }
+  @media (min-width: 1100px) { .ss .ss-shape img { width: 100%; } }
+
   .ss { --terra: #B5482A; --brown: #6B4A2F; --ochre: #8A6110; }
   .ss .ss-flag { display: inline-block; font-size: 12px; font-weight: 600; color: #8A4B00; border: 1px solid currentColor; border-radius: 999px; padding: 0 7px; white-space: nowrap; }
   .ss .sf-scroll { overflow-x: auto; }
