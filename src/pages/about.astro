@@ -1,12 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import GlassScene from '../components/GlassScene.astro';
 import LeadershipSection from '../components/sections/LeadershipSection.astro';
 import { pillars } from '../lib/content';
 ---
 <Layout title="About" description="How three student organizations came together as the Economics Student Association at the University of Arizona, and the board and advisors who run it.">
 
   <!-- 1. Intro -->
-  <section class="page-intro wrap intro">
+  <GlassScene turn={0}>
     <p class="eyebrow">About</p>
     <h1>About the <em>EconCats.</em></h1>
     <p class="lede">The Economics Student Association brings together three student organizations that each served economics students at Arizona in their own way. In 2026 they came together as one association, built on three pillars: Connect, Grow and Access.</p>
@@ -17,7 +18,7 @@ import { pillars } from '../lib/content';
       <a href="#mission">Mission</a>
       <a href="/about/heritage">Heritage →</a>
     </nav>
-  </section>
+  </GlassScene>
 
   <!-- 2. Mission -->
   <section class="section" id="mission">
@@ -58,9 +59,6 @@ import { pillars } from '../lib/content';
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   h2 { margin-top: 16px; }
   [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
-
-  /* 1. Intro */
-  .intro .lede { margin-top: 24px; }
 
   /* 2. Mission */
   .mission {

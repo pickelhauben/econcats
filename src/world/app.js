@@ -227,8 +227,8 @@ export function mount(root, data, { onDraw } = {}) {
       const b = $(st.field ? (st.at === home(st.field) ? `.field-hit[data-field=${st.field}]` : `.anchor-hit[data-scale="${st.at}"]`) : st.layer ? `.layer-hit[data-layer="${st.layer}"]` : '.layer-hit');
       (b.hidden ? $('h2', panel) : b).focus({ preventScroll: true });
     } else if (focus) (st.view === 'index' && focus === 'panel' ? $('#we-q') : $(focus === 'panel' ? 'h2' : focus, panel) ?? $('h2', panel)).focus({ preventScroll: true });
-    // The frame fits the window on a desktop, so nothing scrolls. On a phone, come back up only if the figure is out of view.
-    if (!wide.matches && focus) { const y = root.getBoundingClientRect().top - (parseFloat(getComputedStyle(root).scrollMarginTop) || 0); if (y < -4) scrollBy({ top: y, behavior: 'instant' }); }
+    // Come back up to the map only if it is out of view, as after a button below it.
+    if (focus) { const y = root.getBoundingClientRect().top - (parseFloat(getComputedStyle(root).scrollMarginTop) || 0); if (y < -4) scrollBy({ top: y, behavior: 'instant' }); }
   }
   const openLayer = (n, f) => go({ view: 'layer', layer: n }, f), openField = (id, f, at) => go({ view: 'field', field: id, at: at ?? null }, f);
   function sibling(d, f) {

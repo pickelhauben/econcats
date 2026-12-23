@@ -25,6 +25,9 @@
   --paper: #F5F7F4;
   --ink: var(--deep);
   --muted: #5B6E68;
+  --night: #12241F;      /* glass scenes */
+  --pale: #F5F7F4;
+  --mint-lit: #BFE0CB;   /* mint text on glass; plain --mint is too dark there */
   --rule: rgba(28, 52, 48, 0.14);
 
   /* Keyboard focus ring. Dark sections switch it to mint (white on ESA green). */
@@ -47,7 +50,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-bottom: 24px; -webkit-text-size-adjust: 100%; }
 
 /* Respect "reduce motion": no smooth scrolling, transitions or animations anywhere. */
 @media (prefers-reduced-motion: reduce) {
@@ -164,3 +167,39 @@ em { font-style: italic; color: var(--esa-green); }
 .sf-band > .wrap { margin-left: max(0px, calc((100% - var(--wrap)) / 2)); }
 .sf-band > .wrap > :is(p:not(.small), ul:not([class]), ol:not([class])) { max-width: 36em; }
 .sf-band > .wrap > p.small { max-width: 44em; }
+
+/* Glass: a dark scene (or a photo) with one glass caption over it. Use components/GlassScene.astro.
+   Short text only: a title, a line or two and buttons. Text sits above the glass and is never filtered. */
+.scene { --focus: var(--mint-lit); position: relative; isolation: isolate; padding-block: 48px; background: var(--night); }
+.scene-back { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--night); }
+.scene-back svg { position: absolute; top: 0; right: -30%; width: 160%; height: 100%; }
+.glass {
+  position: relative; padding: 32px 24px; border-radius: 20px; color: var(--pale);
+  background: rgb(18 36 31 / .76); border: 1px solid rgb(255 255 255 / .26);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { -webkit-backdrop-filter: blur(10px) saturate(150%); backdrop-filter: blur(10px) saturate(150%); }
+}
+.glass.bend { -webkit-backdrop-filter: var(--lens) saturate(150%); backdrop-filter: var(--lens) saturate(150%); }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .glass, .glass.bend { background: var(--night); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.glass h1 { font-size: clamp(38px, 6vw, 72px); line-height: 1.02; text-wrap: balance; }
+.glass :is(.eyebrow, em) { color: var(--mint-lit); }
+.glass .eyebrow + h1 { margin: 16px 0 0; }
+.glass .lede { margin: 20px 0 0; color: var(--pale); }
+.glass .btn { border-color: rgb(255 255 255 / .55); color: var(--pale); }
+.glass .btn:hover { background: var(--pale); border-color: var(--pale); color: var(--deep); }
+.glass .btn.primary { background: var(--pale); border-color: var(--pale); color: var(--deep); }
+.glass .btn.primary:hover { background: var(--white); border-color: var(--white); }
+.glass .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.glass .jump { margin-top: 28px; }
+.glass .jump a { border-color: rgb(255 255 255 / .45); color: var(--pale); }
+.glass .jump a:hover { border-color: var(--pale); background: var(--pale); color: var(--deep); }
+@media (min-width: 768px) {
+  .scene { padding-block: 72px; }
+  .scene > .scene-back svg { right: -120px; width: 1100px; overflow: visible; }
+  .scene.closing > .scene-back svg { right: calc(50% - 550px); }
+  .glass { max-width: 760px; padding: 40px; }
+}
+.scene.closing .glass { margin-inline: auto; }

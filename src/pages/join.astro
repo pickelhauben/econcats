@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import GlassScene from '../components/GlassScene.astro';
 import SocialLink from '../components/SocialLink.astro';
 import CopyEmail from '../components/CopyEmail.astro';
 import Logo from '../components/Logo.astro';
@@ -28,12 +29,12 @@ const steps = [
 <Layout title="Join" description={`Join the Economics Student Association: ${site.meetingDay} at ${site.meetingTime}, ${site.meetingPlace}. No application needed.`}>
 
   <!-- 1. Intro -->
-  <section class="page-intro wrap intro">
+  <GlassScene turn={1}>
     <Logo size={48} />
     <p class="eyebrow">Join / Contact</p>
     <h1>Come once.<br /><em>You'll know if it's for you.</em></h1>
     <p class="lede">No application needed. Pull up a chair at any Thursday meeting.</p>
-  </section>
+  </GlassScene>
 
   <!-- 2. Steps -->
   <section class="section tint" id="steps">
@@ -138,9 +139,7 @@ const steps = [
   [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 
   /* 1. Intro */
-  .intro .eyebrow { margin-top: 24px; }
-  .intro h1 { text-wrap: balance; }
-  .intro .lede { margin-top: 24px; }
+  :global(.glass) .eyebrow { margin-top: 24px; }
 
   /* 4. Department card */
   .dept p { margin: 8px 0 0; color: var(--muted); max-width: 40em; }
