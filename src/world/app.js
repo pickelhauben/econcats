@@ -1,7 +1,7 @@
 // The World of Economics: state, buttons, keyboard, swipe and page address. All drawing is in figure.js.
 import { DESKTOP, PHONE, figure, linkMarkup, crop, layerOf, anchor, anchorName, rail, rodLabel, scene } from './figure.js';
 
-export function mount(root, data) {
+export function mount(root, data, { onDraw } = {}) {
   const $ = (s, el = root) => el.querySelector(s), $$ = (s, el = root) => [...el.querySelectorAll(s)];
   const fig = $('.we-fig'), panel = $('.we-panel'), mini = $('.we-mini'), map = $('.we-mini-map'), live = $('#we-live');
   const wide = matchMedia('(min-width: 1120px)');
@@ -203,6 +203,7 @@ export function mount(root, data) {
     }
     panel.innerHTML = `<div class="we-head">${head}</div><div class="we-body"${wide.matches ? ' tabindex="0" role="region" aria-label="Details"' : ''}>${h}</div>`;
     panel.dataset.view = st.view;
+    onDraw?.(panel, st.view); // before focus moves, so a skin may rearrange the panel
   }
 
   /* ---------- moves ---------- */
