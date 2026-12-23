@@ -203,3 +203,13 @@ em { font-style: italic; color: var(--esa-green); }
   .glass { max-width: 760px; padding: 40px; }
 }
 .scene.closing .glass { margin-inline: auto; }
+/* The blurred pin photo. Phone and tablet: it shows above the caption and fades out. Desktop: it sits beside
+   the caption, partly under the glass. Closing: the full width. */
+.scene.pins { padding-top: 212px; }
+.pins .scene-back img { position: absolute; inset: 0 0 auto; width: 100%; height: 300px; object-fit: cover; object-position: 48% 42%; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
+@media (min-width: 768px) { .scene.pins { padding-top: 340px; } .pins .scene-back img { height: 440px; } }
+@media (min-width: 1200px) {
+  .scene.pins { padding-top: 72px; }
+  .pins .scene-back img { inset: 0 0 0 auto; width: 52%; height: 100%; -webkit-mask: linear-gradient(90deg, transparent, #000 35%); mask: linear-gradient(90deg, transparent, #000 35%); }
+  .pins.closing .scene-back img { width: 100%; -webkit-mask: none; mask: none; }
+}
