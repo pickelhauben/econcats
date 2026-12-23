@@ -1,0 +1,271 @@
+---
+// Every Economics basics lesson. Words: src/lessons/lessons.json. Numbers and pictures: one file per lesson in
+// src/lessons. Order and the Learn page list: src/data/learning.json. noindex until an economist has checked them.
+import Layout from '../../../layouts/Layout.astro';
+import lessons from '../../../lessons/lessons.json';
+import { models } from '../../../lessons/index.js';
+import { learningModules } from '../../../lib/content';
+
+export function getStaticPaths() {
+  const order = learningModules().find((m) => m.id === 'basics')!.lessons!;
+  return order.map((l, i) => ({ params: { lesson: l.link.split('/').pop()! }, props: { n: i + 1, after: order[i + 1] } }));
+}
+const { lesson } = Astro.params as { lesson: keyof typeof lessons };
+const { n, after } = Astro.props;
+const t = lessons[lesson];
+const m = models[lesson] as any;
+const first = m.describe(m.start);
+const next = [...(after ? [{ label: after.question, note: `Next lesson: ${after.title}`, link: after.link }] : []), ...t.next];
+---
+<Layout title={`${t.title}: ${t.question}`} description={`A short interactive economics lesson. ${t.question}`} noindex>
+  <article class="lesson" data-lesson={lesson}>
+    <header class="wrap top">
+      <p class="crumb"><a href="/learn#basics">← Economics basics</a></p>
+      <h1>{t.question}</h1>
+      <p class="intro">{t.intro}</p>
+    </header>
+
+    <section class="wrap" aria-labelledby="try-title">
+      <h2 class="sr-only" id="try-title">Try it</h2>
+      <div class="lab" id="lab">
+        <div class="pictures">
+          <div class="chart" set:html={m.chart(m.start, 640)} />
+          <p class="strip-key"><span>{m.stripKey[0]}</span> <span class:list={['left-key', { 'copper-key': m.stripKey[1].startsWith('Copper') }]}>{m.stripKey[1]}</span></p>
+          <div class="strip" set:html={m.strip(m.start, 640)} />
+        </div>
+        <div class="panel">
+          <div class="controls">
+            <div class="price-row">
+              <label for="amount">1. {m.slider.label}</label>
+              <output for="amount" id="amount-out">{m.slider.format(m.start.v)}</output>
+              <input type="range" id="amount" min={m.slider.min} max={m.slider.max} step={m.slider.step} value={m.start.v} />
+            </div>
+            {m.settle && <button type="button" class="btn primary" id="settle">{m.settle.label}</button>}
+          </div>
+          <div class="readout" data-kind={first.kind} aria-live="polite">
+            <h3>{first.title}</h3>
+            <p>{first.text}</p>
+            <p class="compare" hidden></p>
+          </div>
+          <fieldset class="events">
+            <legend>2. {t.change}</legend>
+            {t.events.map((e) => (
+              <button type="button" aria-pressed="false" data-side={e.side} data-value={e.value}><strong>{e.name}</strong><span>{e.effect}</span></button>
+            ))}
+          </fieldset>
+          <button type="button" class="reset" id="reset">Start over</button>
+        </div>
+      </div>
+      <p class="fine">{t.made}</p>
+      <noscript><p class="off">The controls need JavaScript. The table below shows the same example.</p></noscript>
+      <details class="table">
+        <summary>See the starting numbers as a table</summary>
+        <table>
+          <thead><tr>{m.table.head.map((h: string) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>{m.table.rows.map((r: any[]) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((c) => <td>{c}</td>)}</tr>)}</tbody>
+        </table>
+        <p>{m.table.note}</p>
+      </details>
+    </section>
+    <section class="wrap cols" aria-labelledby="idea-title">
+      <div>
+        <h2 id="idea-title">The idea</h2>
+        {t.idea.map((x) => <p>{x}</p>)}
+      </div>
+      <div class="side">
+        <h3>Words to know</h3>
+        <dl>{t.terms.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="mistake-title">
+      <h2 id="mistake-title">Common mistake: {t.mistake.title[0].toLowerCase() + t.mistake.title.slice(1)}</h2>
+      <div class="pair">
+        {t.mistake.cards.map(([head, body], i) => (
+          <figure>{m.pictures && <div set:html={m.pictures[i]} />}<figcaption><h3>{head}</h3><p>{body}</p></figcaption></figure>
+        ))}
+      </div>
+      <p>{t.mistake.tip}</p>
+    </section>
+
+    <section class="wrap" aria-labelledby="care-title">
+      <div class="care"><h2 id="care-title">Be careful</h2><p>{t.care}</p></div>
+    </section>
+
+    <section class="wrap quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Check yourself</h2>
+      <p class="fine">Nothing is scored or saved.</p>
+      <ol>
+        {t.quiz.map((q, i) => (
+          <li>
+            <fieldset data-answer={q.answer}>
+              <legend>{q.q}</legend>
+              {q.options.map((o, j) => <label><input type="radio" name={`q${i}`} value={j} /><span>{o}</span></label>)}
+              <p class="why" aria-live="polite" data-why={q.why} />
+              <noscript><details><summary>Show the answer</summary><p>{q.options[q.answer]}. {q.why}</p></details></noscript>
+            </fieldset>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="wrap next" aria-labelledby="next-title">
+      <h2 id="next-title">Keep going</h2>
+      <ul>
+        {next.map((l) => {
+          const out = l.link.startsWith('http');
+          return <li><a href={l.link} target={out ? '_blank' : undefined} rel={out ? 'noopener noreferrer' : undefined}><strong>{l.label}{out && ' ↗'}</strong><span>{l.note}{out && <span class="sr-only"> (opens in a new tab)</span>}</span></a></li>;
+        })}
+      </ul>
+    </section>
+  </article>
+</Layout>
+
+<script>
+  import { models } from '../../../lessons/index.js';
+  const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const m = models[$('.lesson').dataset.lesson as keyof typeof models] as any;
+  let st = { ...m.start }, raf = 0;
+  const slider = $<HTMLInputElement>('#amount'), chartBox = $('.chart'), strip = $('.strip'), settle = document.querySelector('#settle'), out = $('.readout'), cmp = $('.compare');
+  const goal = () => m.settle.goal(st);
+
+  function pictures() {
+    const w = chartBox.clientWidth;
+    if (!w) return;
+    chartBox.innerHTML = m.chart(st, w);
+    strip.innerHTML = m.strip(st, w);
+  }
+  function draw(words = true) {
+    pictures();
+    const r = m.describe(st), v = m.slider.format(st.v);
+    slider.value = String(st.v);
+    slider.setAttribute('aria-valuetext', `${v}. ${r.title}`);
+    $('#amount-out').textContent = v;
+    settle?.setAttribute('aria-disabled', String(st.v === goal()));
+    document.querySelectorAll<HTMLElement>('.events button').forEach((b) => b.setAttribute('aria-pressed', String(st[b.dataset.side!] === Number(b.dataset.value))));
+    if (!words) return; // while the slider glides, the text waits for the end
+    out.dataset.kind = r.kind;
+    $('.readout h3').textContent = r.title;
+    $('.readout p').textContent = r.text;
+    cmp.textContent = m.compare(st);
+    cmp.hidden = !cmp.textContent;
+  }
+  const snap = (v: number) => (m.slider.step < 1 ? Math.round(v * 10) / 10 : Math.round(v / m.slider.step) * m.slider.step);
+  const stop = () => { cancelAnimationFrame(raf); st.v = snap(st.v); };
+
+  slider.addEventListener('input', () => { stop(); st.v = Number(slider.value); draw(); });
+  settle?.addEventListener('click', () => {
+    stop();
+    const from = st.v, to = goal();
+    if (from === to) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { st.v = to; draw(); return; }
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const k = Math.min(1, Math.max(0, (now - t0) / 700)), v = from + (to - from) * (1 - (1 - k) ** 3);
+      st.v = k === 1 ? to : m.slider.step < 1 ? v : snap(v); // whole things, such as workers, move one at a time
+      draw(k === 1);
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  });
+  $('.events').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+    if (!b) return;
+    stop();
+    const side = b.dataset.side!, v = Number(b.dataset.value);
+    st[side] = st[side] === v ? 0 : v; // the slider stays put, so the effect of the change shows first
+    draw();
+  });
+  $('#reset').addEventListener('click', () => { stop(); st = { ...m.start }; draw(); });
+  document.querySelectorAll<HTMLFieldSetElement>('.quiz fieldset').forEach((f) => f.addEventListener('change', (e) => {
+    const pick = e.target as HTMLInputElement, right = pick.value === f.dataset.answer, why = f.querySelector<HTMLElement>('.why')!;
+    f.querySelectorAll('label').forEach((l) => l.classList.remove('right', 'wrong'));
+    pick.closest('label')!.classList.add(right ? 'right' : 'wrong');
+    why.textContent = right ? `Yes. ${why.dataset.why}` : 'Not quite. Try another answer.';
+  }));
+  new ResizeObserver(pictures).observe(chartBox);
+  document.getElementById('lab')!.classList.add('ready');
+  draw();
+</script>
+
+<style>
+  .lesson { --ivory: #FAF6EC; --ivory-2: #EFE8D6; --copper: #9E5424; --copper-soft: #E9C9AE; padding-bottom: 72px; }
+  .lesson section { margin-top: 56px; }
+  .lesson header + section { margin-top: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .top { padding-block: 20px 28px; }
+  .crumb { margin: 0; font-size: 15px; } .crumb a { display: inline-flex; align-items: center; min-height: 44px; }
+  h1 { margin-top: 8px; text-wrap: balance; font-size: clamp(38px, 5.4vw, 64px); }
+  .intro { margin: 16px 0 0; max-width: 40em; font-size: 18px; }
+  h2 { font-size: clamp(27px, 3vw, 36px); } h3 { font-size: 21px; }
+  .fine { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+
+  /* The market */
+  .lab { display: grid; gap: 24px; }
+  .pictures { min-width: 0; } .chart, .strip { overflow: hidden; }
+  .lab:not(.ready) .panel :is(.controls, .events, .reset) { visibility: hidden; }
+  .lab :global(svg) { display: block; max-width: 100%; height: auto; }
+  .strip-key { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin: 12px 0 4px; font-size: 14px; color: var(--muted); }
+  .left-key.copper-key { color: var(--copper); }
+  .price-row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+  .price-row label, .events legend { font-weight: 600; } .price-row output { font-family: var(--serif); font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
+  #amount { grid-column: 1 / -1; width: 100%; height: 44px; margin: 0; accent-color: var(--esa-green); cursor: pointer; }
+  #settle { margin-top: 4px; min-height: 48px; cursor: pointer; font-family: inherit; }
+  #settle[aria-disabled=true] { background: var(--white); border-color: var(--rule); color: var(--muted); cursor: default; }
+  .readout { margin-top: 16px; padding: 16px 18px; background: var(--ivory); border-radius: 6px; min-height: 168px; }
+  .readout p { margin: 6px 0 0; font-size: 16px; } .readout .compare { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); }
+  .readout[data-kind=off] h3 { color: var(--copper); }
+  .events { border: 0; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; min-width: 0; }
+  .events legend { padding: 0; margin-bottom: 8px; }
+  .events button { display: grid; gap: 2px; align-content: start; text-align: left; font: inherit; font-size: 15px; line-height: 1.3; padding: 10px 12px; min-height: 64px; border: 1px solid rgba(28, 52, 48, .3); border-radius: 8px; background: var(--white); color: var(--ink); cursor: pointer; }
+  .events button span { font-size: 14px; color: var(--muted); } .events strong { font-weight: 600; }
+  .events button:hover { border-color: var(--ink); }
+  .events button[aria-pressed=true] { background: var(--deep); border-color: var(--deep); color: var(--white); } .events button[aria-pressed=true] span { color: var(--white); }
+  .reset { margin-top: 8px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 15px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+  .lesson :global(svg text) { font-family: var(--sans); font-size: 14px; fill: var(--ink); }
+  .lesson :global(.tick) { fill: var(--muted); font-size: 13px; } .lesson :global(.axis-name) { font-weight: 500; }
+  .lesson :global(.grid) { stroke: var(--rule); } .lesson :global(.axis) { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+  .lesson :global(.green), .lesson :global(.copper), .lesson :global(.ink) { fill: none; stroke-width: 3; stroke-linecap: round; }
+  .lesson :global(.copper) { stroke: var(--copper); } .lesson :global(.green) { stroke: var(--esa-green); } .lesson :global(.ink) { stroke: var(--ink); stroke-width: 2; }
+  .lesson :global(.old) { stroke-dasharray: 3 7; stroke-width: 2; opacity: .75; } .lesson :global(circle.old) { fill: var(--white); stroke: var(--ink); stroke-dasharray: none; opacity: 1; }
+  .lesson :global(.name) { font-weight: 600; paint-order: stroke; stroke: var(--white); stroke-width: 5px; stroke-linejoin: round; } .lesson :global(.copper-name) { fill: var(--copper); } .lesson :global(.green-name) { fill: var(--esa-green); }
+  .lesson :global(.level) { stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 5 4; } .lesson :global(.gap) { stroke: var(--copper-soft); stroke-width: 10; opacity: .9; }
+  .lesson :global(.dot:not(.old)) { fill: var(--deep); stroke: var(--white); stroke-width: 2; } .lesson :global(.copper-dot:not(.old)) { fill: var(--copper); } .lesson :global(.green-dot:not(.old)) { fill: var(--esa-green); }
+  .lesson :global(.step) { fill: none; stroke: var(--copper); stroke-width: 2.5; } .lesson :global(.waste) { fill: var(--copper-soft); }
+  .lesson :global(.bar) { fill: #8FB3A3; stroke: var(--esa-green); } .lesson :global(.bar.bad) { fill: #C9824F; stroke: var(--copper); } .lesson :global(.bar.two) { fill: var(--copper-soft); stroke: var(--copper); } .lesson :global(.bar.past) { fill: var(--ivory-2); stroke: var(--muted); } .lesson :global(.faint) { opacity: .4; } .lesson :global(.bar.out) { fill: var(--white); stroke: var(--muted); stroke-dasharray: 3 3; }
+  .lesson :global(.gone .solid) { fill: none; stroke: var(--muted); stroke-dasharray: 2 2; }
+  .lesson :global(.move) { stroke: var(--ink); stroke-width: 1.8; } .lesson :global(.move-h) { fill: var(--ink); }
+  .lesson :global(.plate) { fill: var(--ivory); stroke: var(--esa-green); stroke-width: 1.2; } .lesson :global(.plate-side) { fill: var(--ivory-2); stroke: var(--esa-green); }
+  .lesson :global(.solid) { fill: var(--white); stroke: var(--deep); stroke-width: 1.2; } .lesson :global(.lid) { fill: #B9CEC3; } .lesson :global(.left .solid) { fill: #C9824F; }
+
+  .table { margin-top: 12px; } .table summary { min-height: 44px; display: list-item; padding-block: 10px; cursor: pointer; font-size: 16px; }
+  table { border-collapse: collapse; font-size: 16px; } th, td { padding: 8px 18px 8px 0; text-align: left; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; } thead th { font-weight: 600; font-size: 15px; vertical-align: bottom; } tbody th { font-weight: 500; }
+
+  .cols { display: grid; gap: 32px; } .cols p, .pair + p, .care p { max-width: 38em; } .cols > div > p { margin: 16px 0 0; }
+  .side h3 { font-family: var(--sans); font-size: 16px; font-weight: 600; } dl { margin: 12px 0 0; } dl div { padding: 10px 0; border-top: 1px solid var(--rule); } dt { font-weight: 600; } dd { margin: 2px 0 0; }
+  .pair { display: grid; gap: 24px; margin: 24px 0; } figure { margin: 0; padding: 20px; border: 1px solid var(--rule); border-radius: 6px; } figure :global(svg) { max-width: 100%; height: auto; } figcaption p { margin: 6px 0 0; }
+  .care { padding: 24px; background: var(--ivory); border-radius: 6px; } .care h2 { font-size: 24px; } .care p { margin: 10px 0 0; }
+
+  .quiz ol { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 32px; } .quiz fieldset { border: 0; margin: 0; padding: 0; min-width: 0; max-width: 44em; }
+  .quiz legend { padding: 0; margin-bottom: 12px; font-family: var(--serif); font-size: 22px; line-height: 1.3; }
+  .quiz label { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px; border: 1px solid var(--rule); border-radius: 8px; cursor: pointer; } .quiz label + label { margin-top: 8px; }
+  .quiz label:hover { border-color: var(--ink); } .quiz input { width: 18px; height: 18px; flex: none; margin: 0; accent-color: var(--esa-green); }
+  .quiz label:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .quiz label:global(.right) { border-color: var(--esa-green); box-shadow: inset 0 0 0 1px var(--esa-green); } .quiz label:global(.wrong) { border-color: var(--copper); box-shadow: inset 0 0 0 1px var(--copper); }
+  .why { margin: 12px 0 0; } .why:empty { display: none; }
+  .next ul { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--rule); max-width: 44em; } .next li { border-bottom: 1px solid var(--rule); } .next a { display: grid; gap: 2px; padding: 14px 0; text-decoration: none; } .next strong { font-family: var(--serif); font-weight: 400; font-size: 21px; } .next a:hover strong { text-decoration: underline; text-underline-offset: 4px; } .next span { font-size: 15px; color: var(--muted); }
+
+  /* Below the two-column width, the graph stays in view above the controls when the screen is tall enough. */
+  @media (max-width: 959px) {
+    .lab { gap: 8px; } .pictures { display: contents; } .chart { background: var(--white); } .panel { margin-top: 12px; }
+    .lab.ready button, #amount { scroll-margin-top: 400px; }
+  }
+  @media (max-width: 959px) and (min-height: 700px) { .lab.ready .chart { position: sticky; top: var(--header-h); z-index: 2; border-bottom: 1px solid var(--rule); } }
+  @media (min-width: 700px) { .pair { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 960px) {
+    .lab { grid-template-columns: minmax(0, 1fr) 392px; gap: 40px; align-items: start; }
+    .cols { grid-template-columns: minmax(0, 1fr) 320px; gap: 80px; }
+    .lesson section { margin-top: 80px; }
+  }
+</style>

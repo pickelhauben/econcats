@@ -42,6 +42,12 @@ const map = figure(world, undefined, { labels: false }); // the module's own dra
       <div>
         <p class="summary">{m.summary}</p>
         {m.link && <a class="btn" href={m.link}>Open the module <span aria-hidden="true">→</span></a>}
+        {m.lessons && (
+          <ol class="starts lessons">
+            {m.lessons.map((l) => <li><a href={l.link}><strong>{l.question}</strong><span>{l.title}</span></a></li>)}
+          </ol>
+        )}
+        {m.starts && <p class="more-map">More questions to explore on the map:</p>}
         {m.starts && (
           <ul class="starts">
             {m.starts.map((s) => <li><a href={s.link}><strong>{s.question}</strong><span>{s.topic}</span></a></li>)}
@@ -73,6 +79,8 @@ const map = figure(world, undefined, { labels: false }); // the module's own dra
   .starts strong { font-family: var(--serif); font-weight: 400; font-size: 21px; }
   .starts a:hover strong { color: var(--esa-green); text-decoration: underline; text-underline-offset: 4px; }
   .starts span { font-size: 15px; color: var(--muted); }
+  .lessons { margin-bottom: 32px; } .lessons strong { font-size: 22px; }
+  .more-map { margin: 0 0 8px; color: var(--muted); }
   .people { padding-bottom: 72px; }
   .people h2 { font-size: 26px; padding-top: 32px; border-top: 1px solid var(--rule); }
   .people p { margin: 12px 0 0; max-width: 36em; }

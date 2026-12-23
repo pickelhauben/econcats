@@ -11,9 +11,19 @@
     {
       "id": "basics",
       "title": "Economics basics",
-      "status": "Planned",
-      "summary": "Short lessons on the ideas every economics course builds on. Until they are ready, start with these questions on the map.",
+      "status": "Growing",
+      "summary": "Short interactive lessons on the ideas economics courses build on. The first five cover people and markets. The last three cover trade and whole economies.",
       "lead_role": "VP of Academia & Mentorship",
+      "lessons": [
+        { "title": "Tradeoffs", "question": "What does a choice really cost?", "link": "/learn/basics/tradeoffs" },
+        { "title": "One more", "question": "When should you stop?", "link": "/learn/basics/one-more" },
+        { "title": "Supply and demand", "question": "Where do prices come from?", "link": "/learn/basics/supply-and-demand" },
+        { "title": "Elasticity", "question": "Who changes their plans when prices rise?", "link": "/learn/basics/elasticity" },
+        { "title": "When markets fall short", "question": "Why might a market produce too much pollution?", "link": "/learn/basics/pollution" },
+        { "title": "Trade", "question": "Why trade if you’re better at everything?", "link": "/learn/basics/trade" },
+        { "title": "Measuring the economy", "question": "How do we know how an economy is doing?", "link": "/learn/basics/measuring" },
+        { "title": "Downturns and policy", "question": "What can policy do in a recession?", "link": "/learn/basics/downturns" }
+      ],
       "starts": [
         { "question": "How do people choose?", "topic": "Microeconomics", "link": "/learn/world-of-economics#micro" },
         { "question": "How do firms compete?", "topic": "Industrial organization", "link": "/learn/world-of-economics#io" },
