@@ -1,17 +1,23 @@
 ---
-// A dark band of large plates with one glass caption: the opening of a menu page, or a closing call to action.
+// One glass caption over the blurred photo of our pins: the opening of a menu page, or a closing call to action.
+// `plates` shows the World of Economics layers instead (Learn), with their colours moved along by that many.
 // Keep what goes inside short (title, a line or two, buttons). Styles: global.css; drawing and lens: src/glass/glass.js.
+import { Picture } from 'astro:assets';
+import pins from '../assets/photos/home/pins.jpg';
 import { scenery } from '../glass/glass.js';
 interface Props {
   id?: string;
+  /** "closing" centres the caption over the full photo. */
   class?: string;
-  /** Moves the plate colours along by this many, so pages do not all look the same. */
-  turn?: number;
+  plates?: number;
 }
-const { id, class: className, turn = 0 } = Astro.props;
+const { id, class: className, plates } = Astro.props;
+const closing = className === 'closing';
 ---
-<section class:list={['scene', className]} id={id}>
-  <div class="scene-back" set:html={scenery(turn)} />
+<section class:list={['scene', className, { pins: plates === undefined }]} id={id}>
+  {plates === undefined
+    ? <div class="scene-back"><Picture src={pins} alt="" formats={['avif', 'webp']} widths={[640, 1024, 1600]} sizes={closing ? '100vw' : '(min-width: 1200px) 60vw, 100vw'} loading={closing ? 'lazy' : 'eager'} /></div>
+    : <div class="scene-back" set:html={scenery(plates)} />}
   <div class="wrap"><div class="glass" data-bend><slot /></div></div>
 </section>
 <script>
