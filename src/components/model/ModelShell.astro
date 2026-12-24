@@ -1,6 +1,8 @@
 ---
-/* Shared frame for the six Societal Structure Model pages: back link, tabs, styles and the page script. */
+/* Shared frame for the six Societal Structure Model pages: breadcrumb, tabs, styles and the page script. */
 import Layout from '../../layouts/Layout.astro';
+import Crumbs from '../Crumbs.astro';
+import { program } from '../../lib/content';
 interface Props { title: string; description: string; active: 'idea' | 'try' | 'how' | 'society' | 'v3' | 'v5'; }
 const { title, description, active } = Astro.props;
 const base = '/research/societal-structure-model';
@@ -17,7 +19,7 @@ const tabs = [
 <div class="sf">
   <script is:inline src="/research/societal-structure-model/page.js"></script>
   <div class="wrap sf-top">
-    <p class="sf-back"><a href="/research#models">&larr; All research</a></p>
+    <Crumbs items={[{ label: 'Research', href: '/research' }, { label: program.name, href: program.path }, { label: 'Societies', href: `${program.path}/societies` }]} />
     <nav class="sf-tabs" aria-label="The Societal Structure Model">
       {tabs.map((t) => <a href={t.href} aria-current={t.id === active ? 'page' : undefined}>{t.label}</a>)}
     </nav>

@@ -393,3 +393,27 @@ import workplaceJson from '../data/workplace.json';
 export interface WorkplaceSheet { name: string; id: string; ranges: Record<string, string> }
 export interface WorkplaceLink { title: string; note: string; sheet?: string; url?: string }
 export const workplace = workplaceJson as unknown as { sheets: Record<string, WorkplaceSheet>; links: WorkplaceLink[] };
+
+// ---------------------------------------------------------------------------
+// Behavioral Revelation (/research/behavioral-revelation): Lawrence Zhang's program, one page per question.
+// Words live in src/data/behavioral-revelation.json. A question with "published": false is named but gets no page.
+import behavioralRevelationJson from '../data/behavioral-revelation.json';
+
+export type ProgramStatus = 'Frozen' | 'Provisional' | 'Conceptual' | 'Superseded';
+export interface ProgramLink { text: string; href: string }
+export interface ProgramQuestion {
+  slug: string; short: string; question: string; stage: string; summary: string; published?: boolean;
+  why?: string[];
+  status?: { name: string; status: ProgramStatus; note: string; href: string }[];
+  evidence?: { lead: string; figures: { value: string; label: string }[]; limitsTitle: string; limits: string[]; link: ProgramLink };
+  framework?: { title: string; body: string; link: ProgramLink };
+  methods?: string[];
+  tools?: { name: string; note: string; href: string }[];
+  sources?: ProgramLink[];
+  sourceNote?: string;
+}
+export const program = behavioralRevelationJson as unknown as {
+  name: string; author: string; path: string; lede: string; ownership: string;
+  statuses: Record<ProgramStatus, string>; questions: ProgramQuestion[];
+};
+export const programPages = () => program.questions.filter((q) => q.published !== false);
