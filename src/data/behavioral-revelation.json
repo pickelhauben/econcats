@@ -1,0 +1,124 @@
+{
+  "name": "Behavioral Revelation",
+  "author": "Lawrence Zhang",
+  "path": "/research/behavioral-revelation",
+  "lede": "Three broad questions about how people live together, choose and learn. Models, games and data sit under the question they help answer.",
+  "ownership": "This is Lawrence Zhang's own research. The Economics Student Association hosts it, and hosting is not an endorsement. Work by other members has its own place under Member projects.",
+  "statuses": {
+    "Frozen": "The model and its numbers are fixed, so a later test can't quietly change them.",
+    "Provisional": "Early work that has been checked in part. It may change or turn out wrong.",
+    "Conceptual": "Ideas and definitions. Nothing has been measured or tested yet.",
+    "Superseded": "An earlier version, kept so readers can see what changed and why."
+  },
+  "questions": [
+    {
+      "slug": "societies",
+      "short": "Societies",
+      "question": "How are societies organized, sustained, and changed?",
+      "stage": "In progress",
+      "summary": "What holds an arrangement among a society's groups together, and what can be known in advance about the risk that it ends.",
+      "why": [
+        "Some arrangements among a society's groups last for generations. Others stop working for the people inside them, and the regime ends. Knowing which countries are fragile, and why, matters to anyone who lives in one.",
+        "The work runs on two tracks that are kept apart. One is a small model built only from data. The other is a wider framework of ideas, which has to beat the small model before any of it counts as a finding."
+      ],
+      "status": [
+        { "name": "The minimum model", "status": "Frozen", "note": "Fixed on 11 December 2026 and scored once on 2015 to 2024.", "href": "/research/societal-structure-model" },
+        { "name": "Society as settlement", "status": "Conceptual", "note": "The Blut und Wille framework. Unfinished, with examples not yet checked against sources.", "href": "/research/societal-structure-model/society" },
+        { "name": "The simulation (v5.1)", "status": "Superseded", "note": "One of five unseen cases right.", "href": "/research/societal-structure-model/v5" },
+        { "name": "The first model (v3)", "status": "Superseded", "note": "Society as one stack of layers, November 2026.", "href": "/research/societal-structure-model/v3" }
+      ],
+      "evidence": {
+        "lead": "Six facts known at the start of a decade rank which countries will see their regime end in the next ten years. The model was tested once on a decade it had never seen.",
+        "figures": [
+          { "value": "158", "label": "countries in the test, 40 of which saw their regime end" },
+          { "value": "24.0%", "label": "predicted to end, against 25.3% that did" },
+          { "value": "0.846", "label": "ranking score, where 0.5 is a coin toss. Earlier decades score about 0.78, so some of this may be luck" }
+        ],
+        "limitsTitle": "Where it fails",
+        "limits": [
+          "Before 1945 it barely ranks the decades at all.",
+          "It is too cautious at the top. Of the 18 countries rated 50% or more, 72% saw their regime end, against 58% predicted.",
+          "It says which countries are fragile, not when a regime will end.",
+          "One test on one decade is not much. Everything else tried on this data is exploratory."
+        ],
+        "link": { "text": "Read the full test and its failures", "href": "/research/societal-structure-model#fails" }
+      },
+      "framework": {
+        "title": "The framework is not a finding",
+        "body": "Society as settlement describes a society as an arrangement among eight orders: family, community, market, command, force, narrative, guild and inquiry. It suggests hypotheses. Nothing in it has been measured, and no result on this page rests on it.",
+        "link": { "text": "Who is in the system", "href": "/research/societal-structure-model/society" }
+      },
+      "methods": [
+        "Fit the model on decades starting 1950 to 2005: 1,545 country-decades, 36% with a regime end.",
+        "Freeze it with a checksum, so a later change would show.",
+        "Score it once on the decade starting 2015, which it had never seen.",
+        "Compare every new idea with the frozen model, on data that idea has not seen."
+      ],
+      "tools": [
+        { "name": "Try the first model (v3)", "note": "Run a society in your browser, change how it is governed and hit it with a shock. An illustration of an earlier version, not of the frozen model.", "href": "/research/societal-structure-model/try" },
+        { "name": "How the simulation works (v5.1)", "note": "The terms, the yearly loop and what was set by judgment.", "href": "/research/societal-structure-model/how-it-works" }
+      ],
+      "sources": [
+        { "text": "Maddison Project Database 2023, for income", "href": "https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023" },
+        { "text": "V-Dem dataset, version 16, for democracy and regime ends", "href": "https://v-dem.net/data/the-v-dem-dataset/" },
+        { "text": "Related work, listed with the simulation", "href": "/research/societal-structure-model/v5#related" }
+      ],
+      "sourceNote": "The model's code and run records are not public yet."
+    },
+    {
+      "slug": "decisions",
+      "short": "Decisions",
+      "question": "How do people make decisions under constraints?",
+      "stage": "In progress",
+      "summary": "What choices reveal about the person making them, and where that reading breaks down.",
+      "why": [
+        "Economists rarely see what people want. They see what people choose when time, money and attention are short. Revealed preference theory reads those choices for what they say about the person.",
+        "The open question is how far that reading can go. The same choice can come from different tastes, different beliefs or a simple mistake."
+      ],
+      "status": [
+        { "name": "Can a game reveal how you choose?", "status": "Provisional", "note": "Tested on scripted players only. No study with real players has been run.", "href": "/research/light-the-far-side" }
+      ],
+      "evidence": {
+        "lead": "There is no finding about people yet. So far there is one check on the instrument: six automated players, each written with a known play style, played a compressed game three times.",
+        "figures": [
+          { "value": "6 of 6", "label": "scripted styles read on the side they were written to show" },
+          { "value": "7 of 18", "label": "scripted games reached the ending; the rest ran out of food or fuel" },
+          { "value": "0", "label": "real players studied so far" }
+        ],
+        "limitsTitle": "What it can't show",
+        "limits": [
+          "A scripted player has exactly the preferences it was written with. A person does not.",
+          "Choices in a game cost candles and food, not money.",
+          "People explore, role-play and try to win, so a choice may show the game and not the player.",
+          "Consistent choices can fit many different preferences."
+        ],
+        "link": { "text": "Read the first test and every limit", "href": "/research/light-the-far-side" }
+      },
+      "methods": [
+        "Write automated players with known preferences and check that the game can tell them apart.",
+        "Recast resource choices as budgets and test them for consistency with the Generalized Axiom of Revealed Preference.",
+        "Only then study real players, with consent and storage settled first.",
+        "Compare what the game infers with the same people's choices in standard, paid tasks."
+      ],
+      "tools": [
+        { "name": "Four-choice demo", "note": "Split 100 coins four times and see whether your choices fit one set of preferences. Nothing is stored or sent.", "href": "/research/light-the-far-side#try" },
+        { "name": "Light the Far Side", "note": "A browser game used here as an illustration. It is not a validated assessment of anyone.", "href": "https://light-the-far-side.vercel.app" }
+      ],
+      "sources": [
+        { "text": "Varian (1982), The nonparametric approach to demand analysis", "href": "https://econometricsociety.org/publications/econometrica/1982/07/01/nonparametric-approach-demand-analysis" },
+        { "text": "Choi, Fisman, Gale and Kariv (2007), Consistency and heterogeneity of individual behavior under uncertainty", "href": "https://eml.berkeley.edu/~kariv/CFGK_III_AER.pdf" },
+        { "text": "Choi, Kariv, Müller and Silverman (2014), Who is (more) rational?", "href": "https://eml.berkeley.edu/~kariv/CKMS_I_AER.pdf" },
+        { "text": "The full reference list, on the project page", "href": "/research/light-the-far-side#references" }
+      ],
+      "sourceNote": "The game's code is not public yet."
+    },
+    {
+      "slug": "education",
+      "short": "Education",
+      "question": "How do education and institutions adapt to a changing economy?",
+      "stage": "In preparation",
+      "summary": "Nothing is ready to share yet. This question gets its own page when a first piece of work is.",
+      "published": false
+    }
+  ]
+}

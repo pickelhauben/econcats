@@ -1,0 +1,12 @@
+---
+import type { ProgramStatus } from '../lib/content';
+interface Props { status: ProgramStatus }
+const { status } = Astro.props;
+---
+<span class:list={['ps', status.toLowerCase()]}>{status}</span>
+<style>
+  .ps { display: inline-block; font-size: 13px; font-weight: 500; line-height: 1; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; }
+  .frozen { background: var(--esa-green); border-color: var(--esa-green); color: var(--white); }
+  .provisional { background: color-mix(in srgb, var(--cyan) 18%, var(--white)); border-color: transparent; color: var(--deep); }
+  .conceptual { border-color: var(--navy); color: var(--navy); }
+</style>

@@ -1,10 +1,15 @@
 ---
 import CopyEmail from '../../components/CopyEmail.astro';
 import site from '../../data/site.json';
-import { featuredResearch, modelsInProgress, memberResearch, hidePlaceholders } from '../../lib/content';
+import { featuredResearch, modelsInProgress, memberResearch, hidePlaceholders, program } from '../../lib/content';
 
 const featured = featuredResearch();
-const models = modelsInProgress();
+// Lawrence's own models are listed under their question in Behavioral Revelation, not as separate cards.
+const models = modelsInProgress().filter((m) => m.author !== program.author);
+const programItems: Record<string, { id: string; title: string; href: string }[]> = {
+  societies: [{ id: 'societal-structure-model', title: 'The Societal Structure Model', href: '/research/societal-structure-model' }],
+  decisions: [{ id: 'light-the-far-side', title: 'Light the Far Side', href: '/research/light-the-far-side' }],
+};
 const members = memberResearch();
 
 const submitSteps = [
@@ -33,7 +38,7 @@ const { intro = true } = Astro.props;
     <p class="lede">Finished papers, case studies, models and theorems by our members, plus a few projects still in progress, clearly marked. Economics is something you do, not only something you take.</p>
     <nav class="jump" aria-label="On this page">
       {featured.length > 0 && <a href="#featured">Featured research</a>}
-      {models.length > 0 && <a href="#models">Models and theorems</a>}
+      <a href="#models">{program.name}</a>
       <a href="#member-research">Member projects</a>
       <a href="#submit">Share your work</a>
     </nav>
@@ -79,14 +84,40 @@ const { intro = true } = Astro.props;
   </section>
   )}
 
-  <!-- 3. Models and theorems -->
-  {models.length > 0 && (
+  <!-- 3. Behavioral Revelation: Lawrence Zhang's program. Keeps the old #models anchor and the two old card anchors. -->
   <section class="section" id="models" aria-labelledby="models-title">
     <div class="wrap">
       <div class="split">
         <div>
+          <p class="eyebrow">Research program</p>
+          <h2 id="models-title">Behavioral <em>Revelation</em></h2>
+        </div>
+        <p class="intro-copy">{program.author}'s own research, organized by question. ESA hosts it; the views and results are the author's.</p>
+      </div>
+      <ul class="program">
+        {program.questions.map((q) => (
+          <li>
+            <h3>{q.published === false ? q.question : <a href={`${program.path}/${q.slug}`}>{q.question}</a>}</h3>
+            <div>
+              <p class="program-stage">{q.stage}</p>
+              <p>{q.summary}</p>
+              {(programItems[q.slug] ?? []).map((i) => <p id={i.id}><a class="link" href={i.href}>{i.title} <span aria-hidden="true">→</span></a></p>)}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <a class="btn primary" href={program.path}>Open the program <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- 3b. Models and theorems by other members -->
+  {models.length > 0 && (
+  <section class="section" id="member-models" aria-labelledby="member-models-title">
+    <div class="wrap">
+      <div class="split">
+        <div>
           <p class="eyebrow">Models and theorems</p>
-          <h2 id="models-title">Models and <em>theorems</em></h2>
+          <h2 id="member-models-title">Models and <em>theorems</em></h2>
         </div>
         <p class="intro-copy">Each one names its question, its claim and the lenses it borrows from economics and beyond.</p>
       </div>
@@ -224,6 +255,16 @@ const { intro = true } = Astro.props;
   .split { display: grid; gap: 24px; }
   .intro-copy { margin: 0; color: var(--muted); font-size: 18px; max-width: 32em; }
   @media (min-width: 900px) { .split { grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: end; } }
+
+  .program { list-style: none; margin: 40px 0 32px; padding: 0; border-top: 2px solid var(--ink); }
+  .program li { display: grid; gap: 12px; padding: 28px 0; border-bottom: 1px solid var(--rule); }
+  .program h3 { font-size: clamp(24px, 3vw, 34px); line-height: 1.15; text-wrap: balance; }
+  .program h3 a { text-decoration-color: var(--esa-green); text-decoration-thickness: 1px; text-underline-offset: 6px; }
+  .program h3 a:hover { color: var(--esa-green); }
+  .program p { margin: 0; color: var(--muted); }
+  .program .program-stage { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .program .link { color: var(--esa-green); font-weight: 500; }
+  @media (min-width: 900px) { .program li { grid-template-columns: 1.4fr 1fr; gap: 64px; } }
 
   .stages { list-style: none; margin: 40px 0 24px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--muted); }
   .stages li { display: inline-flex; align-items: center; gap: 8px; }

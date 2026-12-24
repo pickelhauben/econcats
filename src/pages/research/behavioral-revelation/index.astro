@@ -1,0 +1,86 @@
+---
+// Behavioral Revelation: Lawrence Zhang's program, organized by question. Words in src/data/behavioral-revelation.json.
+import Layout from '../../../layouts/Layout.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import ProgramStatus from '../../../components/ProgramStatus.astro';
+import { program, type ProgramStatus as Status } from '../../../lib/content';
+const statuses = Object.entries(program.statuses) as [Status, string][];
+---
+<Layout title={program.name} description={`${program.name}, by ${program.author}: ${program.lede}`}>
+  <header class="page-intro wrap">
+    <Crumbs items={[{ label: 'Research', href: '/research' }, { label: program.name }]} />
+    <h1>Behavioral <em>Revelation</em></h1>
+    <p class="by">By {program.author}</p>
+    <p class="lede">{program.lede}</p>
+  </header>
+
+  <section class="section tint" aria-labelledby="questions-title">
+    <div class="wrap">
+      <h2 id="questions-title" class="sr-only">The questions</h2>
+      <ol class="questions">
+        {program.questions.map((q) => {
+          const open = q.published !== false;
+          return (
+            <li class:list={[{ soon: !open }]}>
+              <h3>{open ? <a href={`${program.path}/${q.slug}`}>{q.question}</a> : q.question}</h3>
+              <div>
+                <p class="stage">{q.stage}</p>
+                <p>{q.summary}</p>
+                {open && <p class="go" aria-hidden="true">{q.short} →</p>}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="status-title">
+    <div class="wrap two">
+      <h2 id="status-title">How sure <em>is it?</em></h2>
+      <div>
+        <p class="copy">Every piece of work carries one of these labels.</p>
+        <dl>
+          {statuses.map(([s, text]) => <div><dt><ProgramStatus status={s} /></dt><dd>{text}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" aria-labelledby="whose-title">
+    <div class="wrap two">
+      <h2 id="whose-title">Whose work <em>is it?</em></h2>
+      <div>
+        <p class="copy">{program.ownership}</p>
+        <p><a class="btn" href="/research#member-research">See member projects <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+</Layout>
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .page-intro { padding-top: 16px; }
+  .page-intro h1 { margin-top: 32px; }
+  .by { margin: 20px 0 0; font-weight: 500; }
+  .lede { margin: 12px 0 0; }
+  .tint { background: var(--paper); }
+  .questions { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .questions li { position: relative; display: grid; gap: 16px; padding: 32px 0; border-bottom: 1px solid var(--rule); }
+  .questions h3 { font-size: clamp(27px, 4.2vw, 44px); line-height: 1.12; text-wrap: balance; }
+  .questions h3 a { text-decoration: none; }
+  .questions h3 a::after { content: ""; position: absolute; inset: 0; }
+  .questions li:not(.soon):hover h3 { color: var(--esa-green); }
+  .questions p { margin: 0; color: var(--muted); }
+  .questions .stage { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .questions .go { margin-top: 12px; color: var(--esa-green); font-weight: 500; }
+  .soon h3 { color: var(--muted); }
+  @media (min-width: 900px) { .questions li { grid-template-columns: 1.7fr 1fr; gap: 80px; padding: 48px 0; } }
+  .two { display: grid; gap: 24px; }
+  .two h2 { font-size: clamp(30px, 5vw, 48px); }
+  @media (min-width: 900px) { .two { grid-template-columns: 1fr 1.4fr; gap: 80px; } }
+  .copy { margin: 0 0 24px; font-size: 18px; max-width: 34em; }
+  dl { margin: 0; border-top: 1px solid var(--rule); }
+  dl div { display: grid; gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  dd { margin: 0; max-width: 34em; }
+  @media (min-width: 600px) { dl div { grid-template-columns: 140px 1fr; } }
+</style>
