@@ -1,0 +1,110 @@
+{
+  "checked": "2026-12-26",
+  "note": "Public sources behind the figures on the Societal Structure Model page. The page shows summaries calculated by this project; it does not redistribute any dataset. A licence is given only where the provider or repository page states one, or is marked as recorded and not confirmed.",
+  "sources": [
+    {
+      "name": "V-Dem, version 16 (with the Historical Regimes Data)",
+      "cite": "Coppedge et al. 2026. V-Dem Country-Year dataset v16. Varieties of Democracy Project.",
+      "url": "https://doi.org/10.23696/vdemds26",
+      "used": "The outcome (regime endings), electoral democracy, recent endings and regional spread",
+      "licence": "CC BY-SA 4.0",
+      "confirmed": true
+    },
+    {
+      "name": "Maddison Project Database 2023",
+      "cite": "Bolt and van Zanden 2024. Maddison-style estimates of the evolution of the world economy: A new 2023 update. Journal of Economic Surveys.",
+      "url": "https://doi.org/10.1111/joes.12618",
+      "used": "Income per head, growth and falls in output",
+      "licence": "CC BY 4.0",
+      "confirmed": true
+    },
+    {
+      "name": "Correlates of War, Inter-State War 4.0",
+      "cite": "Sarkees and Wayman 2010. Resort to War: 1816–2007. CQ Press.",
+      "url": "https://correlatesofwar.org/data-sets/cow-war/",
+      "used": "Defeat in war",
+      "licence": "None stated by the provider",
+      "confirmed": false
+    },
+    {
+      "name": "Correlates of War, Territorial Change 6",
+      "cite": "Tir, Schafer, Diehl and Goertz 1998. Territorial Changes, 1816–1996: Procedures and Data. Conflict Management and Peace Science 16: 89–97.",
+      "url": "https://correlatesofwar.org/data-sets/territorial-change",
+      "used": "Territory gained by force",
+      "licence": "None stated by the provider",
+      "confirmed": false
+    },
+    {
+      "name": "Archigos 4.1",
+      "cite": "Goemans, Gleditsch and Chiozza 2009. Introducing Archigos: A Dataset of Political Leaders. Journal of Peace Research 46(2): 269–283.",
+      "url": "https://rochester.edu/college/faculty/hgoemans/data.htm",
+      "used": "Leaders who died naturally in office",
+      "licence": "None stated by the provider",
+      "confirmed": false
+    },
+    {
+      "name": "Ethnic Power Relations 2021",
+      "cite": "Vogt et al. 2015. Integrating Data on Ethnicity, Geography, and Conflict: The Ethnic Power Relations Data Set Family. Journal of Conflict Resolution 59(7).",
+      "url": "https://icr.ethz.ch/data/epr/",
+      "used": "Exclusion of ethnic groups from power",
+      "licence": "CC BY-NC-SA 4.0 (non-commercial)",
+      "confirmed": true
+    },
+    {
+      "name": "WhoGov",
+      "cite": "Nyrup and Bramwell 2020. Who Governs? A New Global Dataset on Members of Cabinets. American Political Science Review 114(4).",
+      "url": "https://politicscentre.nuffield.ox.ac.uk/whogov-dataset/",
+      "used": "Cabinet turnover",
+      "licence": "None stated by the provider",
+      "confirmed": false
+    },
+    {
+      "name": "Allen-Unger Commodities Dataset",
+      "cite": "Allen and Unger. The Allen-Unger Commodities Dataset.",
+      "url": "https://doi.org/10.34894/IPVXMW",
+      "used": "Grain prices",
+      "licence": "CC BY-SA 4.0",
+      "confirmed": true
+    },
+    {
+      "name": "Berger and Spoerer 2001",
+      "cite": "Berger and Spoerer 2001. Economic Crises and the European Revolutions of 1848. Journal of Economic History 61(2): 293–326.",
+      "url": "https://epub.ub.uni-muenchen.de/15926/",
+      "used": "Published price shocks of the 1840s, to check the price measure",
+      "licence": "Journal article, cited only",
+      "confirmed": true
+    },
+    {
+      "name": "Opposition Movements and Groups (OMG), version 1",
+      "cite": "Dahl, Dahlum, Fjelde, Gjerløw, Knutsen, Strøm-Sedgwick and Wig 2025. Mass Mobilization in the Modern Era. Comparative Political Studies, forthcoming.",
+      "url": "https://www.prio.org/data/39",
+      "used": "Starts of anti-government movements",
+      "licence": "ODC-BY 1.0",
+      "confirmed": true
+    },
+    {
+      "name": "Lee and Lee long-run education data",
+      "cite": "Lee and Lee 2016. Human Capital in the Long Run. Journal of Development Economics 122: 147–169.",
+      "url": "https://barrolee.github.io/BarroLeeDataSet/LongTermData.html",
+      "used": "Schooling, from the Our World in Data copy",
+      "licence": "None stated by the provider",
+      "confirmed": false
+    },
+    {
+      "name": "Seshat, Equinox 2020",
+      "cite": "Turchin et al. 2020. The Equinox2020 Seshat Data Release. Cliodynamics 11(1).",
+      "url": "https://seshatdatabank.info/data",
+      "used": "A look before 1789",
+      "licence": "CC BY-NC-SA (recorded, version not confirmed)",
+      "confirmed": false
+    },
+    {
+      "name": "European monarchs, 1000 to 1799",
+      "cite": "Kokkonen, Krishnarajan, Møller and Sundell. Blood Is Thicker than Water: Family Size and Leader Deposition in Medieval and Early Modern Europe. Journal of Politics, with replication data.",
+      "url": "https://www.journals.uchicago.edu/doi/10.1086/715065",
+      "used": "A look before 1789",
+      "licence": "CC0 (recorded, not confirmed)",
+      "confirmed": false
+    }
+  ]
+}
