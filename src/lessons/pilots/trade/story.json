@@ -1,0 +1,139 @@
+{
+  "about": "Words and staging for the Trade pilot, in reading order. Numbers in {braces} are worked out in model.js. to: where the scene is by the end of the beat. a and b: hours Ana and Ben spend on soup. join: 0 each has a table, 1 one shared table. lines: how much of the two strings is up. swap: 1 once pots and loaves have changed hands. price: loaves for a pot. fold: 1 is the graph. Anything not named stays as the reader left it.",
+  "key": "Every loaf and every pot in the drawing is one real loaf or pot. The kitchen, the people and everything on the walls are there for the story. Ana, Ben and their numbers are made up.",
+  "chapters": [
+    { "id": "kitchen", "tab": "The kitchen" },
+    { "id": "pot", "tab": "The price of a pot" },
+    { "id": "eight", "tab": "Eight pots" },
+    { "id": "line", "tab": "The line" },
+    { "id": "swap", "tab": "The swap" },
+    { "id": "elsewhere", "tab": "Somewhere new" }
+  ],
+  "beats": [
+    {
+      "ch": "kitchen", "slip": 1, "cam": "street", "to": {},
+      "h": "Before the town wakes up",
+      "p": ["Ana and Ben share a kitchen. Tonight they feed their friends, and they have one working day to get ready.", "By the end you’ll be able to work out what a job costs each person, and explain why both can gain from a swap."],
+      "hint": "Scroll to walk through the lesson"
+    },
+    {
+      "ch": "kitchen", "cam": "read", "to": { "open": 1 },
+      "h": "Ana is faster at everything",
+      "p": ["In an hour Ana can bake 4 loaves or cook 2 pots of soup. In an hour Ben can make 1 loaf or 1 pot.", "Each works 8 hours. If they only bake, Ana stacks up {ana 0} loaves and Ben {ben 0}."]
+    },
+    {
+      "ch": "kitchen", "cam": "read", "to": { "show": 0 }, "gate": "pick",
+      "h": "They need 8 pots of soup, and as much bread as they can get. Who should cook?",
+      "p": ["Say what you expect. Then try it."],
+      "options": [
+        { "t": "Ana, because she makes soup faster", "say": "She is faster. But every hour she cooks is an hour without her 4 loaves." },
+        { "t": "They should split the soup evenly", "say": "It sounds fair, but it costs them bread that they could have kept." },
+        { "t": "Ben, even though he is slower", "ok": true, "say": "Yes." },
+        { "t": "It doesn’t matter who cooks", "say": "It changes how much bread is left." }
+      ]
+    },
+    {
+      "ch": "pot", "cam": "read", "scam": "s_ana", "to": { "a": 1, "show": 1 }, "len": 1.1,
+      "h": "What does a pot of soup cost?",
+      "p": ["Give Ana one hour at the stove. Two pots appear, and 4 loaves never get baked.", "So each of her pots costs {costA} loaves."]
+    },
+    {
+      "ch": "pot", "cam": "read", "scam": "s_ben", "to": { "b": 1 },
+      "p": ["Now give Ben an hour. One pot appears, and 1 loaf goes missing. Each of his pots costs {costB} loaf.", "Ana makes soup faster. Ben gives up less for it. Those are two different questions, and the second one decides who should cook."]
+    },
+    {
+      "ch": "pot", "cam": "read", "to": { "a": 0, "b": 0, "lines": 1 }, "len": 1.1,
+      "p": ["A string shows every day each of them could have, from all bread to all soup.", "Ana’s drops {costA} loaves for each pot. Ben’s drops only {costB}. Economists call Ben’s the comparative advantage in soup."]
+    },
+    {
+      "ch": "eight", "cam": "shared", "to": { "join": 1, "a": 2, "b": 4, "lines": 0 }, "len": 1.2,
+      "h": "Put it all on one table",
+      "p": ["Start with the even split. Each cooks 4 pots, which takes Ana 2 hours and Ben 4.", "Between them they still bake {evenly} loaves."]
+    },
+    {
+      "ch": "eight", "cam": "shared", "to": {}, "play": "share", "seen": "share", "find": 8,
+      "p": ["The table always holds 8 pots. Hand some of the cooking to Ben, or to Ana, and watch the bread."],
+      "tip": "Move the slider, or keep scrolling.",
+      "found": "That’s the most bread they can have with 8 pots."
+    },
+    {
+      "ch": "eight", "cam": "shared", "to": { "a": 0, "b": 8 }, "verdict": 1,
+      "p": ["When Ben cooks all 8 pots they bake {front 8} loaves. That is {more} more than the even split, from the same 16 hours of work.", "Nobody got faster. They only changed who does what."]
+    },
+    {
+      "ch": "line", "cam": "shared", "to": { "lines": 1 },
+      "h": "Join the two strings",
+      "p": ["Ben’s string now sits on top, and Ana’s carries on from where it ends. Ben cooks first because his pots cost less bread.", "End to end, the strings show the most bread that they can have with any amount of soup."]
+    },
+    {
+      "ch": "line", "cam": "graph", "to": { "fold": 1 }, "len": 1.4,
+      "p": ["The bread becomes one side of a graph, and the row of pots becomes the other.", "The even split of 8 pots sits inside the line. It uses all their time and still wastes {more} loaves."]
+    },
+    {
+      "ch": "line", "cam": "graph", "to": {}, "play": "pots",
+      "p": ["Try other amounts of soup. The first 8 pots cost {costB} loaf each, because Ben cooks them. After that Ana has to help, and every pot costs {costA}.", "The line bends where the cook changes."],
+      "tip": "Move the slider along the line."
+    },
+    {
+      "ch": "line", "cam": "graph", "to": { "a": 0, "b": 8 }, "len": 1.3,
+      "h3": "Check that it makes sense",
+      "check": {
+        "q": "Ana is faster at soup. Why should Ben still cook the first 8 pots?",
+        "options": [
+          { "t": "Ben can make soup faster than bread", "say": "In an hour Ben makes 1 of either. Compare what a pot costs each of them." },
+          { "t": "Each pot that Ben cooks costs them less bread", "ok": true, "say": "Yes. A pot costs {costB} loaf when Ben cooks it and {costA} when Ana does. Being faster isn’t the same as giving up less." },
+          { "t": "Ana would run out of time", "say": "Ana has 8 hours too, enough for 16 pots. Look at the bread that would never get baked." }
+        ]
+      }
+    },
+    {
+      "ch": "swap", "cam": "read", "to": { "fold": 0, "join": 0, "lines": 0, "a": 0, "b": 8 }, "gate": "pick", "len": 1.2,
+      "h": "Ben has 8 pots and no bread. He offers Ana 4 pots for 6 loaves. Who ends up better off?",
+      "p": ["Compare it with the even split, when each cooked 4 pots."],
+      "options": [
+        { "t": "Only Ana", "say": "Ana does gain. Look at Ben’s bread too." },
+        { "t": "Only Ben", "say": "Ben does gain. Look at Ana’s bread too." },
+        { "t": "Both of them", "ok": true, "say": "Yes." },
+        { "t": "Neither, because a swap only moves things around", "say": "The swap moves things around. But by splitting the work first they made more to share." }
+      ]
+    },
+    {
+      "ch": "swap", "cam": "read", "to": { "swap": 1 }, "verdict": 1, "len": 1.2,
+      "p": ["Both still have 4 pots of soup. Ana keeps {anaKeeps 1.5} loaves, and in the even split she had {anaEven}. Ben has {benGets 1.5}, and he had {benEven}.", "Each eats {gainA 1.5} loaves more than before."]
+    },
+    {
+      "ch": "swap", "cam": "read", "to": {}, "play": "price",
+      "h3": "Who gets the extra bread?",
+      "p": ["They always share {more} extra loaves. The price decides who gets them.", "At any price between 1 and 2 loaves a pot, both come out ahead. At exactly 1 or 2, one of them only breaks even. Beyond that, one of them would rather go back to the even split.", "Both can gain without the gain being equal, or fair."],
+      "tip": "Move the price, or keep scrolling."
+    },
+    {
+      "ch": "swap", "cam": "read", "to": {},
+      "h3": "What this drawing leaves out",
+      "limits": [
+        ["There are only two goods.", "Real people and places make thousands of things."],
+        ["Every hour is as good as the last.", "Real cooks get tired, get better, or run out of oven."],
+        ["Trading and switching jobs cost nothing here.", "In real life they take time, money and trust."],
+        ["Two people can both agree to a swap.", "Inside a country some people can lose from trade even when the total grows."]
+      ]
+    },
+    {
+      "ch": "elsewhere", "cam": "graph", "to": { "fold": 1, "bare": 1 }, "len": 1.3, "told": { "bare": 2 },
+      "h": "Does it still work in the garden?",
+      "transfer": {
+        "q": "In a day, Dee can wash 6 windows or mow 4 lawns. Eli can wash 2 windows or mow 1 lawn. They share both jobs. Who should mow first, and why?",
+        "options": [
+          { "t": "Eli, because the slower person took the extra job last time", "say": "Being slower isn’t the reason. Work out how many windows each lawn costs." },
+          { "t": "Dee, because a lawn costs Dee fewer windows", "ok": true, "say": "Yes. A lawn costs Dee {dee} windows and costs Eli {eli}. This time the faster person gives up less." },
+          { "t": "Dee, because Dee is faster at both jobs", "say": "Right person, wrong reason. Ana was faster at both jobs too, and Ben still cooked." }
+        ]
+      }
+    },
+    {
+      "ch": "elsewhere", "slip": 1, "cam": "street", "to": { "fold": 0, "bare": 0, "open": 0, "join": 0, "swap": 0, "a": 0, "b": 0, "show": 0 },
+      "h": "Back in the kitchen",
+      "p": ["Next time someone asks who should do a job, don’t stop at who is fastest. Ask what each person gives up to do it."],
+      "end": 1
+    }
+  ]
+}

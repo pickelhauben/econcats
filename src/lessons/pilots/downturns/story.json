@@ -1,0 +1,136 @@
+{
+  "about": "Words and staging for the Downturns pilot, in reading order. Numbers in {braces} are worked out in model.js. to: where the scene is by the end of the beat. cut: 1 once families spend less. n: rounds of cutting back, 6 means settled. G: public spending in thousands of dollars a week. guess: crates set aside for the reader's guess. lines: the rope and the plank. gaps: 1 marks the two distances on the graph. fold: 1 is the graph. Anything not named stays as the reader left it.",
+  "key": "Each lit bay of the hall is 10 jobs and $10,000 of output a week. Each crate is $10,000 of planned spending a week, and each person by the notice board is 10 people looking for work. The houses, trees and evening light are there for the story. The town and its numbers are made up.",
+  "chapters": [
+    { "id": "evening", "tab": "The evening" },
+    { "id": "scare", "tab": "The scare" },
+    { "id": "graph", "tab": "The graph" },
+    { "id": "help", "tab": "Closing the gap" },
+    { "id": "limits", "tab": "What it leaves out" },
+    { "id": "elsewhere", "tab": "Somewhere new" }
+  ],
+  "beats": [
+    {
+      "ch": "evening", "slip": 1, "cam": "street", "to": { "show": 0 },
+      "h": "Evening in the same town",
+      "p": ["The long hall by the clock tower is lit from end to end. Everyone who works in town works here.", "By the end you’ll be able to explain how one cut in spending leads to a bigger fall in output, and what public spending can do about it."],
+      "hint": "Scroll to walk through the lesson"
+    },
+    {
+      "ch": "evening", "cam": "read", "to": { "show": 1 }, "scam": "s_hall",
+      "h": "When spending matches output",
+      "p": ["The hall makes {full} of final goods and services a week, with {jobs 0 0} jobs. That is its potential output, the most it can keep making in normal use. Even now {jobless 0 0} people are between jobs or still looking for the right one.", "The crates show what people plan to buy each week. Right now that is {full} too, so everything sells."]
+    },
+    {
+      "ch": "evening", "cam": "read", "to": {}, "scam": "s_stack",
+      "p": ["{base} of that spending would happen whatever people earned this week.", "The other {again 300} comes from this week’s income. For each extra $3 people earn, they spend $1 more in town. The rest leaks out into saving, taxes and goods from elsewhere."]
+    },
+    {
+      "ch": "scare", "cam": "read", "to": { "show": 0 }, "gate": "pick", "scam": "s_read",
+      "h": "Families get worried and plan to spend $20,000 a week less. How far does output fall in the end?",
+      "options": [
+        { "t": "It doesn’t. The hall keeps making the same", "say": "For a moment it does. But it won’t keep making things that nobody buys." },
+        { "t": "By $20,000, the same as the cut", "say": "That is only the first round. People who lose work then spend less too." },
+        { "t": "By more than $20,000, but then it stops", "ok": true, "say": "Yes." },
+        { "t": "It keeps falling until nothing is left", "say": "Each new cut is smaller than the last, so the fall slows down and stops." }
+      ]
+    },
+    {
+      "ch": "scare", "cam": "read", "to": { "cut": 1, "show": 1 }, "scam": "s_stack",
+      "p": ["Two crates of spending disappear. The hall still makes {full} a week, but people now plan to buy only {plan 300 1 0}.", "{drop} of goods sit unsold."]
+    },
+    {
+      "ch": "scare", "cam": "read", "to": {}, "play": "rounds", "len": 1.2, "scam": "s_read",
+      "h": "One cut leads to another",
+      "p": ["The hall cuts back to match its sales. That means fewer jobs and less income, so people spend less again.", "Each round is a third the size of the one before: {round 1}, then {round 2}, then {round 3}."],
+      "tip": "Move through the rounds, or keep scrolling."
+    },
+    {
+      "ch": "scare", "cam": "read", "to": { "n": 6 }, "verdict": 1, "len": 1.2, "scam": "s_read",
+      "p": ["Output settles at {end 1 0}, down {gap}. That is {cutjobs} jobs. With a labor force of {force}, unemployment goes from {rate 0 0} to {rate 1 0}.", "These are rounds in an argument, not weeks on a calendar. When a fall like this spreads across an economy and lasts more than a few months, it is a recession."]
+    },
+    {
+      "ch": "graph", "cam": "read", "to": { "lines": 1 }, "scam": "s_lines",
+      "h": "A rope and a plank",
+      "p": ["Tie a rope where spending and output are always equal. Then lay a plank for what people plan to buy at each level of income.", "The plank slopes up gently, because people spend only a third of any extra income in town."]
+    },
+    {
+      "ch": "graph", "cam": "graph", "to": { "fold": 1 }, "len": 1.4,
+      "p": ["The row of bays becomes the bottom of the graph, and the crates become its side.", "The town settles where the plank crosses the rope. That is where people plan to buy exactly what the hall makes. The tower marks potential output, the most that the town can keep making in normal use."]
+    },
+    {
+      "ch": "graph", "slip": 1, "cam": "close", "to": {}, "len": 1.2,
+      "h": "Step closer",
+      "p": ["This is a close-up of the same graph, so zero is out of view on both sides. Here are the rounds again, as stairs between the two lines. Each step is a third the size of the last.", "All together, a {drop} cut takes away {gap}. That is {times} times as much, because 1/(1 − 1/3) = {times}.", "Economists call this the multiplier. {times} is a number invented for this town, not a measurement or a forecast."]
+    },
+    {
+      "ch": "help", "cam": "read", "to": { "fold": 0, "lines": 0, "show": 0 }, "gate": "mark", "play": "guess", "len": 1.2, "scam": "s_stack",
+      "h": "The town could spend public money. How much a week would bring back all {cutjobs} jobs?",
+      "p": ["Output is {gap} a week short. Set some crates aside for your guess."]
+    },
+    {
+      "ch": "help", "cam": "read", "to": { "show": 1, "guess": 0, "G": 0 }, "play": "public", "said": 1, "scam": "s_read",
+      "p": ["Add public spending to the stack, and watch the lights."],
+      "tip": "Move the slider, or keep scrolling.", "find": 20, "found": "Every bay is lit again.", "past": "Every bay was already lit at $20,000. The extra spending can’t add output here."
+    },
+    {
+      "ch": "help", "cam": "read", "to": { "G": 20 }, "verdict": 1, "scam": "s_read",
+      "p": ["It takes {pub 20} to close a {gap} gap. The new spending becomes someone’s income, and a third of that is spent again.", "Half as much, {pub 10}, would bring output to {end 1 10} and unemployment down to {rate 1 10}."]
+    },
+    {
+      "ch": "help", "slip": 1, "cam": "close", "to": { "fold": 1, "lines": 1, "gaps": 1 }, "len": 1.4,
+      "h": "Two different distances",
+      "p": ["The gap is measured along the bottom: output was {gap} short.", "The help is measured up the side: the plank rises by {pub 20}. The two aren’t the same number, because of the multiplier."]
+    },
+    {
+      "ch": "help", "slip": 1, "cam": "close", "to": { "G": 30, "gaps": 0 },
+      "h": "What if the town spends even more?",
+      "p": ["At {pub 30} a week, people plan to buy {over 30} more than the town can make. Every bay is already lit, so output stays at {full}.", "Buyers now compete for the same goods, and that puts upward pressure on prices. This drawing can’t say how much prices would rise."]
+    },
+    {
+      "ch": "help", "cam": "graph", "to": { "G": 20 }, "len": 1.3,
+      "h3": "Check that it makes sense",
+      "check": {
+        "q": "Why is {pub 20} of public spending enough to close a {gap} gap?",
+        "options": [
+          { "t": "It makes prices fall, so money goes further", "say": "Prices are held still here. Follow the money: who earns the {pub 20}, and what do they do with it?" },
+          { "t": "The town was only {pub 20} short of its potential output", "say": "Output was {gap} short. {pub 20} is how much families cut back at the start." },
+          { "t": "It becomes people’s income, and they spend part of it again", "ok": true, "say": "Yes. {pub 20} is spent, then a third of that, then a third of that. The rounds add up to {gap}." }
+        ]
+      }
+    },
+    {
+      "ch": "limits", "cam": "read", "to": { "fold": 0, "lines": 0, "G": 20 }, "len": 1.2, "scam": "s_read",
+      "h": "What this drawing leaves out",
+      "limits": [
+        ["Things held still.", "Prices don’t move below the limit, every job makes $1,000 a week, the labor force stays at {force}, and people always spend a third of extra income in town."],
+        ["Time.", "Real help can take months to arrive, and nobody can see the exact gap."],
+        ["Who pays.", "Public money comes from taxes or borrowing. Taxes leave people less to spend, and borrowing can push up interest rates. Neither is drawn here."],
+        ["Other causes.", "Some recessions start with lost supply, such as an oil shortage. More spending doesn’t fix those."]
+      ]
+    },
+    {
+      "ch": "limits", "cam": "read", "to": {}, "len": 1.1, "scam": "s_read",
+      "h": "A different tool: interest rates",
+      "p": ["This part is in words only, because the drawing can’t show it.", "A central bank can lower interest rates. Borrowing then costs less, so some people may buy a home or a car and some businesses may invest.", "How much they respond, and how soon, is uncertain. A rate cut isn’t the same as adding crates to the stack."]
+    },
+    {
+      "ch": "elsewhere", "cam": "graph", "to": { "fold": 1, "lines": 1, "bare": 1 }, "len": 1.3, "told": { "bare": 2 },
+      "h": "A town that keeps more at home",
+      "transfer": {
+        "q": "In another town, people spend half of each extra dollar of income locally. It has idle workers and fixed prices. Its exports fall by {otherDrop} a week. How far does weekly output fall in the end, and why?",
+        "options": [
+          { "t": "By $10,000, because that is what was lost", "say": "That is only the first round. The people who sold those exports now have less to spend." },
+          { "t": "By $15,000, because the multiplier is 1.5", "say": "1.5 belonged to the first town, where people re-spent a third. Here they re-spend half." },
+          { "t": "By $20,000, because each round is half the last", "ok": true, "say": "Yes. The rounds are $10,000, $5,000, $2,500 and so on. They add up to {other}, because 1/(1 − 1/2) = 2." }
+        ]
+      }
+    },
+    {
+      "ch": "elsewhere", "slip": 1, "cam": "street", "to": { "fold": 0, "lines": 0, "bare": 0, "show": 0 },
+      "h": "Back by the clock tower",
+      "p": ["Next time you hear about a cut in spending, ask whose income it was. Then ask what they will stop buying."],
+      "end": 1
+    }
+  ]
+}

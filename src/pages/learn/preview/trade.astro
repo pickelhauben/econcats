@@ -1,0 +1,22 @@
+---
+// A pilot for /learn/basics/trade: not linked from anywhere, noindex, nothing stored.
+// To remove it, delete this file and src/lessons/pilots/trade. The shared parts are in src/lessons/kit.
+import Lesson from '../../../lessons/kit/Lesson.astro';
+import story from '../../../lessons/pilots/trade/story.json';
+import { still } from '../../../lessons/pilots/trade/lesson.js';
+import { sums, frontier, split, day, total, swap, gain, n1 } from '../../../lessons/pilots/trade/model.js';
+const more = (x: number) => (x > 0 ? `${n1(x)} more` : x < 0 ? `${n1(-x)} fewer` : 'the same');
+const tables = [
+  { name: 'The most bread for each amount of soup', head: ['Pots', 'Loaves', 'Who cooks'], rows: [0, 4, 8, 12, 16, 20, 24].map((p) => [p, n1(frontier(p)), p === 0 ? 'No one' : p <= 8 ? 'Ben' : `Ben 8, Ana ${p - 8}`]) },
+  { name: 'Eight pots, split different ways', head: ['Ben cooks', 'Ana cooks', 'Loaves together'], rows: [0, 2, 4, 6, 8].map((k) => { const { a, b } = split(k); return [k, 8 - k, n1(total(day(a, b)).loaves)]; }) },
+  { name: 'Four pots for bread, compared with the even split', head: ['Loaves for a pot', 'Ana has', 'Ben has', 'Ana', 'Ben'], rows: [1, 1.25, 1.5, 1.75, 2].map((p) => [p, n1(swap(p).ana.loaves), n1(swap(p).ben.loaves), more(gain(p).ana), more(gain(p).ben)]) },
+];
+const terms = [['Opportunity cost', 'What you give up to get something. A pot of soup costs Ana {costA} loaves.'], ['Absolute advantage', 'Making more in the same time. Ana has it in both jobs.'], ['Comparative advantage', 'Giving up less to make something. Ben has it in soup, and Ana has it in bread.'], ['Production possibilities', 'The line that shows the most of one thing you can make for each amount of another.']];
+const next = [{ label: 'The current Trade lesson', link: '/learn/basics/trade' }, { label: 'International trade on the map', link: '/learn/world-of-economics#trade' }, { label: 'Absolute and Comparative Advantage, OpenStax', link: 'https://openstax.org/books/principles-economics-3e/pages/33-1-absolute-and-comparative-advantage' }];
+---
+<Lesson {story} {sums} {tables} {terms} {next} title="Trade" question="Why trade if you’re better at everything?" description="A pilot lesson from EconCats. Ana is faster at every job in the kitchen, so why should she trade with Ben?" chart={still()} standards="Supports parts of benchmarks 9.H.3 and 9.H.4 in the 2025 national standards for economics, grades K–12. 9.H.3 is about countries, and this lesson uses two people." />
+<script>
+  import { mount } from '../../../lessons/kit/story.js';
+  import lesson from '../../../lessons/pilots/trade/lesson.js';
+  mount(lesson);
+</script>
