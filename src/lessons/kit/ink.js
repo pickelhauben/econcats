@@ -8,6 +8,7 @@ float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ha
 float fbm(vec2 p){return noise(p)*.5+noise(p*2.1+7.)*.3+noise(p*4.3+3.)*.2;}`;
 /* Pencil over quiet colour, after Sketch Design System 0.1.0, version C. The point meets the paper's tooth: pressure decides how far
    down the grain the lead reaches. One tile is 62.5 mm of paper and the open book is 320 mm wide, so a tile is .39 of a page. */
+const NOFEET = new Float32Array(12);
 const LEAD = `
 uniform sampler2D uTooth;const float TILE=.39;const vec3 GRAPHITE=vec3(.204,.204,.220),SHEET=vec3(.968,.951,.910);
 float lead(vec2 at,float p){float h=texture(uTooth,at/TILE).r,w=smoothstep(-.3,.3,h-(.82-.78*p));return p<.01?0.:w*clamp(.42+.62*p,0.,1.);}`;
@@ -31,17 +32,17 @@ const SURF_V = `#version 300 es
 precision highp float;
 layout(location=0) in vec3 aPos;layout(location=1) in vec3 aNor;layout(location=2) in vec2 aUv;layout(location=3) in vec3 aCol;layout(location=4) in vec3 aKind;
 uniform mat4 uVP,uSun;${PART}${LEAF}
-out vec3 vPos,vNor,vCol;out vec2 vUv;out vec4 vSun;flat out vec2 vKind;flat out vec4 vTint,vSet;
+out vec3 vPos,vNor,vCol;out vec2 vUv;out vec4 vSun;out float vDeep;flat out vec2 vKind;flat out vec4 vTint,vSet;
 void main(){
   mat4 M=aKind.x<-.5?softM(aKind.z,aKind.y):partM(aKind.z);vec4 w=M*vec4(aPos,1);vec3 n=mat3(M)*aNor;
   if(aKind.x>8.5){w=vec4(leaf(aPos),1);vec4 q=uLeaf[int(aPos.x*24.+.5)];n=vec3(q.zw,0);}
   vPos=w.xyz;vNor=n;vCol=aCol;vUv=aUv*vec2(length(M[0].xyz),length(M[1].xyz));vKind=aKind.x<-.5?vec2(-1,0):aKind.xy;vTint=px(aKind.z,3);vSet=px(aKind.z,4);
-  vSun=uSun*w;gl_Position=uVP*w;
+  vDeep=aKind.x<-.5?clamp(-1.-aKind.x,0.,1.):0.;vSun=uSun*w;gl_Position=uVP*w;
 }`;
 const SURF_F = `#version 300 es
 precision highp float;precision highp sampler2DShadow;
-in vec3 vPos,vNor,vCol;in vec2 vUv;in vec4 vSun;flat in vec2 vKind;flat in vec4 vTint,vSet;
-uniform sampler2DShadow uShade;uniform vec3 uEye;uniform float uTime,uTexel;uniform vec4 uGlow,uGlow2;uniform float uGap,uFine,uDusk;out vec4 o;
+in vec3 vPos,vNor,vCol;in vec2 vUv;in vec4 vSun;in float vDeep;flat in vec2 vKind;flat in vec4 vTint,vSet;
+uniform sampler2DShadow uShade;uniform vec3 uEye;uniform float uTime,uTexel;uniform vec4 uGlow,uGlow2;uniform float uGap,uFine,uDusk;uniform vec4 uFeet[3];out vec4 o;
 ${NOISE}${LEAD}${HATCH}
 float shadow(float spread){
   vec3 p=vSun.xyz/vSun.w*.5+.5;if(p.z>1.||p.x<0.||p.x>1.||p.y<0.||p.y>1.)return 0.;p.z-=.0022;float s=0.;
@@ -59,12 +60,30 @@ float window(vec3 p){
 }
 float strokes(float c,float w){float f=abs(fract(c)-.5)*2.,a=fwidth(c)*2.;float cover=smoothstep(1.-w-a,1.-w+a,f);return mix(cover,w,smoothstep(.5,1.1,a));}
 float seg(vec2 p,vec2 a,vec2 b){vec2 d=b-a;float h=clamp(dot(p-a,d)/max(dot(d,d),1e-5),0.,1.);return length(p-a-d*h);}
+/* A coat in coloured pencil. The form comes first: light side, core shadow, light thrown back by the page, dark folds. The pencil then follows it:
+   where light falls the point barely presses and the paper's tooth stays bare, and in the shade it fills the paper, crosses over and ends in graphite. */
+vec3 coat(vec3 c,vec3 N,vec3 V,float ink){
+  vec3 L=normalize(vec3(-.62,.60,.50));float l=dot(N,L),sh=shadow(1.4)*smoothstep(.0,.25,l),deep=vDeep,rim=1.-max(dot(N,V),0.);
+  float lit=smoothstep(-.25,.95,l)*(1.-.45*sh)*(1.-.75*deep),shade=clamp(1.-lit*1.12,0.,1.),bounce=smoothstep(.1,-.8,N.y)*(1.-deep)*.35;
+  float pale=smoothstep(.55,.86,dot(c,vec3(.3,.55,.15)));vec2 q=vUv+.004*vec2(noise(vUv*38.),noise(vUv*38.+7.));
+  vec3 own=mix(vec3(dot(c,vec3(.3,.55,.15))),c,.94),dark=mix(own*own*vec3(.66,.60,.70),own*vec3(.60,.57,.62),pale);
+  vec3 body=mix(own,dark,smoothstep(.30,1.,shade)*.72);body+=vec3(.16,.12,.07)*bounce*shade;
+  float t1=texture(uTooth,vUv/.17).r,t2=texture(uTooth,vUv/.31+.37).r,tooth=t1*.6+t2*.4;
+  float press=mix(.50,1.02,shade)+.16*pow(rim,2.)-.18*smoothstep(.8,1.,lit);press=mix(press,.35+.6*shade,pale*.6);
+  float grain=smoothstep(-.34,.30,press-(1.-tooth)*1.02+.02);
+  float patch0=smoothstep(.38,.62,noise(vUv*4.+3.)),bare=mix(hatch(q,61.,uGap*1.0,.8-.35*shade),hatch(q,43.,uGap*1.1,.8-.35*shade),patch0)*(1.-shade*.9);
+  vec3 r=mix(mix(SHEET,own,.30),body,mix(mix(.9,1.,shade),clamp(grain,0.,1.)*(1.-.42*bare),uFine));
+  float a=mix(hatch(q+.11,58.,uGap*1.05,.2+shade*.7),hatch(q+.17,41.,uGap*1.15,.2+shade*.7),patch0)*smoothstep(.12,.55,shade+.25*(noise(vUv*7.)-.5)),b=hatch(q+.31,22.,uGap*1.1,smoothstep(.50,1.,shade)),g=hatch(q+.53,66.,uGap*1.0,smoothstep(.62,1.05,shade+deep*.25));
+  r=mix(r,dark,(a*mix(.22,.50,shade)+b*.34)*uFine*mix(1.,.6,pale));r=mix(r,GRAPHITE,g*.46*ink*uFine);
+  return r*(1.-.30*deep*deep);
+}
 void main(){
   float kind=vKind.x,lamp=0.;vec3 N=normalize(vNor),V=normalize(uEye-vPos);if(dot(N,V)<0.)N=-N;
   vec3 c=vCol;
-  if(kind<.5){ // a model: quiet colour says who it is, light says which way each face turns, pencil only where it turns away
+  if(kind<-.5){c=coat(vCol,N,V,vSet.x);}
+  else if(kind<.5){ // a model: quiet colour says who it is, light says which way each face turns, pencil only where it turns away
     float ink=vSet.x,wash=max(vTint.a*vKind.y,0.);vec3 L=normalize(vec3(-.55,.62,.56));float light=dot(N,L)*.5+.5,sh=shadow(1.4)*step(.02,dot(N,vec3(-.39,.87,-.3)));
-    c=mix(vec3(dot(c,vec3(.3,.55,.15))),c,.8);c=mix(c,vTint.rgb,wash*.85);c=mix(SHEET,c,mix(.36,.94,ink));if(kind<-.5){vec2 q=vUv+.05*vec2(noise(vUv*22.),0);c=mix(c,SHEET,(hatch(q,64.,uGap*.62,.35+.5*smoothstep(.35,.95,light))*.30+.10*smoothstep(.6,1.,light))*smoothstep(.12,.30,dot(c,vec3(.33)))*uFine);} /* a coat is coloured pencil: the paper shows between the strokes where the light falls */vec3 own=c;
+    c=mix(vec3(dot(c,vec3(.3,.55,.15))),c,.8);c=mix(c,vTint.rgb,wash*.85);c=mix(SHEET,c,mix(.36,.94,ink));vec3 own=c;
     c*=mix(vec3(.77,.76,.81),vec3(1.01,1.,.985),smoothstep(.22,.8,light));c*=1.-.13*sh;
     float t=(smoothstep(.72,.2,light)*.85+sh*.3)*mix(.3,1.,ink);
     float a=hatch(vUv,58.,uGap,t);a=max(a,hatch(vUv+.31,86.,uGap*.7,smoothstep(.66,1.1,t)));
@@ -75,6 +94,7 @@ void main(){
     float x=abs(vPos.x),sh=shadow(3.4),wn=window(vPos)*(1.-uDusk*.8);vec2 q=vPos.xz;c=SHEET*(1.+(texture(uTooth,q/TILE).r-.5)*.026);
     if(kind<8.5)c*=1.-.4*exp(-x/.02)-.1*exp(-x/.09);
     c*=mix(vec3(1),vec3(.905,.89,.87),wn*(1.-sh*.4));c*=mix(vec3(1),vec3(.88,.865,.85),sh);
+    float feet=0.;for(int i=0;i<3;i++){vec2 d=(q-uFeet[i].xy)/max(uFeet[i].z,1e-4);feet=max(feet,uFeet[i].w*exp(-dot(d,d)*1.6));}c*=mix(vec3(1),vec3(.60,.565,.56),feet);sh=max(sh,feet*1.1); // where something soft and heavy sits, the page goes dark under it
     c=mix(c,GRAPHITE,hatch(vec2(q.x,-q.y),58.,uGap*1.15,sh*.7)*.5*mix(.6,1.,uFine));c*=.94+.06*clamp(N.y,0.,1.);
     float g=exp(-seg(q,vec2(uGlow.x,uGlow.z),vec2(uGlow.y,uGlow.z))*8.5)*uGlow.w*(1.-sh*.35),k=exp(-seg(q,vec2(uGlow2.x,uGlow2.z),vec2(uGlow2.y,uGlow2.z))*8.5)*uGlow2.w;
     c=mix(c,vec3(1.,mix(.54,.72,uDusk),mix(.22,.38,uDusk)),g*mix(.42,.6,uDusk));lamp=g*uDusk*.75;c=mix(c,vec3(.36,.68,.5),k*.36);
@@ -154,15 +174,15 @@ void main(){ // aP: point and part. aN: normal and share of the next part. aPen:
   bool end=(gl_VertexID&2)!=0;float side=(gl_VertexID&1)!=0?1.:-1.;vec3 o=end?ob:oa;vec4 C=end?B:A;float press=end?pb:pa;
   // the hand: slow changes of weight along the form, heavier where it turns from the light
   float slow=noise(o.xy*34.+o.z*21.+3.),fine=noise(o.xy*140.+o.z*90.),turned=clamp(.5-.5*dot(n,normalize(vec3(-.55,.62,.56))),0.,1.);
-  float w=uPen*aPen.x*mix(.5,1.,set.x)*(.62+.5*slow+.2*fine)*(1.+turned*.45)*mix(.45,1.,press);vPress=(.66+.36*slow+turned*.22)*mix(.5,1.,set.x)*press*thin;
+  float w=uPen*aPen.x*mix(.5,1.,set.x)*(.50+.42*slow+.22*fine)*(.72+turned*.85)*mix(.45,1.,press);vPress=(.46+.34*slow+turned*.24)*mix(.5,1.,set.x)*press*thin;
   vec2 off=vec2(noise(o.xy*60.+o.z*40.)-.5,noise(o.yx*60.+o.z*40.+9.)-.5)*uPen*1.1;
-  if(uLoose>.5){if(set.x<.5||aPen.y>.5)return;w*=.55;vPress*=.85*smoothstep(.40,.62,noise(o.xy*22.+o.z*14.+5.));off=vec2(noise(o.xy*26.+o.z*17.)-.5,noise(o.yx*26.+o.z*17.+4.)-.5)*uPen*8.;}
-  vInk=w*.5;vSide=side*(w*.5+.75);vShow=set.w;vAt=vec2(o.x+o.z*.8,o.y)*2.4+m*vSide*2.4/uUnit;
+  if(uLoose>.5){if(set.x<.5||aPen.y>.5)return;float h=uLoose*13.;w*=.6;vPress*=.62*smoothstep(.40,.66,noise(o.xy*5.5+o.z*4.+h));off=vec2(noise(o.xy*7.+o.z*5.+h)-.5,noise(o.yx*7.+o.z*5.+4.+h)-.5)*uPen*7.;}
+  vInk=w*.5;vSide=side*(w*.5+.75);vShow=set.w;vAt=vec2(o.x+o.z*.8,o.y)*1.5+m*vSide*1.5/uUnit;
   vec2 z=off+m*vSide+d*(end?1.:-1.)*min(w*.3,l*.5+.3);gl_Position=vec4(C.xy+z/uRes*C.w,C.z-.00012*C.w,C.w);
 }`;
 const SOFT_F = `#version 300 es
 precision highp float;in float vSide,vInk,vPress;in vec2 vAt;flat in float vShow;out vec4 o;${LEAD}
-void main(){float e=clamp(vInk+.6-abs(vSide),0.,1.),k=e*lead(vAt,vPress)*vShow;if(k<.02)discard;o=vec4(GRAPHITE*.92,k);}`;
+void main(){float e=clamp(vInk+.6-abs(vSide),0.,1.),k=e*mix(lead(vAt,vPress),clamp(vPress*.85,0.,1.),.5)*vShow;if(k<.02)discard;o=vec4(GRAPHITE*.92,k);}`;
 const DARK_V = `#version 300 es
 precision highp float;layout(location=0) in vec3 aPos;layout(location=4) in vec3 aKind;uniform mat4 uSun;${PART}${LEAF}
 void main(){vec4 w=aKind.x>8.5?vec4(leaf(aPos),1):(aKind.x<-.5?softM(aKind.z,aKind.y):partM(aKind.z))*vec4(aPos,1);gl_Position=(aKind.x>1.5&&aKind.x<2.5)?vec4(2,2,2,1):uSun*w;}`;
@@ -218,7 +238,7 @@ export function createInk(canvas, mesh, parts, onReady) {
   pic.onload = () => { if (gl.isContextLost()) return; gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tooth); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, pic); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); onReady?.(); }; pic.src = toothSrc;
   gl.enable(gl.DEPTH_TEST);
   return {
-    draw({ vp, eye, leaf, time, glow, glow2, pen, unit, dusk = 0 }) {
+    draw({ vp, eye, leaf, time, glow, glow2, pen, unit, feet, dusk = 0 }) {
       gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tooth);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 5, count, gl.RGBA, gl.FLOAT, parts);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, null);
@@ -229,7 +249,7 @@ export function createInk(canvas, mesh, parts, onReady) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0.845 * (1 - 0.2 * dusk), 0.79 * (1 - 0.248 * dusk), 0.7 * (1 - 0.2 * dusk), 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.bindTexture(gl.TEXTURE_2D, shade);
       gl.useProgram(surf.p); gl.uniformMatrix4fv(surf.u('uVP'), false, vp); gl.uniformMatrix4fv(surf.u('uSun'), false, SUN); gl.uniform1i(surf.u('uParts'), 0); gl.uniform1i(surf.u('uShade'), 1);
-      gl.uniform3fv(surf.u('uEye'), eye); gl.uniform1f(surf.u('uTime'), time); gl.uniform1f(surf.u('uTexel'), 1 / Z); gl.uniform4fv(surf.u('uGlow'), glow); gl.uniform4fv(surf.u('uGlow2'), glow2); gl.uniform4fv(surf.u('uLeaf'), leaf); gl.uniform1i(surf.u('uTooth'), 2); gl.uniform1f(surf.u('uDusk'), dusk); gl.uniform1f(surf.u('uFine'), Math.min(1, Math.max(0.5, unit / 520))); gl.uniform1f(surf.u('uGap'), Math.max(0.0046, 3.5 / unit));
+      gl.uniform3fv(surf.u('uEye'), eye); gl.uniform1f(surf.u('uTime'), time); gl.uniform1f(surf.u('uTexel'), 1 / Z); gl.uniform4fv(surf.u('uGlow'), glow); gl.uniform4fv(surf.u('uGlow2'), glow2); gl.uniform4fv(surf.u('uLeaf'), leaf); gl.uniform1i(surf.u('uTooth'), 2); gl.uniform4fv(surf.u('uFeet'), feet ?? NOFEET); gl.uniform1f(surf.u('uDusk'), dusk); gl.uniform1f(surf.u('uFine'), Math.min(1, Math.max(0.5, unit / 520))); gl.uniform1f(surf.u('uGap'), Math.max(0.0046, 3.5 / unit));
       gl.drawElements(gl.TRIANGLES, S.n, gl.UNSIGNED_INT, 0);
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
       gl.useProgram(line.p); gl.uniformMatrix4fv(line.u('uVP'), false, vp); gl.uniform3fv(line.u('uEye'), eye); gl.uniform2f(line.u('uRes'), canvas.width / 2, canvas.height / 2); gl.uniform1f(line.u('uPen'), pen); gl.uniform1i(line.u('uParts'), 0); gl.uniform1i(line.u('uTooth'), 2); gl.uniform1f(line.u('uUnit'), unit * canvas.width / canvas.clientWidth);

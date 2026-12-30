@@ -41,7 +41,7 @@ export function createStage(canvas, { build, pose, calm, onPlace }) {
     lean = lean.map((x, i) => mix(x, leanTo[i], 1 - Math.exp(-dt * 5)));
     const p = (cam.pitch + lean[1] * 2.2) * Math.PI / 180, y = lean[0] * 0.055 + cam.turn, d = cam.dist, eye = [cam.at[0] + d * Math.cos(p) * Math.sin(y), cam.at[1] + d * Math.sin(p), cam.at[2] + d * Math.cos(p) * Math.cos(y)];
     const f = 1 / Math.tan(FOV / 2), n = 0.3, far = 32, vp = mul(new Float32Array([f * H / W, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + n) / (n - far), -1, 0, 0, 2 * far * n / (n - far), 0]), look(eye, cam.at)), unit = f * H / 2 / d;
-    ink.draw({ vp, eye, leaf, time: clock, glow: frame.glow, glow2: frame.glow2, dusk: frame.dusk, pen: clamp(unit / 640 * 1.75, want.slim ? 0.62 : 0.95, 2.6) * dpr, unit });
+    ink.draw({ feet: frame.feet, vp, eye, leaf, time: clock, glow: frame.glow, glow2: frame.glow2, dusk: frame.dusk, pen: clamp(unit / 640 * 1.75, want.slim ? 0.62 : 0.95, 2.6) * dpr, unit });
     onPlace({ ...frame, place: (m) => place(m, vp), unit, pitch: p, eye });
     return Math.abs(cam.pitch - to.pitch) + Math.abs(cam.turn - to.turn) + Math.abs(cam.dist - to.dist) + Math.hypot(...cam.at.map((x, i) => x - to.at[i])) + Math.hypot(lean[0] - leanTo[0], lean[1] - leanTo[1]) > 0.004;
   }

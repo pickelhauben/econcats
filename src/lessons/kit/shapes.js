@@ -119,9 +119,9 @@ export function builder() {
     for (const s of [-1, 1]) { const a = [s * 0.0128, n - 0.0085, 0.001], up = s > 0 && hold, e = [s * 0.0205, up ? 0.046 : 0.042, 0.005], w = up ? [s * 0.0185, 0.0505, 0.0185] : [s * 0.0165, 0.034, 0.0165]; rod(a, e, 0.0041, { c: coat }); ball(...e, 0.0042, { c: coat, n: 8, ink: 0.5 }); rod(e, w, 0.0036, { c: coat }); ball(...w, 0.004, { c: skin, n: 8 }); }
   };
   /** A soft body: smooth points that can follow two parts. follow(i) gives [part, share of the next part]. Its outline is found while drawing. */
-  const flesh = ({ p, n, c, tris, uv, follow = () => [part, 0], ink = 1 }) => {
+  const flesh = ({ p, n, c, o, tris, uv, follow = () => [part, 0], ink = 1 }) => {
     const at3 = (a, i) => [a[i * 3], a[i * 3 + 1], a[i * 3 + 2]], base = surf.length / 14, N = p.length / 3;
-    for (let i = 0; i < N; i++) { const [k, w] = follow(i); surf.push(...at3(p, i), ...at3(n, i), ...uv(i), ...at3(c, i), -1, w, k); }
+    for (let i = 0; i < N; i++) { const [k, w] = follow(i); surf.push(...at3(p, i), ...at3(n, i), ...uv(i), ...at3(c, i), -1 - (o ? o[i] : 0), w, k); } // o: how deep in a fold the point lies
     for (let i = 0; i < tris.length; i += 3) { const T3 = [tris[i], tris[i + 1], tris[i + 2]]; si.push(...T3.map((k) => k + base)); if (ink) { const f = T3.map(follow); soft.push(...T3.flatMap((k, j) => [...at3(p, k), f[j][0]]), ...T3.flatMap((k, j) => [...at3(n, k), f[j][1]]), ink, 0); } }
   };
   const vertexIn = (k, p, n, uv, c, kind, mask) => { surf.push(...p, ...n, ...uv, ...c, kind, mask, k); return surf.length / 14 - 1; }, tri = (...i) => si.push(...i);

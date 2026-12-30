@@ -51,7 +51,7 @@ function facts(t) {
   return { d, T, joined: t.join > 0.5 };
 }
 /** Where each cat sits: in the street, beside two separate kitchens, and out of the way of the shared table. [x, z] */
-const SEATS = { A: [[0.05, -0.33], [-0.3, -0.42], [-0.22, -0.42]], C: [[0.25, -0.3], [0.6, -0.42], [-0.5, -0.42]], B: [[0.45, -0.34], [0.84, -0.4], [-0.78, -0.42]] };
+const SEATS = { A: [[0.05, -0.33], [-0.3, -0.42], [-0.22, -0.42]], C: [[0.25, -0.3], [0.625, -0.42], [-0.5, -0.42]], B: [[0.45, -0.34], [0.84, -0.4], [-0.78, -0.42]] };
 const seat = (k, open, J) => { const [a, b, c] = SEATS[k]; return [mix(a[0], mix(b[0], c[0], J), open), mix(a[1], mix(b[1], c[1], J), open)]; };
 function pose({ t, put, S, stand, card, L, up }) {
   const open = S('open', t.open, 6), J = S('join', t.join, 9), lit = mix(1, 0.62, L), bare = t.bare > 0.5, hide = bare ? 0 : 1;
@@ -60,12 +60,14 @@ function pose({ t, put, S, stand, card, L, up }) {
   put('wallA', card(room), { ink: 0.85, tint: DAWN }); put('oven', card(room), { ink: 0.85, tint: FIRE }); put('wallB', card(room), { ink: 0.85, tint: DAWN });
   const who = (n, sx, x) => { const s = 2.75 * up; put(n, up < 0.02 ? NONE : mul(move(mix(sx, x, open), 0, mix(-0.4, -0.46, open)), move(0, 0, 0, 2.75, s, 2.75))); };
   who('ana', -0.33, mix(-0.55, 0.36, J)); who('ben', -0.12, mix(0.29, 0.72, J));
+  const feet = new Float32Array(12);
   // the three cats: they watch the pots, and are pleased when a swap or a split leaves everyone better off
   { const g = gain(t.price), glad = t.swap > 0.5 && g.ana > 0 && g.ben > 0 ? 1 : 0, sour = t.swap > 0.5 && (g.ana < 0 || g.ben < 0) ? 1 : 0, s = 0.55 * up, look = S('look', t.join > 0.5 ? 1 : t.b / 8, 4), nod = S('glad', glad, 6), wag = S('wag', glad ? 1 : sour ? -0.7 : 0, 3);
-    for (const k of ['A', 'B', 'C']) {
-      const [x, z] = seat(k, open, J), side = Math.max(-1, Math.min(1, (XR + 0.14 - x) * 4)) * open; // side: which way the shared table is
-      poseCat(put, k, up < 0.12 || (bare && open > 0.5) ? null : mul(mul(move(x, 0.001 + 0.012 * Math.sin(Math.min(1, Math.abs(x) / 0.6) * Math.PI), z), turnY(side * 0.2)), move(0, 0, 0, s)), { eyes: glad ? 'happy' : 'open', mouth: glad ? 'smile' : sour ? 'sad' : 'open', tail: wag * 9, head: [-4 * nod + (sour ? 4 : 0), side * 9 + (look - 0.5) * 8, nod * 4], look: [side * 0.7 + (look - 0.5) * 0.5, sour ? -0.5 : 0] });
-    }
+    ['A', 'B', 'C'].forEach((k, i) => {
+      const [x, z] = seat(k, open, J), gone = up < 0.12 || (bare && open > 0.5), side = Math.max(-1, Math.min(1, (XR + 0.14 - x) * 4)) * open; // side: which way the shared table is
+      feet.set([x + 0.012, z + 0.03, 0.12, gone ? 0 : 0.8 * up], i * 4);
+      poseCat(put, k, gone ? null : mul(mul(move(x, 0.001 + 0.012 * Math.sin(Math.min(1, Math.abs(x) / 0.6) * Math.PI), z), turnY(mix([0.42, -0.5, -0.18][i], side * 0.42, open))), move(0, 0, 0, s)), { eyes: glad ? 'happy' : 'open', mouth: glad ? 'smile' : sour ? 'sad' : 'open', tail: wag * 9, head: [-4 * nod + (sour ? 4 : 0), side * 9 + (look - 0.5) * 8, nod * 4], look: [side * 0.7 + (look - 0.5) * 0.5, sour ? -0.5 : 0] });
+    });
   }
   const shown = open * hide, XA = mix(XL, XR, J), an = (HOURS - t.a) * 4, bn = HOURS - t.b, away = t.swap * t.price * 4, given = t.swap * 4;
   const rack = room * (1 - J * 0.999); put('rackA', rack > 0.02 ? mul(stand, move(XA - STACK, 0, 0.03, 1, rack, 1)) : NONE, { ink: 0.7 }); put('rackB', rack > 0.02 ? mul(stand, move(XR - STACK, 0, 0.03, 1, rack, 1)) : NONE, { ink: 0.7 });
@@ -83,7 +85,7 @@ function pose({ t, put, S, stand, card, L, up }) {
   const str = ease(t.lines) * hide, z = 0.088, ax = mix(XL, XR + 8 * PW, J), by = 32 * U * J;
   put('strA', str > 0.01 ? line(stand, ax, 32 * U, ax + 16 * PW, 0, z, str) : NONE, { show: 1 - L }); put('strB', str > 0.01 ? line(stand, XR, by + 8 * U, XR + 8 * PW, by, z, str) : NONE, { show: 1 - L });
   const T = total(day(t.a, t.b)), bead = S('bead', t.join > 0.95 && t.show > 0.5 && !bare ? 1 : 0, 10); put('bead', bead > 0.02 ? mul(stand, move(XR + T.pots * PW, T.loaves * U, 0.09, bead)) : NONE, { show: 1 - L });
-  return { glow: [-0.2, -0.1, -0.44, room * 0.8], data: { ana: Math.round(an * 100) / 100, ben: Math.round(bn * 100) / 100, pots: Math.round(T.pots * 100) / 100, loaves: Math.round(T.loaves * 100) / 100, away: Math.round(away * 100) / 100 } };
+  return { feet, glow: [-0.2, -0.1, -0.44, room * 0.8], data: { ana: Math.round(an * 100) / 100, ben: Math.round(bn * 100) / 100, pots: Math.round(T.pots * 100) / 100, loaves: Math.round(T.loaves * 100) / 100, away: Math.round(away * 100) / 100 } };
 }
 
 const plane = (k) => draw({ k, top: TOP, x0: XR, ux: PW, uy: U });
@@ -148,7 +150,7 @@ export default {
     eye: { at: [0, 0.1, -0.42], pitch: 5, wide: 2.05, tall: 1.2 },
     close: [
       { name: 'Ana', at: (t) => [t.open > 0.5 ? mix(-0.55, 0.36, t.join) : -0.33, 0.17, -0.43], size: 0.3, turn: 9 }, { name: 'Ben', at: (t) => [t.open > 0.5 ? mix(0.29, 0.72, t.join) : -0.12, 0.17, -0.43], size: 0.3, turn: -9 },
-      ...[['A', 'The curious cat'], ['B', 'The scholar cat'], ['C', 'The sly cat']].map(([k, name]) => ({ name, at: (t) => { const [x, z] = seat(k, t.open, t.join); return [x, 0.09, z]; }, size: 0.24, turn: 8 })),
+      ...[['A', 'The curious cat'], ['B', 'The scholar cat'], ['C', 'The sly cat']].map(([k, name]) => ({ name, at: (t) => { const [x, z] = seat(k, t.open, t.join); return [x, 0.115, z]; }, size: 0.27, turn: 8 })),
       { name: 'The oven', when: (t) => t.open > 0.5, at: () => [-0.17, 0.13, -0.5], size: 0.26, turn: -8 }, { name: 'The bread', when: (t) => t.open > 0.5 && t.show, at: (t) => [mix(XL, XR, t.join) - STACK + 0.12, 0.3, -0.36], size: 0.46, turn: -8 },
     ],
   },
