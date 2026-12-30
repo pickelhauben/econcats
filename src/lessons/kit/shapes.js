@@ -9,7 +9,7 @@ const apply = (m, p, w = 1) => [0, 1, 2].map((r) => m[r] * p[0] + m[4 + r] * p[1
 
 /** Starts a mesh with the open book on its table already in it. Call done() to close it. */
 export function builder() {
-  const surf = [], si = [], line = [], li = []; let part = 0, names = {}, T = null, seed = 1, pen = 1;
+  const surf = [], si = [], line = [], li = [], soft = []; let part = 0, names = {}, T = null, seed = 1, pen = 1;
   const next = (name) => { names[name] = ++part; return part; };
   const at = (m, f) => { const was = T; T = was ? mul(was, m) : m; f(); T = was; };
   const vertex = (p, n, uv, c, kind, mask) => { if (T) { p = apply(T, p); n = unit(apply(T, n, 0)); } surf.push(...p, ...n, ...uv, ...c, kind, mask, part); return surf.length / 14 - 1; };
@@ -118,7 +118,19 @@ export function builder() {
     else { at(mul(move(0, h + 0.0006, -0.0014), turnX(-0.55)), () => lathe([[0.0157, -0.002], [0.0156, 0.003], [0.0145, 0.0083], [0.0115, 0.0128], [0, 0.0155]], { c: hair, n: 20, soft: 0.3 })); at(mul(move(0, h + 0.0048, -0.0012), turnX(-0.12)), () => lathe([[0.0158, 0], [0.0166, 0.0045], [0.0112, 0.0092], [0, 0.0102]], { c: hex('#7D8FA3'), n: 12, soft: 0.3 })); at(move(0, h + 0.0052, 0.0165), () => box(-0.009, 0, -0.004, 0.009, 0.0015, 0.006, { c: hex('#7D8FA3') })); }
     for (const s of [-1, 1]) { const a = [s * 0.0128, n - 0.0085, 0.001], up = s > 0 && hold, e = [s * 0.0205, up ? 0.046 : 0.042, 0.005], w = up ? [s * 0.0185, 0.0505, 0.0185] : [s * 0.0165, 0.034, 0.0165]; rod(a, e, 0.0041, { c: coat }); ball(...e, 0.0042, { c: coat, n: 8, ink: 0.5 }); rod(e, w, 0.0036, { c: coat }); ball(...w, 0.004, { c: skin, n: 8 }); }
   };
+  /** A soft body: smooth points that can follow two parts. follow(i) gives [part, share of the next part]. Its outline is found while drawing. */
+  const flesh = ({ p, n, c, tris, uv, follow = () => [part, 0], ink = 1 }) => {
+    const at3 = (a, i) => [a[i * 3], a[i * 3 + 1], a[i * 3 + 2]], base = surf.length / 14, N = p.length / 3;
+    for (let i = 0; i < N; i++) { const [k, w] = follow(i); surf.push(...at3(p, i), ...at3(n, i), ...uv(i), ...at3(c, i), -1, w, k); }
+    for (let i = 0; i < tris.length; i += 3) { const T3 = [tris[i], tris[i + 1], tris[i + 2]]; si.push(...T3.map((k) => k + base)); if (ink) { const f = T3.map(follow); soft.push(...T3.flatMap((k, j) => [...at3(p, k), f[j][0]]), ...T3.flatMap((k, j) => [...at3(n, k), f[j][1]]), ink, 0); } }
+  };
+  const vertexIn = (k, p, n, uv, c, kind, mask) => { surf.push(...p, ...n, ...uv, ...c, kind, mask, k); return surf.length / 14 - 1; }, tri = (...i) => si.push(...i);
+  /** A pencil line through points, pressed lightly at both ends. kind 1 is always there, 2 is fur at the edge, 3 fur on the coat. */
+  const drawn = (pts, { n = [0, 0, 1], w = 1, kind = 1, follow = [part, 0], ends = [0.25, 0.25], press = 1 } = {}) => {
+    const at = pts.length - 1, push = (k) => { const q = k / at, e = Math.min(1, q / 0.22), f = Math.min(1, (1 - q) / 0.22); return press * Math.min(ends[0] + (1 - ends[0]) * e, ends[1] + (1 - ends[1]) * f); };
+    for (let k = 0; k < at; k++) soft.push(...pts[k], follow[0], ...pts[k + 1], follow[0], 0, 0, 0, 0, ...n, follow[1], ...n, follow[1], at === 1 ? press : push(k), at === 1 ? press * 0.2 : push(k + 1), 0, 0, w, kind);
+  };
   const index = (a) => new Uint32Array(a);
-  const done = () => ({ surf: new Float32Array(surf), surfIndex: index(si), line: new Float32Array(line), lineIndex: index(li), names, count: part + 1 });
-  return { next, at, vertex, stroke, solid, box, lathe, ball, rod, house, person, hero, done, thin: (w, f) => { const was = pen; pen = w; f(); pen = was; } };
+  const done = () => ({ surf: new Float32Array(surf), surfIndex: index(si), line: new Float32Array(line), lineIndex: index(li), soft: new Float32Array(soft), names, count: part + 1 });
+  return { next, at, vertex, stroke, solid, box, lathe, ball, rod, house, person, hero, flesh, drawn, vertexIn, tri, done, thin: (w, f) => { const was = pen; pen = w; f(); pen = was; } };
 }

@@ -22,7 +22,8 @@ float hatch(vec2 at,float deg,float gap,float tone){ // short straight strokes, 
 const PART = `
 uniform highp sampler2D uParts;
 vec4 px(float b,int k){return texelFetch(uParts,ivec2(k,int(b+.5)),0);}
-mat4 partM(float b){return transpose(mat4(px(b,0),px(b,1),px(b,2),vec4(0,0,0,1)));}`;
+mat4 partM(float b){return transpose(mat4(px(b,0),px(b,1),px(b,2),vec4(0,0,0,1)));}
+mat4 softM(float b,float w){mat4 m=partM(b);return w<.004?m:m*(1.-w)+partM(b+1.)*w;} // a soft body's point follows its part and, by w, the next one`;
 const LEAF = `
 uniform vec4 uLeaf[25];
 vec3 leaf(vec3 p){vec4 q=uLeaf[int(p.x*24.+.5)];return vec3(q.xy,p.z);}`;
@@ -32,9 +33,9 @@ layout(location=0) in vec3 aPos;layout(location=1) in vec3 aNor;layout(location=
 uniform mat4 uVP,uSun;${PART}${LEAF}
 out vec3 vPos,vNor,vCol;out vec2 vUv;out vec4 vSun;flat out vec2 vKind;flat out vec4 vTint,vSet;
 void main(){
-  mat4 M=partM(aKind.z);vec4 w=M*vec4(aPos,1);vec3 n=mat3(M)*aNor;
+  mat4 M=aKind.x<-.5?softM(aKind.z,aKind.y):partM(aKind.z);vec4 w=M*vec4(aPos,1);vec3 n=mat3(M)*aNor;
   if(aKind.x>8.5){w=vec4(leaf(aPos),1);vec4 q=uLeaf[int(aPos.x*24.+.5)];n=vec3(q.zw,0);}
-  vPos=w.xyz;vNor=n;vCol=aCol;vUv=aUv*vec2(length(M[0].xyz),length(M[1].xyz));vKind=aKind.xy;vTint=px(aKind.z,3);vSet=px(aKind.z,4);
+  vPos=w.xyz;vNor=n;vCol=aCol;vUv=aUv*vec2(length(M[0].xyz),length(M[1].xyz));vKind=aKind.x<-.5?vec2(-1,0):aKind.xy;vTint=px(aKind.z,3);vSet=px(aKind.z,4);
   vSun=uSun*w;gl_Position=uVP*w;
 }`;
 const SURF_F = `#version 300 es
@@ -63,7 +64,7 @@ void main(){
   vec3 c=vCol;
   if(kind<.5){ // a model: quiet colour says who it is, light says which way each face turns, pencil only where it turns away
     float ink=vSet.x,wash=max(vTint.a*vKind.y,0.);vec3 L=normalize(vec3(-.55,.62,.56));float light=dot(N,L)*.5+.5,sh=shadow(1.4)*step(.02,dot(N,vec3(-.39,.87,-.3)));
-    c=mix(vec3(dot(c,vec3(.3,.55,.15))),c,.8);c=mix(c,vTint.rgb,wash*.85);c=mix(SHEET,c,mix(.36,.94,ink));vec3 own=c;
+    c=mix(vec3(dot(c,vec3(.3,.55,.15))),c,.8);c=mix(c,vTint.rgb,wash*.85);c=mix(SHEET,c,mix(.36,.94,ink));if(kind<-.5){vec2 q=vUv+.05*vec2(noise(vUv*22.),0);c=mix(c,SHEET,(hatch(q,64.,uGap*.62,.35+.5*smoothstep(.35,.95,light))*.30+.10*smoothstep(.6,1.,light))*smoothstep(.12,.30,dot(c,vec3(.33)))*uFine);} /* a coat is coloured pencil: the paper shows between the strokes where the light falls */vec3 own=c;
     c*=mix(vec3(.77,.76,.81),vec3(1.01,1.,.985),smoothstep(.22,.8,light));c*=1.-.13*sh;
     float t=(smoothstep(.72,.2,light)*.85+sh*.3)*mix(.3,1.,ink);
     float a=hatch(vUv,58.,uGap,t);a=max(a,hatch(vUv+.31,86.,uGap*.7,smoothstep(.66,1.1,t)));
@@ -128,9 +129,43 @@ void main(){
 const LINE_F = `#version 300 es
 precision highp float;in float vSide,vAlong,vInk;in vec2 vAt;flat in float vSeed,vPress;flat in vec4 vSet;out vec4 o;${LEAD}
 void main(){float e=clamp(vInk+.6-abs(vSide),0.,1.),t=smoothstep(-.02,.14,vAlong)*smoothstep(1.02,.8,vAlong),p=vPress*mix(.55,1.,t)*(.9+.2*sin(vAlong*5.+vSeed*40.));float k=e*lead(vAt,p)*vSet.w;if(k<.02)discard;o=vec4(GRAPHITE*.92,k);}`;
+/* Soft bodies (the cats) get their outline from the smooth form instead of from edges: every triangle the outline crosses adds one short piece,
+   and neighbours meet exactly, so it reads as one pencil line. The same strip also draws given lines (lids, mouths) and short fur strokes. */
+const SOFT_V = `#version 300 es
+precision highp float;
+layout(location=0) in vec4 aP0;layout(location=1) in vec4 aP1;layout(location=2) in vec4 aP2;layout(location=3) in vec4 aN0;layout(location=4) in vec4 aN1;layout(location=5) in vec4 aN2;layout(location=6) in vec2 aPen;
+uniform mat4 uVP;uniform vec3 uEye;uniform vec2 uRes;uniform float uPen,uUnit,uLoose;${NOISE}${PART}
+out float vSide,vInk,vPress;out vec2 vAt;flat out float vShow;
+void main(){ // aP: point and part. aN: normal and share of the next part. aPen: width, kind (0 outline, 1 given line, 2 fur at the edge, 3 fur on the coat)
+  gl_Position=vec4(2,2,2,1);vShow=0.;vec4 set=px(aP0.w,4);if(set.w<.02)return;
+  mat4 M0=softM(aP0.w,aN0.w),M1=softM(aP1.w,aN1.w);vec3 p0=(M0*vec4(aP0.xyz,1)).xyz,p1=(M1*vec4(aP1.xyz,1)).xyz,a,b,oa,ob,n0=normalize(mat3(M0)*aN0.xyz),n;float pa=1.,pb=1.,thin=1.;
+  if(aPen.y<.5){
+    mat4 M2=softM(aP2.w,aN2.w);vec3 p2=(M2*vec4(aP2.xyz,1)).xyz,n1=normalize(mat3(M1)*aN1.xyz),n2=normalize(mat3(M2)*aN2.xyz);
+    float g0=dot(n0,uEye-p0),g1=dot(n1,uEye-p1),g2=dot(n2,uEye-p2);bool s0=g0>0.,s1=g1>0.,s2=g2>0.;if(s0==s1&&s1==s2)return;
+    vec3 q0,q1,q2,r0,r1,r2;float h0,h1,h2;
+    if(s1==s2){q0=p0;q1=p1;q2=p2;r0=aP0.xyz;r1=aP1.xyz;r2=aP2.xyz;h0=g0;h1=g1;h2=g2;}else if(s0==s2){q0=p1;q1=p2;q2=p0;r0=aP1.xyz;r1=aP2.xyz;r2=aP0.xyz;h0=g1;h1=g2;h2=g0;}else{q0=p2;q1=p0;q2=p1;r0=aP2.xyz;r1=aP0.xyz;r2=aP1.xyz;h0=g2;h1=g0;h2=g1;}
+    float t=h0/(h0-h1),u=h0/(h0-h2);a=mix(q0,q1,t);b=mix(q0,q2,u);oa=mix(r0,r1,t);ob=mix(r0,r2,u);n=normalize(n0+n1+n2);
+  }else{
+    a=p0;b=p1;oa=aP0.xyz;ob=aP1.xyz;n=n0;pa=aN2.x;pb=aN2.y;
+    if(aPen.y>1.5){float f=dot(n0,normalize(uEye-p0));if(uLoose>.5||(aPen.y<2.5?abs(f-.04)>.2:f<.35))return;thin=aPen.y<2.5?1.:smoothstep(.35,.6,f);}
+  }
+  vec4 A=uVP*vec4(a,1),B=uVP*vec4(b,1);if(A.w<.01||B.w<.01)return;
+  vec2 p=A.xy/A.w*uRes,q=B.xy/B.w*uRes,d=q-p;float l=length(d);if(l<1e-4)return;d/=l;vec2 m=vec2(-d.y,d.x);
+  bool end=(gl_VertexID&2)!=0;float side=(gl_VertexID&1)!=0?1.:-1.;vec3 o=end?ob:oa;vec4 C=end?B:A;float press=end?pb:pa;
+  // the hand: slow changes of weight along the form, heavier where it turns from the light
+  float slow=noise(o.xy*34.+o.z*21.+3.),fine=noise(o.xy*140.+o.z*90.),turned=clamp(.5-.5*dot(n,normalize(vec3(-.55,.62,.56))),0.,1.);
+  float w=uPen*aPen.x*mix(.5,1.,set.x)*(.62+.5*slow+.2*fine)*(1.+turned*.45)*mix(.45,1.,press);vPress=(.66+.36*slow+turned*.22)*mix(.5,1.,set.x)*press*thin;
+  vec2 off=vec2(noise(o.xy*60.+o.z*40.)-.5,noise(o.yx*60.+o.z*40.+9.)-.5)*uPen*1.1;
+  if(uLoose>.5){if(set.x<.5||aPen.y>.5)return;w*=.55;vPress*=.85*smoothstep(.40,.62,noise(o.xy*22.+o.z*14.+5.));off=vec2(noise(o.xy*26.+o.z*17.)-.5,noise(o.yx*26.+o.z*17.+4.)-.5)*uPen*8.;}
+  vInk=w*.5;vSide=side*(w*.5+.75);vShow=set.w;vAt=vec2(o.x+o.z*.8,o.y)*2.4+m*vSide*2.4/uUnit;
+  vec2 z=off+m*vSide+d*(end?1.:-1.)*min(w*.3,l*.5+.3);gl_Position=vec4(C.xy+z/uRes*C.w,C.z-.00012*C.w,C.w);
+}`;
+const SOFT_F = `#version 300 es
+precision highp float;in float vSide,vInk,vPress;in vec2 vAt;flat in float vShow;out vec4 o;${LEAD}
+void main(){float e=clamp(vInk+.6-abs(vSide),0.,1.),k=e*lead(vAt,vPress)*vShow;if(k<.02)discard;o=vec4(GRAPHITE*.92,k);}`;
 const DARK_V = `#version 300 es
 precision highp float;layout(location=0) in vec3 aPos;layout(location=4) in vec3 aKind;uniform mat4 uSun;${PART}${LEAF}
-void main(){vec4 w=aKind.x>8.5?vec4(leaf(aPos),1):partM(aKind.z)*vec4(aPos,1);gl_Position=(aKind.x>1.5&&aKind.x<2.5)?vec4(2,2,2,1):uSun*w;}`;
+void main(){vec4 w=aKind.x>8.5?vec4(leaf(aPos),1):(aKind.x<-.5?softM(aKind.z,aKind.y):partM(aKind.z))*vec4(aPos,1);gl_Position=(aKind.x>1.5&&aKind.x<2.5)?vec4(2,2,2,1):uSun*w;}`;
 const DARK_F = `#version 300 es
 precision mediump float;void main(){}`;
 
@@ -159,7 +194,7 @@ export function createInk(canvas, mesh, parts, onReady) {
     gl.linkProgram(p); const at = {};
     return { p, u: (n) => (at[n] ??= gl.getUniformLocation(p, n)) };
   };
-  const surf = program(SURF_V, SURF_F), line = program(LINE_V, LINE_F), dark = program(DARK_V, DARK_F);
+  const surf = program(SURF_V, SURF_F), line = program(LINE_V, LINE_F), dark = program(DARK_V, DARK_F), soft = mesh.soft?.length ? program(SOFT_V, SOFT_F) : null;
   const vao = (data, index, sizes) => {
     const a = gl.createVertexArray(); gl.bindVertexArray(a);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
@@ -169,6 +204,7 @@ export function createInk(canvas, mesh, parts, onReady) {
     return { a, n: index.length };
   };
   const S = vao(mesh.surf, mesh.surfIndex, [3, 3, 2, 3, 3]), L = vao(mesh.line, mesh.lineIndex, [3, 3, 3, 3, 4, 2]);
+  const softs = soft && (() => { const a = gl.createVertexArray(); gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, mesh.soft, gl.STATIC_DRAW); [4, 4, 4, 4, 4, 4, 2].forEach((n, i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 104, i * 16); gl.vertexAttribDivisor(i, 1); }); return { a, n: mesh.soft.length / 26 }; })();
   const count = parts.length / 20, tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, 5, count);
   for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
@@ -198,6 +234,10 @@ export function createInk(canvas, mesh, parts, onReady) {
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
       gl.useProgram(line.p); gl.uniformMatrix4fv(line.u('uVP'), false, vp); gl.uniform3fv(line.u('uEye'), eye); gl.uniform2f(line.u('uRes'), canvas.width / 2, canvas.height / 2); gl.uniform1f(line.u('uPen'), pen); gl.uniform1i(line.u('uParts'), 0); gl.uniform1i(line.u('uTooth'), 2); gl.uniform1f(line.u('uUnit'), unit * canvas.width / canvas.clientWidth);
       gl.bindVertexArray(L.a); if (unit > 320) gl.drawElementsInstanced(gl.TRIANGLES, L.n, gl.UNSIGNED_INT, 0, 2); /* the loose second stroke is thinner than a pixel on a phone */ else gl.drawElements(gl.TRIANGLES, L.n, gl.UNSIGNED_INT, 0);
+      if (soft) {
+        gl.useProgram(soft.p); gl.uniformMatrix4fv(soft.u('uVP'), false, vp); gl.uniform3fv(soft.u('uEye'), eye); gl.uniform2f(soft.u('uRes'), canvas.width / 2, canvas.height / 2); gl.uniform1f(soft.u('uPen'), pen); gl.uniform1i(soft.u('uParts'), 0); gl.uniform1i(soft.u('uTooth'), 2); gl.uniform1f(soft.u('uUnit'), unit * canvas.width / canvas.clientWidth);
+        gl.bindVertexArray(softs.a); for (const loose of unit > 320 ? [1, 0] : [0]) { gl.uniform1f(soft.u('uLoose'), loose); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, softs.n); }
+      }
     },
   };
 }

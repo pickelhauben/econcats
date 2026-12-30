@@ -2,9 +2,13 @@
 import story from './story.json';
 import { HOURS, NEED, most, day, total, split, best, frontier, even, swap, gain, n1, DEE, ELI } from './model.js';
 import { NONE, clamp, ease, mix } from '../../kit/stage.js';
-import { move, mul, turnX } from '../../kit/ink.js';
+import { move, mul, turnX, turnY } from '../../kit/ink.js';
 import { WOOD, PAPER, hex } from '../../kit/shapes.js';
 import { plane as draw, alone } from '../../kit/graph.js';
+import { addCat, poseCat } from '../../kit/cats.js';
+import catA from '../../kit/cats/cat-A-small.js';
+import catB from '../../kit/cats/cat-B-small.js';
+import catC from '../../kit/cats/cat-C-small.js';
 
 // One loaf is U tall and one pot takes PW of the table, standing or folded. These two lengths carry the numbers.
 const U = 0.0165, PW = 0.0345, XR = 0.125, XL = -0.87, LOAVES = most.ana.loaves + most.ben.loaves, POTS = most.ana.pots + most.ben.pots, TOP = 40 * U + 0.045, STACK = 0.031;
@@ -36,6 +40,7 @@ function build(B) {
   for (let i = 0; i < LOAVES; i++) { next(`loaf${i}`); thin(0.62, () => { prism(-0.026, 0.026, 1, { c: i % 3 ? hex('#D9A066') : hex('#CF9358') }, true); prism(-0.0085, 0.0085, 1.03, { c: [0.98, 0.95, 0.88], mask: 1, ink: 0.7 }); for (const x of [-0.018, 0.0155]) stroke([x - 0.002, 0.0158, 0.008], [x + 0.003, 0.0158, -0.006], [0, 1, 0], [0, 1, 0], 0, 0.7); }); }
   for (let i = 0; i < POTS; i++) { next(`pot${i}`); thin(0.66, () => { lathe([[0, 0], [0.0122, 0], [0.0145, 0.004], [0.0145, 0.0205]], { c: [0.93, 0.9, 0.83], mask: 1, n: 14 }); lathe([[0.0155, 0.0205], [0.0155, 0.023], [0.0065, 0.0285], [0, 0.0292]], { c: [0.95, 0.92, 0.86], n: 14 }); ball(0, 0.0315, 0, 0.0028, { c: hex('#5B4A3A'), n: 7 }); for (const s of [-1, 1]) box(s * 0.0155 - 0.0022, 0.014, -0.004, s * 0.0155 + 0.0022, 0.0172, 0.004, { c: hex('#5B4A3A') }); }); }
   next('strA'); rod([0, 0, 0], [1, 0, 0], 0.0042, { c: hex('#B4602B'), ink: 1.1 }); next('strB'); rod([0, 0, 0], [1, 0, 0], 0.0042, { c: hex('#375D52'), ink: 1.1 });
+  for (const D of [catA, catB, catC]) addCat(B, D);
   next('bead'); ball(0, 0, 0, 0.0115, { c: hex('#1D302B'), n: 12 });
 }
 
@@ -45,6 +50,9 @@ function facts(t) {
   const d = t.swap > 0.5 ? swap(t.price) : day(t.a, t.b), T = total(d);
   return { d, T, joined: t.join > 0.5 };
 }
+/** Where each cat sits: in the street, beside two separate kitchens, and out of the way of the shared table. [x, z] */
+const SEATS = { A: [[0.05, -0.33], [-0.3, -0.42], [-0.22, -0.42]], C: [[0.25, -0.3], [0.6, -0.42], [-0.5, -0.42]], B: [[0.45, -0.34], [0.84, -0.4], [-0.78, -0.42]] };
+const seat = (k, open, J) => { const [a, b, c] = SEATS[k]; return [mix(a[0], mix(b[0], c[0], J), open), mix(a[1], mix(b[1], c[1], J), open)]; };
 function pose({ t, put, S, stand, card, L, up }) {
   const open = S('open', t.open, 6), J = S('join', t.join, 9), lit = mix(1, 0.62, L), bare = t.bare > 0.5, hide = bare ? 0 : 1;
   const street = ease((1 - open) * up), room = ease(open * up);
@@ -52,6 +60,13 @@ function pose({ t, put, S, stand, card, L, up }) {
   put('wallA', card(room), { ink: 0.85, tint: DAWN }); put('oven', card(room), { ink: 0.85, tint: FIRE }); put('wallB', card(room), { ink: 0.85, tint: DAWN });
   const who = (n, sx, x) => { const s = 2.75 * up; put(n, up < 0.02 ? NONE : mul(move(mix(sx, x, open), 0, mix(-0.4, -0.46, open)), move(0, 0, 0, 2.75, s, 2.75))); };
   who('ana', -0.33, mix(-0.55, 0.36, J)); who('ben', -0.12, mix(0.29, 0.72, J));
+  // the three cats: they watch the pots, and are pleased when a swap or a split leaves everyone better off
+  { const g = gain(t.price), glad = t.swap > 0.5 && g.ana > 0 && g.ben > 0 ? 1 : 0, sour = t.swap > 0.5 && (g.ana < 0 || g.ben < 0) ? 1 : 0, s = 0.55 * up, look = S('look', t.join > 0.5 ? 1 : t.b / 8, 4), nod = S('glad', glad, 6), wag = S('wag', glad ? 1 : sour ? -0.7 : 0, 3);
+    for (const k of ['A', 'B', 'C']) {
+      const [x, z] = seat(k, open, J), side = Math.max(-1, Math.min(1, (XR + 0.14 - x) * 4)) * open; // side: which way the shared table is
+      poseCat(put, k, up < 0.12 || (bare && open > 0.5) ? null : mul(mul(move(x, 0.001 + 0.012 * Math.sin(Math.min(1, Math.abs(x) / 0.6) * Math.PI), z), turnY(side * 0.2)), move(0, 0, 0, s)), { eyes: glad ? 'happy' : 'open', mouth: glad ? 'smile' : sour ? 'sad' : 'open', tail: wag * 9, head: [-4 * nod + (sour ? 4 : 0), side * 9 + (look - 0.5) * 8, nod * 4], look: [side * 0.7 + (look - 0.5) * 0.5, sour ? -0.5 : 0] });
+    }
+  }
   const shown = open * hide, XA = mix(XL, XR, J), an = (HOURS - t.a) * 4, bn = HOURS - t.b, away = t.swap * t.price * 4, given = t.swap * 4;
   const rack = room * (1 - J * 0.999); put('rackA', rack > 0.02 ? mul(stand, move(XA - STACK, 0, 0.03, 1, rack, 1)) : NONE, { ink: 0.7 }); put('rackB', rack > 0.02 ? mul(stand, move(XR - STACK, 0, 0.03, 1, rack, 1)) : NONE, { ink: 0.7 });
   const thing = (name, on, x, y, tint, wide) => put(name, on > 0.02 ? mul(stand, move(x, y, 0.055, mix(0.5, 1, on) * wide, on, on)) : NONE, { tint: [...tint, 0.95], ink: lit, show: mix(1, 0.4, L) });
@@ -124,7 +139,7 @@ function reading(t, { beat }) {
 
 const VIEWS = {
   street: { at: [-0.12, 0.13, -0.42], pitch: 9, wide: 1.36, tall: 0.62 }, read: { at: [0, 0.215, 0], pitch: 40, wide: 2.16, tall: 1.36 }, shared: { at: [0.02, 0.215, 0], pitch: 38, wide: 2.12, tall: 1.36 }, graph: { at: [0, 0, 0], pitch: 66, wide: 2.16, tall: 1.27 },
-  s_street: { at: [-0.225, 0.135, -0.42], pitch: 9, wide: 0.8, tall: 0.5 }, s_read: { at: [-0.18, 0.28, -0.38], pitch: 17, wide: 1.76, tall: 0.86 }, s_ana: { at: [-0.55, 0.28, -0.38], pitch: 16, wide: 0.98, tall: 0.8 }, s_ben: { at: [0.4, 0.16, -0.38], pitch: 16, wide: 0.86, tall: 0.55 }, s_shared: { at: [0.5, 0.33, -0.38], pitch: 14, wide: 1.06, tall: 0.88 }, s_graph: { at: [0.5, 0, -0.17], pitch: 78, wide: 1.08, tall: 0.95 },
+  s_street: { at: [-0.19, 0.135, -0.42], pitch: 9, wide: 0.88, tall: 0.5 }, s_read: { at: [-0.18, 0.28, -0.38], pitch: 17, wide: 1.76, tall: 0.86 }, s_ana: { at: [-0.55, 0.28, -0.38], pitch: 16, wide: 0.98, tall: 0.8 }, s_ben: { at: [0.4, 0.16, -0.38], pitch: 16, wide: 0.86, tall: 0.55 }, s_shared: { at: [0.5, 0.33, -0.38], pitch: 14, wide: 1.06, tall: 0.88 }, s_graph: { at: [0.5, 0, -0.17], pitch: 78, wide: 1.08, tall: 0.95 },
 };
 const loaves = (v) => `${n1(v)} ${v === 1 ? 'loaf' : 'loaves'}`;
 export default {
@@ -133,6 +148,7 @@ export default {
     eye: { at: [0, 0.1, -0.42], pitch: 5, wide: 2.05, tall: 1.2 },
     close: [
       { name: 'Ana', at: (t) => [t.open > 0.5 ? mix(-0.55, 0.36, t.join) : -0.33, 0.17, -0.43], size: 0.3, turn: 9 }, { name: 'Ben', at: (t) => [t.open > 0.5 ? mix(0.29, 0.72, t.join) : -0.12, 0.17, -0.43], size: 0.3, turn: -9 },
+      ...[['A', 'The curious cat'], ['B', 'The scholar cat'], ['C', 'The sly cat']].map(([k, name]) => ({ name, at: (t) => { const [x, z] = seat(k, t.open, t.join); return [x, 0.09, z]; }, size: 0.24, turn: 8 })),
       { name: 'The oven', when: (t) => t.open > 0.5, at: () => [-0.17, 0.13, -0.5], size: 0.26, turn: -8 }, { name: 'The bread', when: (t) => t.open > 0.5 && t.show, at: (t) => [mix(XL, XR, t.join) - STACK + 0.12, 0.3, -0.36], size: 0.46, turn: -8 },
     ],
   },
