@@ -6,6 +6,9 @@ import { move, mul, turnX, turnY } from '../../kit/ink.js';
 import { WOOD, PAPER, hex } from '../../kit/shapes.js';
 import { plane as draw, alone } from '../../kit/graph.js';
 import { addCat, poseCat } from '../../kit/cats.js';
+import { addPerson, posePerson } from '../../kit/people.js';
+import ana from '../../kit/people/ana.js';
+import ben from '../../kit/people/ben.js';
 import catA from '../../kit/cats/cat-A-small.js';
 import catB from '../../kit/cats/cat-B-small.js';
 import catC from '../../kit/cats/cat-C-small.js';
@@ -14,26 +17,52 @@ import catC from '../../kit/cats/cat-C-small.js';
 const U = 0.0165, PW = 0.0345, XR = 0.125, XL = -0.87, LOAVES = most.ana.loaves + most.ben.loaves, POTS = most.ana.pots + most.ben.pots, TOP = 40 * U + 0.045, STACK = 0.031;
 const COPPER = [0.8, 0.4, 0.14], GREEN = [0.24, 0.47, 0.38], DAWN = [1, 0.9, 0.68, 0.75], FIRE = [1, 0.62, 0.24, 1];
 
+const unit = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => x / l); };
 function build(B) {
-  const { next, at, box, lathe, ball, solid, stroke, house, hero, rod, thin } = B;
+  const { next, at, box, lathe, ball, solid, stroke, house, rod, thin, sheet, edge, fall } = B;
   [[-0.86, 0.17, 0.2, 0.09], [-0.66, 0.2, 0.3, 0], [-0.44, 0.21, 0.24, 0.1], [-0.22, 0.17, 0.33, 0], [0.22, 0.2, 0.27, 0.1], [0.43, 0.18, 0.35, 0], [0.64, 0.21, 0.22, 0.09], [0.85, 0.17, 0.29, 0]].forEach((h, i) => house(i, ...h));
   // the shared kitchen, in two walls that fold away
-  const wall = (name, x0, x1) => { next(name); box(x0, 0, -0.012, x1, 0.4, 0, { c: [0.93, 0.885, 0.79] }); box(x0, 0, 0, x1, 0.1, 0.006, { c: hex('#B9C4B0') }); box(x0 - 0.004, 0.4, -0.018, x1 + 0.004, 0.414, 0.012, { c: WOOD }); box(x0, 0.1, 0, x1, 0.108, 0.011, { c: WOOD, ink: 0.7 }); };
-  const windowAt = (x, y, w, h) => { box(x - w / 2 - 0.009, y - 0.009, 0, x + w / 2 + 0.009, y + h + 0.009, 0.007, { c: WOOD }); for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) box(x - w / 2 + (i * w) / 2 + 0.003, y + (j * h) / 2 + 0.003, 0.007, x - w / 2 + ((i + 1) * w) / 2 - 0.003, y + ((j + 1) * h) / 2 - 0.003, 0.0085, { c: PAPER, kind: 7, ink: 0.7 }); box(x - w / 2 - 0.016, y - 0.02, 0, x + w / 2 + 0.016, y - 0.009, 0.022, { c: WOOD }); };
-  const shelf = (x0, x1, y, things) => { box(x0, y, 0, x1, y + 0.006, 0.034, { c: WOOD }); things.forEach(([x, r, h, c, k]) => at(move(x, y + 0.006, 0.018), () => { lathe(k ? [[0, 0], [r * 0.8, 0], [r, h * 0.4], [r * 0.6, h * 0.8], [r * 0.75, h]] : [[0, 0], [r, 0], [r, h * 0.8], [r * 0.7, h * 0.86], [r * 0.7, h], [0, h]], { c: hex(c), n: 10, ink: 0.8 }); })); };
-  const pan = (x, y, r) => { stroke([x, y + r + 0.03, 0.012], [x, y + r, 0.012], [0, 0, 1], [0, 0, 1], 2); at(mul(move(x, y, 0.008), turnX(Math.PI / 2)), () => lathe([[0, 0], [r, 0], [r * 1.05, 0.009], [r * 0.92, 0.009], [r * 0.88, 0.003], [0, 0.003]], { c: hex('#B5713F'), n: 14, ink: 0.9 })); };
+  const PLASTER = [0.93, 0.875, 0.77], SAGE = hex('#B4C2AC'), BRICK = hex('#C98F66'), wall = (name, x0, x1) => {
+    next(name); const out = x0 < 0 ? x0 : x1, s = x0 < 0 ? -1 : 1, w = x1 - x0;
+    sheet((u, v) => [x0 + w * u, 0.108 + 0.292 * v, 0], 40, 14, { c: PLASTER, deep: (u, v) => 0.06 + 0.7 * fall(0.292 * (1 - v) - 0.012, 0.022) + 0.45 * fall(Math.abs(out - x0 - w * u), 0.05) + 0.22 * fall(0.292 * v, 0.02) + 0.16 * u });
+    box(x0, 0, -0.012, x1, 0.4, -0.0005, { c: PLASTER, ink: 0.7 });
+    // panelled boards below, a rail with a lip, and a beam on brackets above
+    sheet((u, v) => [x0 + w * u, 0.1 * v, 0.006], 40, 6, { c: SAGE, deep: (u, v) => 0.08 + 0.6 * fall(0.1 * (1 - v), 0.016) + 0.4 * fall(0.1 * v, 0.018) + 0.4 * fall(Math.abs(out - x0 - w * u), 0.05) }); for (let k = 1, n = Math.round(w / 0.052); k < n; k++) { const x = x0 + (w * k) / n; stroke([x, 0.012, 0.0063], [x, 0.098, 0.0063], [0, 0, 1], [0, 0, 1], 0, 0.5); }
+    box(x0, 0, 0, x1, 0.012, 0.012, { c: hex('#9DAF98'), ink: 0.7 }); box(x0, 0.1, 0, x1, 0.109, 0.016, { c: WOOD, ink: 0.8 }); box(x0 - 0.012 * (s < 0), 0.392, -0.02, x1 + 0.012 * (s > 0), 0.418, 0.03, { c: hex('#C39A6B') }); for (let k = 0; k < 4; k++) stroke([x0 + w * (0.05 + k * 0.24), 0.402 + (k % 2) * 0.006, 0.0304], [x0 + w * (0.2 + k * 0.24), 0.404 + (k % 2) * 0.005, 0.0304], [0, 0, 1], [0, 0, 1], 0, 0.45);
+    for (const u of [0.24, 0.62]) { const x = x0 + w * u; solid([[[x - 0.007, 0.392, 0.026], [x - 0.007, 0.352, 0], [x + 0.007, 0.352, 0], [x + 0.007, 0.392, 0.026]], [[x + 0.007, 0.392, 0.026], [x + 0.007, 0.352, 0], [x + 0.007, 0.392, 0]], [[x - 0.007, 0.392, 0], [x - 0.007, 0.352, 0], [x - 0.007, 0.392, 0.026]]], { c: hex('#EBCB9C') }); }
+    // the outer end turns toward the reader, cut away in a slope like a stage set
+    const X = [out, out + s * 0.013], cut = [[0, 0], [0.13, 0], [0.13, 0.125], [0.105, 0.20], [0.055, 0.30], [0.03, 0.392], [0, 0.392]], face = (x, r) => { const f = cut.map(([z, y]) => [x, y, z]); return r ? f.reverse() : f; }; solid([face(X[0], s < 0), face(X[1], s > 0)], { c: PLASTER }); solid(cut.map((q, i) => { const n = cut[(i + 1) % cut.length], f = [[X[0], q[1], q[0]], [X[1], q[1], q[0]], [X[1], n[1], n[0]], [X[0], n[1], n[0]]]; return s < 0 ? f : f.reverse(); }), { c: [0.96, 0.92, 0.83], ink: 0.8 });
+    // plaster worn down to the brick
+    for (const [u, y] of s < 0 ? [[0.07, 0.31], [0.72, 0.18]] : [[0.13, 0.17], [0.40, 0.17]]) for (let q = 0; q < 3; q++) for (let m = 0; m < 3 - (q % 2); m++) { const x = x0 + w * u + (q % 2) * 0.008 + m * 0.016, y0 = y + q * 0.0082; edge([[x, y0, 0.0005], [x + 0.0148, y0, 0.0005], [x + 0.0148, y0 + 0.007, 0.0005], [x, y0 + 0.007, 0.0005]], 0.42); }
+  };
+  const windowAt = (x, y, w, h) => { // set into the wall: a deep frame, panes, a sill with a jug, and two short curtains
+    for (const [a, b, c, d] of [[-w / 2 - 0.013, -0.009, -w / 2, h + 0.013], [w / 2, -0.009, w / 2 + 0.013, h + 0.013], [-w / 2, h, w / 2, h + 0.013]]) box(x + a, y + b, 0, x + c, y + d, 0.017, { c: hex('#C9A47A') });
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) box(x - w / 2 + (i * w) / 2, y + (j * h) / 2, 0.0005, x - w / 2 + ((i + 1) * w) / 2, y + ((j + 1) * h) / 2, 0.002, { c: PAPER, kind: 7, ink: 0 }); box(x - 0.003, y, 0.002, x + 0.003, y + h, 0.009, { c: hex('#D8BC95'), ink: 0.7 }); box(x - w / 2, y + h / 2 - 0.003, 0.002, x + w / 2, y + h / 2 + 0.003, 0.009, { c: hex('#D8BC95'), ink: 0.7 });
+    box(x - w / 2 - 0.022, y - 0.02, 0, x + w / 2 + 0.022, y - 0.009, 0.036, { c: hex('#C9A47A') }); rod([x - w / 2 - 0.024, y + h + 0.006, 0.022], [x + w / 2 + 0.024, y + h + 0.006, 0.022], 0.0024, { c: hex('#6B5440') });
+    for (const s of [-1, 1]) { const n = 12, W = w * 0.27, C = hex('#D9826A'); sheet((u, v) => { const q = s < 0 ? u : 1 - u, drop = h * (0.98 - 0.0 * q), squeeze = 1 - 0.38 * Math.sin(Math.PI * Math.min(1, (1 - v) * 1.15)) ** 2; return [x + s * (w / 2 + 0.012) - s * (s < 0 ? u : 1 - u) * W * squeeze, y + h + 0.005 - (1 - v) * drop, 0.0235 + 0.0036 * Math.sin(u * n * 1.9)]; }, 22, 10, { c: C, n: (u) => unit([-0.62 * Math.cos(u * n * 1.9), 0.05, 1]), deep: (u, v) => 0.35 * (0.5 - 0.5 * Math.sin(u * n * 1.9)) + 0.3 * fall((1 - v) * h, 0.012) }); }
+  };
+  const shelf = (x0, x1, y, things) => { box(x0, y, 0, x1, y + 0.007, 0.042, { c: hex('#C39A6B') }); for (const x of [x0 + 0.022, x1 - 0.022]) solid([[[x - 0.004, y, 0.034], [x - 0.004, y - 0.03, 0], [x + 0.004, y - 0.03, 0], [x + 0.004, y, 0.034]], [[x + 0.004, y, 0.034], [x + 0.004, y - 0.03, 0], [x + 0.004, y, 0]], [[x - 0.004, y, 0], [x - 0.004, y - 0.03, 0], [x - 0.004, y, 0.034]]], { c: hex('#E0BC8B'), ink: 0.8 }); things.forEach(([x, r, h, c, k]) => at(move(x, y + 0.007, 0.021), () => { lathe(k ? [[0, 0], [r * 0.7, 0], [r * 0.95, h * 0.22], [r, h * 0.42], [r * 0.82, h * 0.66], [r * 0.6, h * 0.8], [r * 0.75, h]] : [[0, 0], [r * 0.95, 0], [r, h * 0.08], [r, h * 0.72], [r * 0.9, h * 0.8], [r * 0.7, h * 0.86], [r * 0.78, h * 0.88], [r * 0.78, h], [0, h * 1.02]], { c: hex(c), n: 18, ink: 0.8 }); })); };
+  const pan = (x, y, r) => { stroke([x, y + r + 0.03, 0.016], [x, y + r, 0.016], [0, 0, 1], [0, 0, 1], 2); at(mul(move(x, y, 0.006), turnX(Math.PI / 2)), () => { lathe([[0, 0], [r * 0.86, 0], [r, 0.004], [r * 1.05, 0.015], [r * 0.95, 0.015], [r * 0.86, 0.006], [0, 0.004]], { c: hex('#C27A45'), n: 22, ink: 0.9 }); }); box(x - 0.0022, y + r * 0.98, 0.013, x + 0.0022, y + r + 0.02, 0.0165, { c: hex('#8E5A36'), ink: 0.6 }); };
   wall('wallA', -0.96, -0.03); windowAt(-0.62, 0.2, 0.15, 0.13); shelf(-0.47, -0.27, 0.27, [[-0.445, 0.013, 0.036, '#C9603A'], [-0.41, 0.015, 0.045, '#E2D6BE'], [-0.375, 0.012, 0.03, '#4F7F6F'], [-0.335, 0.017, 0.028, '#D9A441', 1], [-0.295, 0.012, 0.04, '#B98A6A']]);
-  // the bread oven
+  // the bread oven: a brick body with rounded shoulders, a stone mouth, a mantel and a hood that narrows into the chimney
   next('oven');
-  box(-0.24, 0, 0.004, -0.06, 0.19, 0.09, { c: hex('#C98F66') }); box(-0.25, 0.19, 0, -0.05, 0.203, 0.098, { c: WOOD }); box(-0.185, 0.203, 0.01, -0.115, 0.43, 0.06, { c: hex('#C98F66') });
-  for (let r = 0; r < 4; r++) stroke([-0.24, 0.035 + r * 0.04, 0.0905], [-0.06, 0.035 + r * 0.04, 0.0905], [0, 0, 1], [0, 0, 1], 0, 0.6);
-  { const arch = [[-0.198, 0.06], [-0.102, 0.06], [-0.102, 0.105], [-0.112, 0.13], [-0.132, 0.145], [-0.168, 0.145], [-0.188, 0.13], [-0.198, 0.105]]; solid([arch.map(([x, y]) => [x, y, 0.0915])], { c: PAPER, kind: 7, ink: 1.2 }); }
-  wall('wallB', 0.03, 0.96); windowAt(0.68, 0.2, 0.15, 0.13); rod([0.27, 0.335, 0.014], [0.53, 0.335, 0.014], 0.003, { c: hex('#5B4A3A') }); [[0.3, 0.022], [0.355, 0.027], [0.415, 0.02], [0.465, 0.024], [0.51, 0.017]].forEach(([x, r]) => pan(x, 0.3 - r, r)); shelf(0.8, 0.94, 0.27, [[0.825, 0.012, 0.042, '#4F7F6F'], [0.86, 0.016, 0.026, '#E2D6BE', 1], [0.905, 0.014, 0.036, '#C9603A']]);
-  // the stove
-  box(0.79, 0, 0.004, 0.94, 0.12, 0.085, { c: hex('#59645F') }); box(0.782, 0.12, 0, 0.948, 0.13, 0.092, { c: hex('#77817B') }); box(0.81, 0.03, 0.085, 0.92, 0.085, 0.088, { c: hex('#47514D') }); box(0.83, 0.052, 0.088, 0.9, 0.066, 0.0895, { c: PAPER, kind: 7, ink: 0.7 }); at(move(0.865, 0.13, 0.045), () => lathe([[0, 0], [0.03, 0], [0.034, 0.006], [0.034, 0.045], [0.036, 0.047], [0.012, 0.058], [0, 0.059]], { c: hex('#7FA391'), n: 14 }));
+  { const X0 = -0.245, X1 = -0.055, Z1 = 0.098, M = -0.15, r = 0.03, prof = []; for (let k = 0; k <= 6; k++) { const a = Math.PI - (k / 6) * (Math.PI / 2); prof.push([X0 + r + r * Math.cos(a), Z1 - r + r * Math.sin(a)]); } for (let k = 1; k <= 8; k++) prof.push([X0 + r + ((X1 - X0 - 2 * r) * k) / 8, Z1]); for (let k = 1; k <= 6; k++) { const a = Math.PI / 2 - (k / 6) * (Math.PI / 2); prof.push([X1 - r + r * Math.cos(a), Z1 - r + r * Math.sin(a)]); } prof.unshift([X0, 0]); prof.push([X1, 0]);
+    const N = prof.length - 1, nor = (u) => { const k = Math.min(N - 1, Math.max(0, Math.round(u * N) - (u > 0.5 ? 1 : 0))), [a, b] = [prof[k], prof[k + 1]]; return unit([-(b[1] - a[1]), 0, b[0] - a[0]]); };
+    sheet((u, v) => { const [x, z] = prof[Math.round(u * N)]; return [x, 0.19 * v, z]; }, N, 12, { c: BRICK, n: nor, deep: (u, v) => { const [x] = prof[Math.round(u * N)], y = 0.19 * v, d = Math.max(0, Math.hypot(Math.max(0, Math.abs(x - M) - 0.045), Math.max(0, 0.06 - y, y - 0.12)) - 0.02); return Math.max(0.75 * fall(0.19 - y, 0.018), 0.55 * fall(y, 0.02), 0.45 * fall(d, 0.014)); } });
+    for (let q = 0; q < 12; q++) for (let k = 1; k < N; k++) { const y = 0.006 + q * 0.0155, [x, z] = prof[k], [x2, z2] = prof[k + 1], n = nor((k + 0.5) / N), o = 0.0007, inside = Math.abs((x + x2) / 2 - M) < 0.066 && y > 0.035 && y < 0.165; if (inside) continue; if ((q * 7 + k * 3) % 5) stroke([x + n[0] * o, y, z + n[2] * o], [x2 + n[0] * o, y, z2 + n[2] * o], n, n, 0, 0.42); if ((k + q) % 2 && q < 11) stroke([x + n[0] * o, y, z + n[2] * o], [x + n[0] * o, y + 0.0155, z + n[2] * o], n, n, 0, 0.42); }
+    const arch = (R, h, y0) => { const p = [[M - R, y0], [M + R, y0]]; for (let k = 0; k <= 10; k++) { const a = (k / 10) * Math.PI; p.push([M + R * Math.cos(a), h + R * 0.86 * Math.sin(a)]); } return p; }, inner = arch(0.046, 0.102, 0.058), outer = arch(0.062, 0.102, 0.05);
+    solid([inner.map(([x, y]) => [x, y, 0.0988])], { c: PAPER, kind: 7, ink: 1.1 }); const stone = []; for (let k = 2; k < 12; k++) stone.push([[outer[k][0], outer[k][1], 0.108], [outer[k + 1][0], outer[k + 1][1], 0.108], [inner[k + 1][0], inner[k + 1][1], 0.108], [inner[k][0], inner[k][1], 0.108]]); for (const g of stone) solid([g, ...[[0, 1], [2, 3]].map(([i, j]) => [g[j], g[i], [g[i][0], g[i][1], 0.098], [g[j][0], g[j][1], 0.098]])], { c: hex('#D9C7A6'), ink: 0.75 });
+    for (const s of [-1, 1]) box(M + (s < 0 ? -0.062 : 0.046), 0.058, 0.098, M + (s < 0 ? -0.046 : 0.062), 0.102, 0.108, { c: hex('#D9C7A6'), ink: 0.75 }); box(M - 0.072, 0.046, 0.09, M + 0.072, 0.058, 0.124, { c: hex('#CDBA98') });
+    box(X0 - 0.014, 0.19, 0, X1 + 0.014, 0.206, 0.112, { c: hex('#B98D60') });
+    const a = [[-0.236, 0.206, 0.092], [-0.064, 0.206, 0.092], [-0.118, 0.32, 0.062], [-0.182, 0.32, 0.062]], bk = a.map(([x, y]) => [x, y, 0]); const quad = (p, q, r_, t, c, deep) => sheet((u, v) => [0, 1, 2].map((k) => (p[k] * (1 - u) + q[k] * u) * (1 - v) + (t[k] * (1 - u) + r_[k] * u) * v), 6, 8, { c, deep });
+    quad(a[0], a[1], a[2], a[3], hex('#E3CFAE'), (u, v) => 0.5 * fall(v * 0.11, 0.02) + 0.35 * u * u + 0.3 * fall((1 - v) * 0.11, 0.012)); quad(bk[0], a[0], a[3], bk[3], hex('#E3CFAE')); quad(a[1], bk[1], bk[2], a[2], hex('#D8C19C'), () => 0.3); for (const i of [0, 1]) stroke(a[i], a[i ? 2 : 3], [0, 0, 1], [i ? 1 : -1, 0, 0], 0); box(-0.189, 0.318, 0, -0.111, 0.33, 0.068, { c: hex('#B98D60'), ink: 0.8 }); box(-0.182, 0.33, 0, -0.118, 0.45, 0.06, { c: BRICK }); box(-0.19, 0.45, -0.004, -0.11, 0.461, 0.067, { c: hex('#B9AE9B') });
+    for (let q = 0; q < 7; q++) for (let k = 0; k < 4; k++) { const x = -0.182 + k * 0.016 + (q % 2) * 0.008, y = 0.334 + q * 0.0155; if ((q * 5 + k * 3) % 4) stroke([x, y, 0.0606], [Math.min(-0.118, x + 0.016), y, 0.0606], [0, 0, 1], [0, 0, 1], 0, 0.42); if (x > -0.18 && (q + k) % 3) stroke([x, y, 0.0606], [x, y + 0.0155, 0.0606], [0, 0, 1], [0, 0, 1], 0, 0.42); } }
+  wall('wallB', 0.03, 0.96); windowAt(0.68, 0.2, 0.15, 0.13); rod([0.27, 0.335, 0.018], [0.53, 0.335, 0.018], 0.0036, { c: hex('#5B4A3A') }); for (const x of [0.275, 0.525]) box(x - 0.004, 0.328, 0, x + 0.004, 0.342, 0.016, { c: hex('#5B4A3A'), ink: 0.7 }); [[0.3, 0.022], [0.355, 0.027], [0.415, 0.02], [0.465, 0.024], [0.51, 0.017]].forEach(([x, r]) => pan(x, 0.3 - r, r)); shelf(0.8, 0.94, 0.27, [[0.825, 0.012, 0.042, '#4F7F6F'], [0.86, 0.016, 0.026, '#E2D6BE', 1], [0.905, 0.014, 0.036, '#C9603A']]);
+  // the stove: feet, a warm window in the door, a rail, a pipe and the big pot
+  { const G1 = hex('#66736D'), G2 = hex('#87928B'); for (const x of [0.797, 0.922]) box(x, 0, 0.066, x + 0.011, 0.014, 0.08, { c: G2, ink: 0.7 }); sheet((u, v) => [0.79 + 0.15 * u, 0.012 + 0.108 * v, 0.088], 10, 8, { c: G1, deep: (u, v) => 0.6 * fall(0.108 * (1 - v), 0.014) + 0.4 * fall(0.108 * v, 0.016) + 0.2 * u }); box(0.79, 0.012, 0.004, 0.94, 0.12, 0.0875, { c: G1 }); box(0.778, 0.12, 0, 0.952, 0.131, 0.1, { c: G2 }); box(0.808, 0.03, 0.088, 0.922, 0.09, 0.094, { c: hex('#7A867F') }); box(0.826, 0.05, 0.094, 0.904, 0.072, 0.0955, { c: PAPER, kind: 7, ink: 0.7 }); rod([0.812, 0.101, 0.102], [0.918, 0.101, 0.102], 0.0026, { c: hex('#D9C7A6') }); for (const x of [0.815, 0.915]) box(x - 0.002, 0.099, 0.088, x + 0.002, 0.103, 0.102, { c: hex('#D9C7A6'), ink: 0.6 }); ball(0.915, 0.06, 0.097, 0.0034, { c: hex('#D9A441'), n: 8, rings: 4, ink: 0.6 });
+    at(move(0.865, 0.131, 0.05), () => { lathe([[0, 0], [0.029, 0], [0.034, 0.005], [0.0355, 0.02], [0.0345, 0.045], [0.0375, 0.047], [0.036, 0.051], [0.024, 0.058], [0.01, 0.062], [0, 0.0625]], { c: hex('#7FA391'), n: 22 }); ball(0, 0.066, 0, 0.0048, { c: hex('#5B4A3A'), n: 10, rings: 5 }); for (const s of [-1, 1]) box(s * 0.039 - 0.005, 0.034, -0.006, s * 0.039 + 0.005, 0.039, 0.006, { c: hex('#5B7F70'), ink: 0.8 }); }); }
 
-  next('ana'); thin(0.75, () => hero({ skin: '#C98F66', coat: '#C9603A', hair: '#2B2420', legs: '#4A4F58', apron: '#F2E8D2', style: 'bun', hold: 1 }));
-  next('ben'); thin(0.75, () => hero({ skin: '#F0CBA8', coat: '#4F7F6F', hair: '#8C5A2B', legs: '#6A5645', apron: '#E9DFC8', style: 'cap', hold: 1 }));
+  addPerson(B, ana); addPerson(B, ben);
   for (const s of ['A', 'B']) { next(`rack${s}`); box(-0.03, 0, -0.006, -0.022, (s === 'A' ? 33 : 10) * U, 0.004, { c: WOOD, ink: 0.8 }); box(0.022, 0, -0.006, 0.03, (s === 'A' ? 33 : 10) * U, 0.004, { c: WOOD, ink: 0.8 }); }
   // a tin loaf with a paper band in its baker's color
   const cut = [[-0.0205, 0], [0.0205, 0], [0.0225, 0.0062], [0.0195, 0.0126], [0.0105, 0.0157], [-0.0105, 0.0157], [-0.0195, 0.0126], [-0.0225, 0.0062]], prism = (x0, x1, s, o, ends) => { const P = (x, [z, y]) => [x, y * s, z * s], f = cut.map((p, i) => { const q = cut[(i + 1) % 8]; return [P(x0, q), P(x1, q), P(x1, p), P(x0, p)]; }); if (ends) f.push(cut.map((p) => P(x1, p)).reverse(), cut.map((p) => P(x0, p))); solid(f, { soft: 0.55, ...o }); };
@@ -58,11 +87,15 @@ function pose({ t, put, S, stand, card, L, up }) {
   const street = ease((1 - open) * up), room = ease(open * up);
   for (let i = 0; i < 8; i++) put(`house${i}`, card(street), { ink: 0.85, tint: [1, 0.86, 0.55, 0.9] });
   put('wallA', card(room), { ink: 0.85, tint: DAWN }); put('oven', card(room), { ink: 0.85, tint: FIRE }); put('wallB', card(room), { ink: 0.85, tint: DAWN });
-  const who = (n, sx, x) => { const s = 2.75 * up; put(n, up < 0.02 ? NONE : mul(move(mix(sx, x, open), 0, mix(-0.4, -0.46, open)), move(0, 0, 0, 2.75, s, 2.75))); };
-  who('ana', -0.33, mix(-0.55, 0.36, J)); who('ben', -0.12, mix(0.29, 0.72, J));
-  const feet = new Float32Array(12);
+  const feet = new Float32Array(20);
   // the three cats: they watch the pots, and are pleased when a swap or a split leaves everyone better off
   { const g = gain(t.price), glad = t.swap > 0.5 && g.ana > 0 && g.ben > 0 ? 1 : 0, sour = t.swap > 0.5 && (g.ana < 0 || g.ben < 0) ? 1 : 0, s = 0.55 * up, look = S('look', t.join > 0.5 ? 1 : t.b / 8, 4), nod = S('glad', glad, 6), wag = S('wag', glad ? 1 : sour ? -0.7 : 0, 3);
+    // Ana and Ben: they look at what the other one is doing, and it shows on their faces how the swap treats them
+    [['ana', -0.33, mix(-0.55, 0.36, J), g.ana, 0.10], ['ben', -0.12, mix(0.29, 0.72, J), g.ben, -0.16]].forEach(([n, sx, x, gains, face], i) => {
+      const X = mix(sx, x, open), z = mix(-0.4, -0.46, open), happy = t.swap > 0.5 && gains > 0, sad = t.swap > 0.5 && gains < 0, look_ = S(`${n}look`, happy || sad ? 1 : 0, 4), way = i ? -1 : 1;
+      feet.set([X + 0.012, z + 0.03, 0.085, up < 0.12 ? 0 : 0.7 * up], 12 + i * 4);
+      posePerson(put, n, up < 0.02 ? null : mul(mul(move(X, 0.001 + 0.012 * Math.sin(Math.min(1, Math.abs(X) / 0.6) * Math.PI), z), turnY(face)), move(0, 0, 0, 0.275, 0.275 * up, 0.275)), { eyes: happy ? 'happy' : 'open', mouth: happy ? 'glad' : sad ? 'sad' : 'smile', head: [sad ? 6 : happy ? -4 * look_ : 0, way * mix(6, 14, look_), way * (happy ? -4 : 2)] });
+    });
     ['A', 'B', 'C'].forEach((k, i) => {
       const [x, z] = seat(k, open, J), gone = up < 0.12 || (bare && open > 0.5), side = Math.max(-1, Math.min(1, (XR + 0.14 - x) * 4)) * open; // side: which way the shared table is
       feet.set([x + 0.012, z + 0.03, 0.12, gone ? 0 : 0.8 * up], i * 4);
@@ -140,7 +173,7 @@ function reading(t, { beat }) {
 }
 
 const VIEWS = {
-  street: { at: [-0.12, 0.13, -0.42], pitch: 9, wide: 1.36, tall: 0.62 }, read: { at: [0, 0.215, 0], pitch: 40, wide: 2.16, tall: 1.36 }, shared: { at: [0.02, 0.215, 0], pitch: 38, wide: 2.12, tall: 1.36 }, graph: { at: [0, 0, 0], pitch: 66, wide: 2.16, tall: 1.27 },
+  street: { at: [-0.12, 0.092, -0.42], pitch: 9, wide: 1.36, tall: 0.62 }, read: { at: [0, 0.215, 0], pitch: 40, wide: 2.16, tall: 1.36 }, shared: { at: [0.02, 0.215, 0], pitch: 38, wide: 2.12, tall: 1.36 }, graph: { at: [0, 0, 0], pitch: 66, wide: 2.16, tall: 1.27 },
   s_street: { at: [-0.19, 0.135, -0.42], pitch: 9, wide: 0.88, tall: 0.5 }, s_read: { at: [-0.18, 0.28, -0.38], pitch: 17, wide: 1.76, tall: 0.86 }, s_ana: { at: [-0.55, 0.28, -0.38], pitch: 16, wide: 0.98, tall: 0.8 }, s_ben: { at: [0.4, 0.16, -0.38], pitch: 16, wide: 0.86, tall: 0.55 }, s_shared: { at: [0.5, 0.33, -0.38], pitch: 14, wide: 1.06, tall: 0.88 }, s_graph: { at: [0.5, 0, -0.17], pitch: 78, wide: 1.08, tall: 0.95 },
 };
 const loaves = (v) => `${n1(v)} ${v === 1 ? 'loaf' : 'loaves'}`;

@@ -7,7 +7,7 @@ export function mount(lesson) {
   for (const s of Object.values(sliders)) { s.read ??= (t) => t[s.var]; s.apply ??= (v) => ({ [s.var]: v }); } // most sliders move one value, some move several together
   const $ = (s, r = document) => r.querySelector(s), all = (s, r = document) => [...r.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), big = matchMedia('(min-width: 1200px)');
-  const root = $('#lesson'), track = $('#track'), book = $('#book'), stage = $('#stage'), desk = $('#desk'), board = $('#board'), range = $('#range'), folded = $('#folded'), marks = $('#marks'), grip = $('#grip'), looks = $('#looks'), say = $('#say'), reading = $('#reading'), plain = $('#graph'), notes = $('#notes'), replay = $('#replay');
+  const root = $('#lesson'), track = $('#track'), book = $('#book'), stage = $('#stage'), desk = $('#desk'), board = $('#board'), range = $('#range'), folded = $('#folded'), marks = $('#marks'), grip = $('#grip'), looks = $('#looks'), say = $('#say'), reading = $('#reading'), folio = $('#folio'), plain = $('#graph'), notes = $('#notes'), replay = $('#replay');
   const beats = story.beats, els = all('.beat', root), N = beats.length, LEN = beats.map((b) => b.len ?? 1), VARS = Object.keys(start).filter((k) => !steps.includes(k));
   const draft = (e, x) => { if (e.textContent !== x) e.textContent = x; }, near = (s, v) => Math.round(v / s.step) * s.step;
 
@@ -57,23 +57,25 @@ export function mount(lesson) {
     const wide = big.matches, k = wide ? Math.max(500, Math.min(f.unit, stage.clientWidth / 2.1)) : f.unit, up = Math.min(1.36, 1 / Math.sin(f.pitch)), put = (e, m, o = 1, more = '') => { const s = e.style; s.transform = f.place(m) + more; s.opacity = String(Math.round(o * 100) / 100); s.visibility = o < 0.02 ? 'hidden' : 'visible'; };
     const back = ease((f.fold - 0.25) / 0.5);
     if (wide) {
-      const w = `${Math.round(k * mix(0.87, 0.83, back))}px`, card = (i) => beats[i].slip || !!laid;
+      const w = `${Math.round(k * mix(0.87, 0.83, back))}px`, card = (i) => beats[i].slip || !!laid, floor = stage.clientHeight; let leaf = null, top = 0; // cards are leaves of the book, turned up towards the reader
       els.forEach((e, i) => {
         const close = i === cur || i === cur + 1 || i === cur - 1; if (!close) { if (e.style.opacity !== '0') { e.style.opacity = '0'; e.classList.remove('on'); } return; }
         const p = pos - i, first = i === 0, final = i === end(), a = calm.matches ? (i === cur ? 1 : 0) : (first ? 1 : ease(p / 0.12)) * (final ? 1 : 1 - ease((p - 0.9) / 0.1)), slide = calm.matches ? 0 : (first ? 0 : 1 - ease(p / 0.14)) - (final ? 0 : ease((p - 0.88) / 0.12));
         e.style.opacity = (a * (beats[i].slip ? 1 : dim)).toFixed(2); e.classList.toggle('on', a > 0.4); if (a < 0.01) return;
         if (e.classList.contains('slip') !== !!card(i)) { e.classList.toggle('slip', !!card(i)); requestAnimationFrame(() => requestAnimationFrame(draw)); } // its size settles a frame later
-        if (card(i) && e.style.width) e.style.width = ''; if (card(i)) e.style.transform = `translate(${beats[i].slip === 'right' && !laid ? stage.clientWidth - e.offsetWidth - 28 : 28}px, ${stage.offsetTop + stage.clientHeight - e.offsetHeight - 26 + slide * 40}px)`;
+        if (card(i) && e.style.width) e.style.width = ''; if (card(i)) { const x = beats[i].slip === 'right' && !laid ? stage.clientWidth - e.offsetWidth - 34 : 34, h = e.offsetHeight, o = a * (beats[i].slip ? 1 : dim), y = floor - h - 14 + (1 - o) * (h + 30); e.style.transform = `translate(${x}px, ${stage.offsetTop + y}px)`; if (o > top) { top = o; leaf = { x: x - 8, y: y - 10, w: e.offsetWidth + 16, h: floor - y + 44 }; } }
         else { if (e.style.width !== w) e.style.width = w; e.style.transform = f.place(onPage(-0.95, (lesson.textZ ?? -0.185) - 0.37 * back + slide * 0.07, k, up)); }
       });
-      desk.classList.toggle('card', !!laid); desk.style.opacity = dim < 1 ? dim.toFixed(2) : '';
-      const rw = laid ? '' : `${Math.round(k * 0.86)}px`; if (desk.style.width !== rw) desk.style.width = rw; desk.style.transform = laid ? `translate(${stage.clientWidth - desk.offsetWidth - 28}px, ${stage.clientHeight - desk.offsetHeight - 26}px)` : f.place(onPage(0.075, 0.605 - desk.offsetHeight * up / k, k, up));
+      set3d?.slip(0, leaf); desk.classList.toggle('card', !!laid); desk.style.opacity = dim < 1 ? dim.toFixed(2) : '';
+      const rw = laid ? '' : `${Math.round(k * 0.86)}px`; if (desk.style.width !== rw) desk.style.width = rw; desk.style.transform = laid ? `translate(${stage.clientWidth - desk.offsetWidth - 34}px, ${floor - desk.offsetHeight - 14 + (1 - dim) * (desk.offsetHeight + 30)}px)` : f.place(onPage(0.075, 0.605 - desk.offsetHeight * up / k, k, up));
+      set3d?.slip(1, laid && !desk.classList.contains('away') ? { x: stage.clientWidth - desk.offsetWidth - 42, y: floor - desk.offsetHeight - 24 + (1 - dim) * (desk.offsetHeight + 30), w: desk.offsetWidth + 16, h: desk.offsetHeight + 58 } : null);
+      draft(folio, `${story.chapters.find((c) => c.id === beats[cur].ch).tab} · ${cur + 1}`); folio.style.transform = f.place(onPage(-0.95, 0.572, k, up)); folio.style.opacity = card(cur) ? '0' : dim.toFixed(2);
     }
     const c = about(), K = wide ? 640 : 330, Z = Math.max(1, Math.round((f.unit / K / (wide ? 1.35 : 1.2)) * 20) / 20), G = lesson.plane(K * Z), corner = (z) => onStand(f.stand, 0, lesson.top, z, G.k); G.near = Z > 1.6;
     art(marks, G, f.fold < 0.35 ? lesson.marks(G, now, c) : ''); if (f.fold > 0.6) art(folded, G, lesson.graph(G, now, c));
     put(marks, corner(lesson.markZ ?? 0.12), 1 - Math.min(1, f.fold / 0.3)); put(folded, corner(0.2), clamp((f.fold - 0.86) / 0.14));
     const px = wide ? Math.max(640, f.unit / 1.3) : Math.max(Math.min(430, f.unit), f.unit / 1.1), said = new Set(), box = (e) => [e.offsetLeft, e.offsetTop, e.offsetLeft + e.offsetWidth, e.offsetTop + e.offsetHeight], taken = [], bar = looks.hidden ? null : box(looks);
-    if (laid && wide) { const W = stage.clientWidth, H = stage.clientHeight, e = els[cur]; taken.push([28, H - e.offsetHeight - 26, 28 + e.offsetWidth, H], [W - desk.offsetWidth - 28, H - desk.offsetHeight - 26, W, H]); }
+    if (laid && wide) { const W = stage.clientWidth, H = stage.clientHeight, e = els[cur]; taken.push([26, H - e.offsetHeight - 24, 42 + e.offsetWidth, H], [W - desk.offsetWidth - 42, H - desk.offsetHeight - 24, W, H]); }
     const meets = (a, b) => a[0] < b[2] + 4 && a[2] > b[0] - 4 && a[1] < b[3] + 4 && a[3] > b[1] - 4;
     for (const l of lesson.labels(now, c, f)) {
       const e = label(l.id); said.add(l.id); draft(e.children[0], l.big); draft(e.children[1], l.small ?? ''); draft(e.children[2], l.extra ?? ''); e.className = `plane tag ${l.c ?? ''}`;
@@ -222,7 +224,7 @@ export function mount(lesson) {
 
   stage.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') stage.style.cursor = spot(e) >= 0 ? 'zoom-in' : ''; if (e.pointerType === 'mouse' && big.matches && !grip.classList.contains('held')) { const r = stage.getBoundingClientRect(); set3d?.lean((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); } });
   addEventListener('scroll', wake, { passive: true });
-  let W0 = 0; const measure = () => { const keep = where(), turn = innerWidth !== W0; W0 = innerWidth; if (turn) { els.forEach((e, i) => { e.removeAttribute('style'); e.classList.toggle('slip', !!beats[i].slip); }); desk.removeAttribute('style'); desk.classList.remove('card'); if (view) setView(''); laid = ''; dim = 1; } lay(); set3d?.size(stage.clientWidth, stage.clientHeight); if (turn && cur > 0) { const i = Math.floor(keep); scrollTo({ top: yOf(i, keep - i), behavior: 'instant' }); } easing = false; wake(); };
+  let W0 = 0; const measure = () => { const keep = where(), turn = innerWidth !== W0; W0 = innerWidth; if (turn) { els.forEach((e, i) => { e.removeAttribute('style'); e.classList.toggle('slip', !!beats[i].slip); }); desk.removeAttribute('style'); desk.classList.remove('card'); folio.removeAttribute('style'); for (const i of [0, 1]) set3d?.slip(i, null); if (view) setView(''); laid = ''; dim = 1; } lay(); set3d?.size(stage.clientWidth, stage.clientHeight); if (turn && cur > 0) { const i = Math.floor(keep); scrollTo({ top: yOf(i, keep - i), behavior: 'instant' }); } easing = false; wake(); };
   history.scrollRestoration = 'manual'; new ResizeObserver(measure).observe(stage); $('#plain').addEventListener('toggle', drawPlain);
   verdict(); lay(); if (!set3d) flatBook(); cur = 0; arrive(); measure(); tick(performance.now());
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ready')));

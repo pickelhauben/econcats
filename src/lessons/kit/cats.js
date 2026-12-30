@@ -5,7 +5,9 @@ import { hex } from './shapes.js';
 const turnZ = (a) => { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]); };
 const NONE = move(0, -9, 0, 0), cats = {}, rad = Math.PI / 180, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const unit = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => x / l); }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const about = (p, m) => mul(mul(move(...p), m), move(-p[0], -p[1], -p[2])), turn = ([x = 0, y = 0, z = 0]) => mul(mul(turnY(y * rad), turnX(x * rad)), turnZ(z * rad));
+export const about = (p, m) => mul(mul(move(...p), m), move(-p[0], -p[1], -p[2])), turn = ([x = 0, y = 0, z = 0]) => mul(mul(turnY(y * rad), turnX(x * rad)), turnZ(z * rad));
+/** Reads one packed soft body: points, normals, colours, folds and triangles. */
+export const unpack = (b64) => { const raw = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer, f = (T, o, n, k) => Array.from(new T(raw, o, n), (v) => v / k); return (p, size) => ({ p: f(Int16Array, p.p, p.nv * 3, size), n: f(Int8Array, p.n, p.nv * 3, 127), c: f(Uint8Array, p.c, p.nv * 3, 255), o: f(Uint8Array, p.o, p.nv, 255), tris: new Uint16Array(raw, p.i, p.nt * 3) }); };
 
 export function addCat(B, D) {
   const K = D.key, raw = Uint8Array.from(atob(D.b64), (c) => c.charCodeAt(0)).buffer, by = {}, id = {};
@@ -22,12 +24,12 @@ export function addCat(B, D) {
   // eyes: white, colour, pupil and two lights, as rings on the ball
   D.eyes.forEach((e) => {
     const g = unit(e.gaze), u = unit(cross([0, 1, 0], g)), v = cross(g, u), dir = (d, a, th) => { const q = unit(cross(Math.abs(d[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], d)), w = cross(d, q); return [0, 1, 2].map((i) => d[i] * Math.cos(th) + (q[i] * Math.cos(a) + w[i] * Math.sin(a)) * Math.sin(th)); };
-    const cap = (k, d, t0, t1, R, col, mask = 0, n = 26) => { const steps = Math.max(1, Math.ceil((t1 - t0) / 0.3)), ring = (h) => { const q0 = t0 + (t1 - t0) * h; return Array.from({ length: n + 1 }, (_, i) => { const q = dir(d, (i / n) * Math.PI * 2, q0), a = col[0](q), z = col[1](q); return B.vertexIn(k, e.c.map((x, j) => x + q[j] * e.r * R), q, [q[0] * e.r, q[1] * e.r], a.map((x, j) => x + (z[j] - x) * h), 0, mask); }); };
+    const cap = (k, d, t0, t1, R, col, mask = -0.3, n = 26) => { const steps = Math.max(1, Math.ceil((t1 - t0) / 0.3)), ring = (h) => { const q0 = t0 + (t1 - t0) * h; return Array.from({ length: n + 1 }, (_, i) => { const q = dir(d, (i / n) * Math.PI * 2, q0), a = col[0](q), z = col[1](q); return B.vertexIn(k, e.c.map((x, j) => x + q[j] * e.r * R), q, [q[0] * e.r, q[1] * e.r], a.map((x, j) => x + (z[j] - x) * h), 0, mask); }); };
       for (let s = 0, a = ring(0); s < steps; s++) { const b = ring((s + 1) / steps); for (let i = 0; i < n; i++) B.tri(a[i], b[i], b[i + 1], a[i], b[i + 1], a[i + 1]); a = b; } };
     const flat = (c) => () => c, out = hex(e.outer), inn = hex(e.inner), glow = (c) => (q) => c.map((x) => clamp(x * (1.02 - 0.32 * clamp(q[1] * 1.4 + 0.1)))), white = [0.95, 0.925, 0.87], iris = id[`iris${e.side}`];
     cap(id.head, [0, 0, 1], 0, 2.1, 1, [(q) => white.map((x, i) => x * (1 - [0.5, 0.5, 0.42][i] * clamp(q[1] * 1.5 - 0.12))), (q) => white.map((x, i) => x * (1 - [0.5, 0.5, 0.42][i] * clamp(q[1] * 1.5 - 0.12)))]);
     cap(iris, g, 0, e.pupil * 1.02, 1.032, [flat([0.1, 0.11, 0.12]), flat([0.1, 0.11, 0.12])], -1); cap(iris, unit([g[0] + 0.05, g[1], g[2]]), 0, e.pupil * 0.8, 1.008, [flat([0.1, 0.11, 0.12]), flat([0.1, 0.11, 0.12])], -1, 17); cap(iris, g, e.pupil * 0.96, 0.93, 1.02, [glow(inn), glow(inn.map((x, i) => x * 0.55 + out[i] * 0.45))]); cap(iris, g, 0.93, 1.1, 1.019, [glow(out), glow(out.map((x) => x * 0.45))]);
-    for (const [x, y, r] of [[-0.35, 0.5, 0.19], [0.32, -0.42, 0.09]]) cap(id.head, unit(g.map((q, i) => q + u[i] * x + v[i] * y)), 0, r, 1.04, [flat([1, 0.99, 0.96]), flat([1, 0.99, 0.96])], 0, 12);
+    for (const [x, y, r] of [[-0.35, 0.5, 0.19], [0.32, -0.42, 0.09]]) cap(id.head, unit(g.map((q, i) => q + u[i] * x + v[i] * y)), 0, r, 1.04, [flat([1, 0.99, 0.96]), flat([1, 0.99, 0.96])], -0.3, 12);
   });
   const PEN = { rim: 1.35, lid: 1.9, hole: 1, mouth: 1.1, whisker: 0.42, toe: 0.7 };
   for (const m of D.marks) {
