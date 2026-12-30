@@ -1,0 +1,19 @@
+/* Lines, dots and the graph */
+.before { fill: none; stroke: #4E5A52; stroke-width: 1.8px; stroke-dasharray: 7 5; }
+.mark-line { fill: none; stroke: #6F6A5E; stroke-width: 1.8px; stroke-dasharray: 1 6; stroke-linecap: round; }
+.move { fill: none; stroke: #1C3430; stroke-width: 1.6px; } .move-h { fill: #1C3430; }
+.dot { fill: #1C3430; stroke: var(--sheet); stroke-width: 1.6px; } .copper-dot { fill: #B4602B; } .green-dot { fill: #375D52; } .dot.trail { stroke-width: 0; opacity: .6; } .dot.old { fill: var(--sheet); stroke: #1C3430; }
+.graph-art .grid { stroke: var(--rule); fill: none; } .graph-art .axis { fill: none; stroke: #1C3430; stroke-width: 1.5px; } .graph-art .tick { font-size: 15px; } .graph-art .axis-name { font-size: 15px; font-weight: 500; }
+.graph-art :is(.copper, .green) { fill: none; stroke-width: 3.6px; } .graph-art .copper { stroke: #B4602B; } .graph-art .green { stroke: #375D52; } .graph-art .old:not(.dot) { stroke-dasharray: 3 8; stroke-width: 2.4px; opacity: .8; }
+.graph-art .name { font-size: 18px; font-weight: 600; paint-order: stroke; stroke: var(--sheet); stroke-width: 6px; stroke-linejoin: round; } .graph-art .copper-name { fill: #8A4519; } .graph-art .green-name { fill: #2F5147; }
+.level { fill: none; stroke: #1C3430; stroke-width: 1.4px; stroke-dasharray: 5 4; } .gap { fill: none; stroke-width: 11px; opacity: .45; }
+.graph-art .loose { stroke-width: 1.2px !important; opacity: .55; } .graph-art .axis.loose { stroke-width: .9px !important; } .hatch-b, .hatch-c { fill: none; stroke-width: 1.3px; stroke: #B4602B; opacity: .5; } .hatch-c { stroke: #375D52; }
+
+.marks text, .graph-art text { font-family: var(--sans); fill: #1C3430; } .marks .tick { font-size: 16px; font-weight: 600; } .marks .word { font-size: 18px; font-weight: 600; } .marks text, .graph-art :is(.tick, .word) { paint-order: stroke; stroke: var(--sheet); stroke-width: 5px; stroke-linejoin: round; }
+.graph-art .word { font-size: 15px; font-weight: 500; } .marks .word, .graph-art :is(.name, .word, .axis-name) { font-family: 'Lawrence Editorial', var(--sans); } .graph-art :is(.word, .axis-name) { font-size: 16px; font-weight: 600; } .graph-art .tick { fill: #45564F; }
+.marks .rule { fill: none; stroke: #1C3430; stroke-width: 1.4px; } .marks .thread { fill: none; stroke: #4E5A52; stroke-width: 1.6px; stroke-dasharray: 6px 5px; }
+.graph-art .thread { fill: none; stroke: #4E5A52; stroke-width: 1.4px; stroke-dasharray: 5px 4px; }
+.graph-art .even { fill: none; stroke: #1C3430; stroke-width: 2.2px; stroke-dasharray: 9px 5px; } .graph-art .even.loose { display: none; }
+.graph-art .full { fill: none; stroke: #1A3A6A; stroke-width: 2px; } .graph-art .full-name { fill: #1A3A6A; }
+.graph-art .steps { fill: none; stroke: #97470F; stroke-width: 2px; } .graph-art .span { fill: none; stroke: #1C3430; stroke-width: 2.2px; }
+.marks .money, .graph-art .money { font-family: var(--sans) !important; } .graph-art .word.money { font-size: 15px; } .graph-art .name.money { font-size: 16px; } @media (max-width: 1199px) { .graph-art .word { font-size: 15px; } } /* Lawrence Editorial has no dollar sign */

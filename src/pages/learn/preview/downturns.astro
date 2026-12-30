@@ -1,0 +1,20 @@
+---
+// A pilot for /learn/basics/downturns: not linked from anywhere, noindex, nothing stored.
+// To remove it, delete this file and src/lessons/pilots/downturns. The shared parts are in src/lessons/kit.
+import Lesson from '../../../lessons/kit/Lesson.astro';
+import story from '../../../lessons/pilots/downturns/story.json';
+import { still } from '../../../lessons/pilots/downturns/lesson.js';
+import { sums, output, lost, settles, spending, over, idle, rate, usd, pct } from '../../../lessons/pilots/downturns/model.js';
+const tables = [
+  { name: 'After the $20,000 cut, round by round (rounds, not weeks)', head: ['Rounds', 'Output lost so far', 'Weekly output', 'Planned spending'], rows: [0, 1, 2, 3, 4].map((n) => [n, usd(lost(n)), usd(output(n)), usd(spending(output(n), 1))]).concat([['In the end', usd(300 - settles(1)), usd(settles(1)), usd(spending(settles(1), 1))]]) },
+  { name: 'With public spending, a week', head: ['Public spending', 'Weekly output', 'Looking for work', 'Unemployment', 'More wanted than made'], rows: [0, 5, 10, 15, 20, 25, 30].map((g) => { const Y = settles(1, g); return [usd(g), usd(Y), Math.round(idle(Y)), pct(rate(Y)), usd(over(1, g))]; }) },
+];
+const terms = [['Potential output', 'What a town can keep making when its workers and buildings are in normal use. Some people are still between jobs. Here it is {full} a week.'], ['Recession', 'A broad fall in economic activity that lasts more than a few months.'], ['Multiplier', 'How much output changes for each $1 change in spending. It is {times} here, an invented number: 1/(1 − 1/3).'], ['Labor force', 'People with a job, plus people without one who are available and looking. Here it is {force}.'], ['Fiscal policy', 'Government choices about spending and taxes.'], ['Monetary policy', 'Central bank choices about interest rates and money.']];
+const next = [{ label: 'The current Downturns lesson', link: '/learn/basics/downturns' }, { label: 'Monetary economics on the map', link: '/learn/world-of-economics#money' }, { label: 'Using Fiscal Policy to Fight Recession, OpenStax', link: 'https://openstax.org/books/principles-economics-3e/pages/30-4-using-fiscal-policy-to-fight-recession-unemployment-and-inflation' }];
+---
+<Lesson {story} {sums} {tables} {terms} {next} title="Downturns and policy" question="What can policy do in a recession?" description="A pilot lesson from EconCats. Follow one cut in spending through a town, then see what public spending can do about it." chart={still()} standards="Supports parts of benchmarks 16.H.6, 16.H.8 and 18.H.1 in the 2025 national standards for economics, grades K–12. The part on interest rates supports 17.H.7." />
+<script>
+  import { mount } from '../../../lessons/kit/story.js';
+  import lesson from '../../../lessons/pilots/downturns/lesson.js';
+  mount(lesson);
+</script>
