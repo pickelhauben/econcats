@@ -35,6 +35,7 @@ uniform mat4 uVP,uSun;${PART}${LEAF}
 out vec3 vPos,vNor,vCol;out vec2 vUv;out vec4 vSun;out float vDeep;flat out vec2 vKind;flat out vec4 vTint,vSet;
 void main(){
   mat4 M=aKind.x<-.5?softM(aKind.z,aKind.y):partM(aKind.z);vec4 w=M*vec4(aPos,1);vec3 n=mat3(M)*aNor;
+  if(aKind.x>7.5&&aKind.x<8.5)n=aNor; // a turned-up leaf is lit as the reader sees it, whichever way the camera looks
   if(aKind.x>8.5){w=vec4(leaf(aPos),1);vec4 q=uLeaf[int(aPos.x*24.+.5)];n=vec3(q.zw,0);}
   vPos=w.xyz;vNor=n;vCol=aCol;vUv=aUv*vec2(length(M[0].xyz),length(M[1].xyz));vKind=aKind.x<-.5?vec2(-1,0):aKind.xy;vTint=px(aKind.z,3);vSet=px(aKind.z,4);
   vDeep=aKind.x<-.5?clamp(-1.-aKind.x,0.,1.):aKind.x<.5?aKind.x/.45:0.; // a flat face keeps its folds in the part of the kind below one half
@@ -91,7 +92,7 @@ vec3 flatcoat(vec3 c,vec3 N,float ink){
   r=mix(r,dark,a*mix(.24,.50,shade)*uFine*mix(1.,.7,pale));r=mix(r,GRAPHITE,g*.46*mix(.6,1.,ink)*uFine);return r*(1.-.24*deep*deep);
 }
 void main(){
-  float kind=vKind.x,lamp=0.;vec3 N=normalize(vNor),V=normalize(uEye-vPos);if(dot(N,V)<0.)N=-N;
+  float kind=vKind.x,lamp=0.;vec3 N=normalize(vNor),V=normalize(uEye-vPos);if(dot(N,V)<0.&&(kind<7.5||kind>8.5))N=-N;
   vec3 c=vCol;
   if(kind<-.5){c=coat(vCol,N,V,vSet.x);}
   else if(kind<.5&&vKind.y>-.25){float wash=max(vTint.a*vKind.y,0.);c=flatcoat(mix(c,vTint.rgb,wash*.85),N,vSet.x);float g=hatch(vUv+.17,58.,uGap*1.5,wash*.5*smoothstep(-.02,.30,vPos.y));c=mix(c,c*c*.8,g*.4*uFine);c+=vec3(.9,.36,.08)*vSet.z*.16;}
@@ -125,7 +126,7 @@ void main(){
   } else if(kind<5.5){ // cloth cover
     vec2 q=vPos.xz*260.;float w=sin(q.x)*sin(q.y);c=vCol*(.92+.1*w+.1*(noise(vPos.xz*40.)-.5));c*=1.-.45*shadow(3.);c*=mix(1.12,.78,window(vPos));
   } else if(kind>7.5){ // a leaf of the book turned up towards the reader, with the words on it
-    vec3 L=normalize(vec3(-.35,.50,.80));float l=clamp(dot(N,L),0.,1.),f=smoothstep(.86,.45,l),e=min(min(vCol.x,1.-vCol.x)*vCol.z,1.-vCol.y);
+    vec3 L=normalize(vec3(-.35,.38,.86));float l=clamp(dot(N,L),0.,1.),f=smoothstep(.86,.45,l),e=min(min(vCol.x,1.-vCol.x)*vCol.z,1.-vCol.y);
     c=SHEET*(1.+(texture(uTooth,vUv/TILE*2.1).r-.5)*.045);c*=mix(vec3(1.012),vec3(.80,.775,.755),f);c*=1.-.075*exp(-e/.035);
     c=mix(c,GRAPHITE,hatch(vUv,58.,uGap*.7,max(f*.7,.5*exp(-e/.018)))*.34*uFine);
   } else if(kind>6.5){ // a window: dark glass, or a lamp behind it
