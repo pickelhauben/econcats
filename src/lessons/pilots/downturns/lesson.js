@@ -2,8 +2,10 @@
 import story from './story.json';
 import { FULL, DROP, BASE, SHARE, spending, output, lost, settles, over, idle, rate, jobs, usd, pct, OTHER, otherFall } from './model.js';
 import { NONE, clamp, ease, mix } from '../../kit/stage.js';
-import { move, mul, turnX } from '../../kit/ink.js';
+import { move, mul, turnX, turnY } from '../../kit/ink.js';
 import { WOOD, PAPER, hex } from '../../kit/shapes.js';
+import { addPerson, posePerson } from '../../kit/people.js';
+import may from '../../kit/people/may.js'; import ida from '../../kit/people/ida.js'; import joe from '../../kit/people/joe.js'; import lin from '../../kit/people/lin.js'; import sam from '../../kit/people/sam.js';
 import { plane as draw, alone } from '../../kit/graph.js';
 
 // $10,000 a week is U wide along the hall and U tall in the stack, so the rope really does lie at 45 degrees.
@@ -13,8 +15,11 @@ const COPPER = [0.85, 0.44, 0.16], GREEN = [0.24, 0.5, 0.4], LAMP = [1, 0.8, 0.4
 export const made = (t) => { const n = t.n; return n > SETTLED - 1 ? Math.min(FULL, mix(FULL - lost(SETTLED - 1), settles(1), clamp(n - SETTLED + 1)) + settles(1, t.G) - settles(1)) : output(n, t.G); };
 export const facts = (t) => { const Y = made(t), S = spending(Y, t.cut, t.G); return { Y, S, unsold: Math.max(0, Y - S), over: Math.max(0, S - Y), idle: idle(Y), rate: rate(Y) }; };
 
+/** The people looking for work, in the order they arrive: each stands for ten. turn: which way they stand, toward the notice board; head: nod, turn, tilt. */
+const SEEKERS = [may, ida, joe, lin, sam], STAND = [{ turn: 0.34, head: [9, 0, 0] }, { turn: 0.2, head: [0, 8, 4] }, { turn: -0.1, head: [3, -10, -3] }, { turn: 0.3, head: [-3, 12, 0] }, { turn: -0.28, head: [5, 6, 5] }];
+
 function build(B) {
-  const { next, at, box, lathe, ball, solid, stroke, house, person, rod, thin } = B;
+  const { next, at, box, lathe, ball, solid, stroke, house, rod, thin } = B;
   [[-0.88, 0.17, 0.22, 0.09], [-0.67, 0.2, 0.3, 0], [-0.45, 0.21, 0.24, 0.1], [-0.23, 0.17, 0.33, 0], [0.2, 0.2, 0.27, 0.1], [0.41, 0.18, 0.35, 0], [0.62, 0.21, 0.24, 0.09], [0.86, 0.17, 0.3, 0]].forEach((h, i) => house(i, ...h));
   // the hall: one bay for every $10,000 it can make in a week
   for (let i = 0; i < 30; i++) { next(`bay${i}`); thin(0.7, () => { const w = U / 2; box(-w, 0, -0.024, w, 0.094, 0.022, { c: i % 2 ? [0.9, 0.84, 0.74] : [0.93, 0.88, 0.79], ink: 0.6 }); const a = [[-0.0068, 0.012], [0.0068, 0.012], [0.0068, 0.056], [0.0045, 0.066], [0, 0.0705], [-0.0045, 0.066], [-0.0068, 0.056]]; solid([a.map(([x, y]) => [x, y, 0.0275])], { c: PAPER, kind: 7 }); stroke([0, 0.012, 0.028], [0, 0.07, 0.028], [0, 0, 1], [0, 0, 1], 0, 0.6); }); }
@@ -29,9 +34,9 @@ function build(B) {
   for (let i = 0; i < 3; i++) { next(`left${i}`); thin(0.66, () => { box(-U * 0.46, 0, -0.011, U * 0.46, 0.02, 0.011, { c: [0.9, 0.79, 0.62] }); stroke([-U * 0.46, 0.0005, 0.0112], [U * 0.46, 0.0195, 0.0112], [0, 0, 1], [0, 0, 1], 0, 0.7); stroke([-U * 0.46, 0.0195, 0.0112], [U * 0.46, 0.0005, 0.0112], [0, 0, 1], [0, 0, 1], 0, 0.7); }); }
   // the square: a notice board, lamps, trees, and the people looking for work
   next('square'); for (const x of [-0.06, 0.06]) box(x - 0.005, 0, -0.005, x + 0.005, 0.15, 0.005, { c: WOOD }); box(-0.078, 0.065, 0.005, 0.078, 0.14, 0.01, { c: hex('#8E6B4A') }); solid([[[-0.088, 0.146, 0.02], [0.088, 0.146, 0.02], [0.088, 0.168, 0], [-0.088, 0.168, 0]], [[0.088, 0.146, -0.02], [-0.088, 0.146, -0.02], [-0.088, 0.168, 0], [0.088, 0.168, 0]]], { c: hex('#B4602B') }); [[-0.055, 0.092, 0.03, 0.036], [-0.012, 0.083, 0.024, 0.046], [0.026, 0.096, 0.034, 0.03]].forEach(([x, y, w, h]) => { box(x, y, 0.01, x + w, y + h, 0.011, { c: PAPER, ink: 0.8 }); for (let k = 1; k < 4; k++) stroke([x + 0.005, y + (h * k) / 4, 0.0113], [x + w - 0.005, y + (h * k) / 4, 0.0113], [0, 0, 1], [0, 0, 1], 0, 0.5); });
-  for (const x of [-0.17, 0.33]) { rod([x, 0, 0], [x, 0.2, 0], 0.0045, { c: hex('#3F4D4A') }); at(move(x, 0.2, 0), () => { lathe([[0, 0], [0.008, 0], [0.016, 0.03], [0, 0.03]], { c: PAPER, kind: 7, n: 8 }); lathe([[0.019, 0.03], [0.006, 0.042], [0, 0.046]], { c: hex('#3F4D4A'), n: 8 }); }); lathe([[0, 0], [0.014, 0], [0.01, 0.012], [0.0045, 0.02]].map(([r, y]) => [r, y]), { c: hex('#3F4D4A'), n: 8, ink: 0 }); }
+  for (const x of [-0.17, 0.33]) { rod([x, 0, 0], [x, 0.2, 0], 0.0045, { c: hex('#3F4D4A') }); at(move(x, 0.2, 0), () => { lathe([[0, 0], [0.008, 0], [0.016, 0.03], [0, 0.03]], { c: PAPER, kind: 7, n: 8 }); lathe([[0.019, 0.03], [0.006, 0.042], [0, 0.046]], { c: hex('#3F4D4A'), n: 8 }); }); at(move(x, 0, 0), () => lathe([[0, 0], [0.014, 0], [0.01, 0.012], [0.0045, 0.02]], { c: hex('#3F4D4A'), n: 8, ink: 0 })); }
   next('trees'); for (const [x, s] of [[-0.93, 1], [-0.03, 0.8]]) { rod([x, 0, 0], [x, 0.09 * s, 0], 0.007, { c: hex('#7A5C42') }); at(move(x, 0.15 * s, 0), () => { ball(0, 0, 0, 0.055 * s, { c: hex('#8FA27A'), n: 11, tall: 1.15 }); ball(-0.028 * s, -0.022 * s, 0.022, 0.034 * s, { c: hex('#9CAF86'), n: 9 }); ball(0.03 * s, -0.012 * s, 0.016, 0.034 * s, { c: hex('#879A72'), n: 9 }); }); }
-  for (let i = 0; i < 5; i++) { next(`seek${i}`); thin(0.7, () => person([1, 4, 0, 2, 5][i])); }
+  for (const D of SEEKERS) addPerson(B, D);
   next('rope'); rod([0, 0, 0], [1, 0, 0], 0.0034, { c: hex('#8A7A62'), ink: 1 }); next('plank'); box(0, -0.0045, -0.011, 1, 0.0045, 0.011, { c: hex('#C4742F'), ink: 1.1 });
 }
 const line = (stand, x0, y0, x1, y1, z, k) => { const dx = (x1 - x0) * k, dy = (y1 - y0) * k, l = Math.hypot(dx, dy) || 1e-6; return mul(stand, new Float32Array([dx, dy, 0, 0, -dy / l, dx / l, 0, 0, 0, 0, 1, 0, x0, y0, z, 1])); };
@@ -50,9 +55,11 @@ function pose({ t, put, S, stand, card, L, up }) {
   for (let i = 0; i < 3; i++) { const k = clamp(G - i), q = clamp(wait - i), on = Math.max(k, q) * hide; put(`pub${i}`, on > 0.01 ? mul(stand, k >= q ? move(XR - STACK, (A + i) * U, 0.045, 1, on, 1) : move(XR - STACK - 0.075, i * U, 0.1, 1, on, 1)) : NONE, { tint: [...GREEN, 0.95], ink: lit, show: mix(1, 0.4, L) }); }
   const spare = S('spare', t.show > 0.5 ? unsold / 10 : 0, 9); for (let i = 0; i < 3; i++) { const k = clamp(spare - i) * up; put(`left${i}`, k > 0.02 && hide ? mul(stand, move(XR + (Y / 10 - i - 0.5) * U, 0, 0.085, 1, Math.max(0.05, k), 1)) : NONE, { ink: 1 }); }
   put('square', up > 0.02 ? mul(move(-0.43, 0, -0.44), tall) : NONE, { tint: [...LAMP, 1] }); put('trees', up > 0.02 ? mul(move(0, 0, -0.47), tall) : NONE, { ink: 0.8 });
-  for (let i = 0; i < 5; i++) { const k = S(`s${i}`, clamp(idle(Y) / 10 - i), 6) * up; put(`seek${i}`, k > 0.02 ? move(-0.87 + i * 0.075, 0, -0.335 + (i % 2) * 0.022, 1.75 * k) : NONE); }
+  const feet = new Float32Array(20);
+  SEEKERS.forEach((D, i) => { const k = S(`s${i}`, clamp(idle(Y) / 10 - i), 6) * up, x = -0.87 + i * 0.088, z = -0.335 + (i % 2) * 0.045, here = k > 0.02, w = STAND[i]; feet.set([x + 0.008, z + 0.018, 0.05, here ? 0.65 * k : 0], i * 4);
+    posePerson(put, D.key, here ? mul(mul(move(x, 0.001 + 0.012 * Math.sin(Math.min(1, Math.abs(x) / 0.6) * Math.PI), z), turnY(w.turn)), move(0, 0, 0, 0.168 * k)) : null, { mouth: 'sad', head: w.head }); });
   const str = L > 0.985 ? 0 : ease(t.lines) * hide, z = 0.105, a = A + G; put('rope', str > 0.01 ? line(stand, XR, 0, XR + 33 * U, 33 * U, z, str) : NONE, { show: 1 - L, ink: mix(1, 0.2, L) }); put('plank', str > 0.01 ? line(stand, XR, a * U, XR + 33 * U, (a + 11) * U, z + 0.012, str) : NONE, { show: 1 - L, ink: mix(1, 0.2, L) });
-  return { dusk, glow: [XR, XR + (Y / 10) * U, -0.33, up * 1.15 * Math.min(1, Y / 100)], data: { Y: Math.round(Y * 100) / 100, S: Math.round(want * 100) / 100, stack: Math.round((A + G + R) * 1000) / 100, lit: Array.from({ length: 30 }, (_, i) => clamp(Y / 10 - i)).reduce((x, y) => x + y, 0) } };
+  return { feet, dusk, glow: [XR, XR + (Y / 10) * U, -0.33, up * 1.15 * Math.min(1, Y / 100)], data: { Y: Math.round(Y * 100) / 100, S: Math.round(want * 100) / 100, stack: Math.round((A + G + R) * 1000) / 100, lit: Array.from({ length: 30 }, (_, i) => clamp(Y / 10 - i)).reduce((x, y) => x + y, 0) } };
 }
 
 const plane = (k) => draw({ k, top: TOP, x0: XR, ux: U, uy: U });
@@ -66,7 +73,7 @@ function labels(t, { wide }) {
   if (!t.show || t.bare > 0.5) return []; const f = facts(t), out = [], lines = t.lines > 0.5;
   out.push({ id: 'want', c: 'copper', big: usd(f.S), small: 'planned spending', at: [XR - STACK + (wide ? 0 : 0.03), (Math.max(f.S / 10, t.cut > 0.5 ? 30.6 : 0)) * U + 0.05] });
   if (!lines || wide) out.push({ id: 'made', c: 'sign', big: usd(f.Y), small: 'output', extra: f.unsold > 0.5 ? `${usd(f.unsold)} unsold` : f.over > 0.5 ? `${usd(f.over)} ${wide ? 'more is wanted' : 'too much'}` : '', at: [XR + 22 * U, 0.19] });
-  out.push({ id: 'idle', big: String(Math.round(f.idle)), small: 'looking for work', extra: `${pct(f.rate)} unemployment`, at: [wide ? -0.73 : -0.64, 0.29] });
+  out.push({ id: 'idle', big: String(Math.round(f.idle)), small: 'looking for work', extra: `${pct(f.rate)} unemployment`, at: [wide ? -0.7 : -0.64, wide ? 0.36 : 0.42] });
   return out;
 }
 /** The graph the town folds into. Both axes start at zero and use the same scale. */
@@ -123,7 +130,7 @@ export default {
   looks: {
     eye: { at: [0, 0.13, -0.42], pitch: 4, wide: 2.2, tall: 1.34 },
     close: [
-      { name: 'Looking for work', at: (t) => [-0.87 + (Math.round(facts(t).idle / 10) - 1) * 0.0375, 0.15, -0.33], size: 0.32, turn: 10 }, { name: 'Notice board', at: () => [-0.43, 0.11, -0.44], size: 0.24, turn: -8 },
+      { name: 'Looking for work', at: (t) => [-0.87 + (Math.round(facts(t).idle / 10) - 1) * 0.044, 0.1, -0.33], size: 0.32, turn: 10 }, { name: 'Notice board', at: () => [-0.43, 0.11, -0.44], size: 0.24, turn: -8 },
       { name: 'The crates', at: (t) => [XR - STACK, facts(t).S / 10 * U - 0.06, -0.35], size: 0.36, turn: 10 }, { name: 'The lit hall', at: (t) => [XR + (facts(t).Y / 10 - 3) * U, 0.11, -0.36], size: 0.26, turn: -10 }, { name: 'The clock tower', at: () => [XR + 30 * U + 0.028, 0.62, -0.36], size: 0.26, turn: -12 },
     ],
   },

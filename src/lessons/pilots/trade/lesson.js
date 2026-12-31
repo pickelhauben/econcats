@@ -91,7 +91,7 @@ function pose({ t, put, S, stand, card, L, up }) {
   // the three cats: they watch the pots, and are pleased when a swap or a split leaves everyone better off
   { const g = gain(t.price), glad = t.swap > 0.5 && g.ana > 0 && g.ben > 0 ? 1 : 0, sour = t.swap > 0.5 && (g.ana < 0 || g.ben < 0) ? 1 : 0, s = 0.55 * up, look = S('look', t.join > 0.5 ? 1 : t.b / 8, 4), nod = S('glad', glad, 6), wag = S('wag', glad ? 1 : sour ? -0.7 : 0, 3);
     // Ana and Ben: they look at what the other one is doing, and it shows on their faces how the swap treats them
-    [['ana', -0.33, mix(-0.55, 0.36, J), g.ana, 0.10], ['ben', -0.12, mix(0.29, 0.72, J), g.ben, -0.16]].forEach(([n, sx, x, gains, face], i) => {
+    [['ana', -0.25, mix(-0.55, 0.36, J), g.ana, 0.10], ['ben', -0.075, mix(0.29, 0.72, J), g.ben, -0.16]].forEach(([n, sx, x, gains, face], i) => {
       const X = mix(sx, x, open), z = mix(-0.4, -0.46, open), happy = t.swap > 0.5 && gains > 0, sad = t.swap > 0.5 && gains < 0, look_ = S(`${n}look`, happy || sad ? 1 : 0, 4), way = i ? -1 : 1;
       feet.set([X + 0.012, z + 0.03, 0.085, up < 0.12 ? 0 : 0.7 * up], 12 + i * 4);
       posePerson(put, n, up < 0.02 ? null : mul(mul(move(X, 0.001 + 0.012 * Math.sin(Math.min(1, Math.abs(X) / 0.6) * Math.PI), z), turnY(face)), move(0, 0, 0, 0.275, 0.275 * up, 0.275)), { eyes: happy ? 'happy' : 'open', mouth: happy ? 'glad' : sad ? 'sad' : 'smile', head: [sad ? 6 : happy ? -4 * look_ : 0, way * mix(6, 14, look_), way * (happy ? -4 : 2)] });

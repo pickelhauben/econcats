@@ -2,6 +2,13 @@
 // A lesson brings its story, its sliders and its drawings. This file knows nothing about economics.
 import { createStage, onPage, onStand, ease, clamp, mix } from './stage.js';
 
+/** Cuts the parts of a flat drawing that lie under the given screen patches, so its lines never run through the words on a leaf. */
+function around(place, rects) {
+  const m = place.slice(9, -1).split(',').map(Number), [a, d, g, b, e, h, c, f, i] = [m[0], m[1], m[3], m[4], m[5], m[7], m[12], m[13], m[15]];
+  const back = (X, Y) => { const x = (e * i - f * h) * X + (c * h - b * i) * Y + (b * f - c * e), y = (f * g - d * i) * X + (a * i - c * g) * Y + (c * d - a * f), w = (d * h - e * g) * X + (b * g - a * h) * Y + (a * e - b * d); return `${(x / w).toFixed(1)} ${(y / w).toFixed(1)}`; };
+  return `path(evenodd, "M-9999 -9999H9999V9999H-9999Z${rects.map((r) => `M${back(r.x, r.y)}L${back(r.x + r.w, r.y)}L${back(r.x + r.w, r.y + r.h)}L${back(r.x, r.y + r.h)}Z`).join('')}")`;
+}
+
 export function mount(lesson) {
   const { story, start, steps = [], sliders, views } = lesson;
   for (const s of Object.values(sliders)) { s.read ??= (t) => t[s.var]; s.apply ??= (v) => ({ [s.var]: v }); } // most sliders move one value, some move several together
@@ -55,7 +62,7 @@ export function mount(lesson) {
   function lettering(f) {
     if (cur < 0) return; frame = f;
     const wide = big.matches, k = wide ? Math.max(500, Math.min(f.unit, stage.clientWidth / 2.1)) : f.unit, up = Math.min(1.36, 1 / Math.sin(f.pitch)), put = (e, m, o = 1, more = '') => { const s = e.style; s.transform = f.place(m) + more; s.opacity = String(Math.round(o * 100) / 100); s.visibility = o < 0.02 ? 'hidden' : 'visible'; };
-    const back = ease((f.fold - 0.25) / 0.5);
+    const back = ease((f.fold - 0.25) / 0.5), over = []; // over: the patches of the picture that a turned-up leaf covers
     if (wide) {
       const w = `${Math.round(k * mix(0.87, 0.83, back))}px`, card = (i) => beats[i].slip || !!laid, floor = stage.clientHeight; let leaf = null, top = 0; // cards are leaves of the book, turned up towards the reader
       els.forEach((e, i) => {
@@ -66,14 +73,14 @@ export function mount(lesson) {
         if (card(i) && e.style.width) e.style.width = ''; if (card(i)) { const x = beats[i].slip === 'right' && !laid ? stage.clientWidth - e.offsetWidth - 34 : 34, h = e.offsetHeight, o = a * (beats[i].slip ? 1 : dim), y = floor - h - 14 + (1 - o) * (h + 30); e.style.transform = `translate(${x}px, ${stage.offsetTop + y}px)`; if (o > top) { top = o; leaf = { x: x - 8, y: y - 10, w: e.offsetWidth + 16, h: floor - y + 44 }; } }
         else { if (e.style.width !== w) e.style.width = w; e.style.transform = f.place(onPage(-0.95, (lesson.textZ ?? -0.185) - 0.37 * back + slide * 0.07, k, up)); }
       });
-      set3d?.slip(0, leaf); desk.classList.toggle('card', !!laid); desk.style.opacity = dim < 1 ? dim.toFixed(2) : '';
+      if (leaf) over.push(leaf); set3d?.slip(0, leaf); desk.classList.toggle('card', !!laid); desk.style.opacity = dim < 1 ? dim.toFixed(2) : '';
       const rw = laid ? '' : `${Math.round(k * 0.86)}px`; if (desk.style.width !== rw) desk.style.width = rw; desk.style.transform = laid ? `translate(${stage.clientWidth - desk.offsetWidth - 34}px, ${floor - desk.offsetHeight - 14 + (1 - dim) * (desk.offsetHeight + 30)}px)` : f.place(onPage(0.075, 0.605 - desk.offsetHeight * up / k, k, up));
-      set3d?.slip(1, laid && !desk.classList.contains('away') ? { x: stage.clientWidth - desk.offsetWidth - 42, y: floor - desk.offsetHeight - 24 + (1 - dim) * (desk.offsetHeight + 30), w: desk.offsetWidth + 16, h: desk.offsetHeight + 58 } : null);
+      const sums = laid && !desk.classList.contains('away') ? { x: stage.clientWidth - desk.offsetWidth - 42, y: floor - desk.offsetHeight - 24 + (1 - dim) * (desk.offsetHeight + 30), w: desk.offsetWidth + 16, h: desk.offsetHeight + 58 } : null; if (sums) over.push(sums); set3d?.slip(1, sums);
       draft(folio, `${story.chapters.find((c) => c.id === beats[cur].ch).tab} · ${cur + 1}`); folio.style.transform = f.place(onPage(-0.95, 0.572, k, up)); folio.style.opacity = card(cur) ? '0' : dim.toFixed(2);
     }
     const c = about(), K = wide ? 640 : 330, Z = Math.max(1, Math.round((f.unit / K / (wide ? 1.35 : 1.2)) * 20) / 20), G = lesson.plane(K * Z), corner = (z) => onStand(f.stand, 0, lesson.top, z, G.k); G.near = Z > 1.6;
     art(marks, G, f.fold < 0.35 ? lesson.marks(G, now, c) : ''); if (f.fold > 0.6) art(folded, G, lesson.graph(G, now, c));
-    put(marks, corner(lesson.markZ ?? 0.12), 1 - Math.min(1, f.fold / 0.3)); put(folded, corner(0.2), clamp((f.fold - 0.86) / 0.14));
+    put(marks, corner(lesson.markZ ?? 0.12), 1 - Math.min(1, f.fold / 0.3)); put(folded, corner(0.2), clamp((f.fold - 0.86) / 0.14)); folded.style.clipPath = f.fold > 0.86 && over.length ? around(f.place(corner(0.2)), over) : '';
     const px = wide ? Math.max(640, f.unit / 1.3) : Math.max(Math.min(430, f.unit), f.unit / 1.1), said = new Set(), box = (e) => [e.offsetLeft, e.offsetTop, e.offsetLeft + e.offsetWidth, e.offsetTop + e.offsetHeight], taken = [], bar = looks.hidden ? null : box(looks);
     if (laid && wide) { const W = stage.clientWidth, H = stage.clientHeight, e = els[cur]; taken.push([26, H - e.offsetHeight - 24, 42 + e.offsetWidth, H], [W - desk.offsetWidth - 42, H - desk.offsetHeight - 24, W, H]); }
     const meets = (a, b) => a[0] < b[2] + 4 && a[2] > b[0] - 4 && a[1] < b[3] + 4 && a[3] > b[1] - 4;
